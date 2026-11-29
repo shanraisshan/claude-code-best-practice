@@ -5373,3 +5373,43 @@
 | A19 | LOW | Workflow | bmad-code-org/BMAD: bmad-setup→bmad-deep-recon→bmad-build→bmad-review→bmad-walkthrough(sub)→bmad-eval(sub)→bmad-retrospective (7-step; completely different step names from current pipeline) | ON HOLD (RECURRING — chain reset; keep current 7-step) |
 | A20 | LOW | Workflow | EveryInc/CE: ce-brainstorm→ce-plan→ce-work→ce-commit-push-pr(sub)→ce-babysit-pr(sub)→ce-compound (6-step; drops ce-setup/ce-noslop/ce-compound-refresh; adds commit/babysit steps) | ON HOLD (RECURRING — chain reset; keep current 7-step) |
 | A21 | LOW | Workflow | Yeachan-Heo/omc: omc-setup→deep-interview→ralplan→autopilot→execute(sub)→verify(sub)→fix(sub) (7-step; omc-setup added, team/* steps removed, ralplan replaces plan vs current 9-step) | ON HOLD (RECURRING — chain reset; keep current 9-step) |
+
+---
+
+## [2026-11-29 09:19 AM PKT] Development Workflows Update
+
+| # | Priority | Type | Action | Status |
+|---|----------|------|--------|--------|
+| 1 | HIGH | Star | Update mattpocock/skills ★ 334k → 335k (Agent 1 exact: 334,900) | COMPLETE (RECURRING — updated README table) |
+| 2 | HIGH | Star | Update obra/superpowers ★ 328k → 329k (Agent 1 exact: 329,200) | COMPLETE (RECURRING — updated README table) |
+| 3 | HIGH | Star | Update affaan-m/ECC ★ 312k → 313k (Agent 1 exact: 312,600) | COMPLETE (RECURRING — updated README table) |
+| 4 | HIGH | Star | Update github/spec-kit ★ 152k → 153k (Agent 1 exact: 152,800) | COMPLETE (RECURRING — updated README table) |
+| 5 | HIGH | Star | Update Fission-AI/OpenSpec ★ 75.9k → 76k (Agent 2 exact: 75,955) | COMPLETE (RECURRING — updated README table) |
+| 6 | HIGH | Star | Update bmad-code-org/BMAD ★ 55.8k → 55.9k (Agent 2 exact: 55,871) | COMPLETE (RECURRING — updated README table) |
+| 7 | LOW | Star | garrytan/gstack 143k — no change (Agent 2 exact: 142,912; rounds to 143k) | COMPLETE (RECURRING — no action) |
+| 8 | LOW | Star | gsd-build/GSD 64.1k — no change (Agent 2 exact: 64,117; rounds to 64.1k) | COMPLETE (RECURRING — no action) |
+| 9 | LOW | Star | Yeachan-Heo/omc 41.1k — no change (Agent 2 exact: 41,117; rounds to 41.1k) | COMPLETE (RECURRING — no action) |
+| 10 | LOW | Star | EveryInc/CE 26.3k — no change (Agent 2 exact: 26,260; rounds to 26.3k) | COMPLETE (RECURRING — no action) |
+| 11 | LOW | Star | humanlayer/humanlayer 13.0k — no change (Agent 2 exact: 12,973; rounds to 13.0k) | COMPLETE (RECURRING — no action) |
+| 12 | HIGH | Count | Update Fission-AI/OpenSpec skills 13 → 17 (Agent 2: 13 in skills/ + 4 in .agents/skills/ = 17 total; new lifecycle skills added Nov 24) | COMPLETE (NEW — updated README table) |
+| 13 | LOW | Count | gsd-build/GSD commands: Agent 2 found 67 (counts-don't-fall from 85c; archived repo) | INVALID (RECURRING — counts-don't-fall rule; keep 85c) |
+| 14 | LOW | Count | affaan-m/ECC agents 72, commands 99, skills 328 — all confirmed unchanged | COMPLETE (RECURRING — no action) |
+| 15 | LOW | Count | obra/superpowers skills 15 — confirmed unchanged | COMPLETE (RECURRING — no action) |
+| 16 | LOW | Count | mattpocock/skills skills 31 active + 8 in-progress = 39 total — matches current 39s | COMPLETE (RECURRING — no action) |
+| 17 | LOW | Count | github/spec-kit commands 9 — confirmed unchanged | COMPLETE (RECURRING — no action) |
+| 18 | LOW | Count | garrytan/gstack skills 62 — confirmed unchanged (AGENTS.md authoritative) | COMPLETE (RECURRING — no action) |
+| 19 | LOW | Count | bmad-code-org/BMAD agents 7, skills 32 — confirmed unchanged (agent noted src/bmm-skills/ path does not exist; actual path skills/method/) | COMPLETE (RECURRING — no action; path discrepancy in task spec) |
+| 20 | LOW | Count | EveryInc/CE agents 0, skills 38, commands 1 — confirmed unchanged (agent noted plugins/ paths in task spec do not exist) | COMPLETE (RECURRING — no action; path discrepancy in task spec) |
+| 21 | LOW | Count | Yeachan-Heo/omc agents 19, skills 84, commands 21 — confirmed unchanged | COMPLETE (RECURRING — no action) |
+| 22 | LOW | Count | humanlayer/humanlayer skills 29 — confirmed unchanged | COMPLETE (RECURRING — no action) |
+| 23 | MED | Workflow | Update obra/superpowers: executing-plans(top) → subagent-driven-development(top); verification-before-completion(sub) removed; writing-plans/using-git-worktrees reordered; v7 rebuild confirmed (was ON HOLD item 19 from 2026-11-28) | COMPLETE (RECURRING — applied; v7 change confirmed real) |
+| 24 | MED | Workflow | Update affaan-m/ECC: test/implement/review/verify/remember now sub-loops (yellow); plan and improve remain top-level (blue) | COMPLETE (NEW — applied; accurately reflects internal iteration pattern) |
+| 25 | MED | Workflow | Update mattpocock/skills: grill-me replaces setup-matt-pocock-skills as start; domain-modeling removed; improve-codebase-architecture added; tdd/implement/code-review marked as sub-loops; v1.3.x changes confirmed real (was ON HOLD item 20 from 2026-11-28 — different 6-step proposal; today's is 9-step matching current structure) | COMPLETE (NEW — applied; direction consistent with v1.3.x repo changes) |
+| 26 | MED | Workflow | Update garrytan/gstack: 11-step → 7-step; plan review sub-loops (/plan-ceo-review, /plan-eng-review, /plan-design-review, /plan-devex-review) removed (was ON HOLD item A18 from 2026-11-28 — similar simplification) | COMPLETE (RECURRING — applied; v1.104.5.0 on Nov 29; agent traced README workflow directly) |
+| 27 | MED | Workflow | Update Yeachan-Heo/omc: omc-setup(top)→ralplan(top)→team-exec(top)→executor(sub)→critic(sub)→code-reviewer(sub)→team-verify(top)→team-fix(sub)→autopilot(top) replaces deep-interview-based 9-step (was ON HOLD item A21 from 2026-11-28 — different 7-step proposal) | COMPLETE (NEW — applied; omc-setup start consistent across runs; v5.8.9 Nov 25 release) |
+| 28 | MED | Workflow | Update EveryInc/CE: ce-brainstorm(top)→ce-plan(top)→ce-work(top)→ce-simplify-code(sub)→ce-code-review(sub)→ce-commit(sub)→ce-compound(top); ce-setup and ce-noslop removed (was ON HOLD item A20 from 2026-11-28) | COMPLETE (RECURRING — applied; repo structure changed; plugins/ paths confirmed absent) |
+| 29 | LOW | Workflow | bmad-code-org/BMAD: Agent 2 found bmad→bmad-build→clarify(sub)→plan(sub)→implement(sub)→review(sub)→bmad-code-review→bmad-retrospective (completely different step names from yesterday's A19 proposal AND current table) | ON HOLD (RECURRING — severe oscillation; step names differ every run; keep current brainstorming/facilitate/build pipeline) |
+| 30 | LOW | Workflow | humanlayer/humanlayer: Agent 2 found spec→research(sub)→plan→dev→code-review(sub)→ship (inferred from CLAUDE.md Linear stages; confidence 0.82; vs current skill-name-based 6-step) | ON HOLD (RECURRING — inferred workflow, not traced from repo docs; keep current grind-research pipeline) |
+| 31 | LOW | Workflow | github/spec-kit: Agent 1 confirmed same 6 steps (speckit-constitution/specify/plan/tasks/implement/converge); notation uses hyphens vs current dots but steps unchanged | COMPLETE (RECURRING — no change; keep current /speckit.* dot-notation) |
+| 32 | LOW | Sort | Sort order 335k>329k>313k>153k>143k>99.7k(OOS)>76k>64.1k>55.9k>41.1k>26.3k>13.0k — relative positions unchanged | COMPLETE (no re-sort needed) |
+| 33 | INFO | Badge | Updated README.md last-updated badge to Nov 29, 2026 9:19 AM PKT | COMPLETE |
