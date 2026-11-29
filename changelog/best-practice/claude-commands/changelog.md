@@ -1857,3 +1857,13 @@ _No frontmatter or command drift (20 frontmatter fields, 96 built-in commands st
 | 1 | LOW | Changed Argument | `/help` — v2.1.326 changelog adds `/help <command>` for per-command help; official docs table not yet updated | ✋ ON HOLD (recurring from 2026-11-18 — official docs still do not reflect this change) |
 
 _No frontmatter or command drift (20 frontmatter fields, 97 built-in commands still in sync). Version badge date bumped 2026-11-27 → 2026-11-28._
+
+---
+
+## [2026-11-29 11:03 AM PKT] Claude Code v2.1.332
+
+| # | Priority | Type | Action | Status |
+|---|----------|------|--------|--------|
+| 1 | LOW | Changed Argument | `/help` — v2.1.326 changelog adds `/help <command>` for per-command help; official docs table not yet updated | ✋ ON HOLD (recurring from 2026-11-18 — official docs still do not reflect this change) |
+
+_No frontmatter or command drift (20 frontmatter fields, 97 built-in commands still in sync). Version badge date bumped 2026-11-28 → 2026-11-29._
