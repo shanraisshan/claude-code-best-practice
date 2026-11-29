@@ -10,6 +10,18 @@ Tracks updates to the AGENT COLLECTIONS table in `README.md`.
 
 ---
 
+## [2026-11-29 08:42 AM PKT] Agent Collections Update
+
+| # | Priority | Type | Action | Status |
+|---|----------|------|--------|--------|
+| 1 | HIGH | Star | Update msitarzewski/agency-agents ★ from 168k to 171k | COMPLETE (GitHub web page shows "171.0k"; exact ~171,000; crosses three k-boundaries (169k, 170k, 171k); content batch 7 merged Nov 6 + batch 8 merged Nov 9 (commit #1253) confirm active additions; conf 0.95 on stars; RECURRING — milestone crossing) |
+| 2 | LOW | Count | msitarzewski/agency-agents agents 289+ reported (per-dir floor: engineering/66+specialized/59+marketing/37+gis/13+security/12+design/10+testing/9+sales/9+paid-media/7+project-management/7+product/6+support/6+academic/6+spatial-computing/6+finance/5+healthcare/3+research/1+game-dev-subdirs-partial=289+; conf 0.65 below 0.88 threshold; game-development engine subdirs partially unverified; RECURRING oscillation) | INVALID (conf 0.65 below 0.88 threshold; game-development subdir undercounting documented; within oscillation band; no change) |
+| 3 | LOW | Count | VoltAgent/awesome-claude-code-subagents agents 165 vs table 170 (per-dir: 01:12+02:30+03:16+04:19+05:13+06:16+07:17+08:19+09:12+10:11=165; conf 0.85 below 0.88 threshold; methodology mismatch — Nov 11 COMPLETE used README listing 01:13+09:16=170; file-count gives lower totals for cat01 and cat09; no confirmed net removals; RECURRING oscillation) | INVALID (conf 0.85 below 0.88 threshold; methodology mismatch README-listing vs file-count; Nov 11 COMPLETE at higher conf stands; no change) |
+| 4 | LOW | Star | VoltAgent/awesome-claude-code-subagents ★ unchanged (26.8k rounds to 27k; no k-boundary crossed) | INVALID (no k-boundary crossed; RECURRING) |
+| 5 | LOW | Sort | Verify sort order (171k > 27k — stars descending) | COMPLETE (order preserved; RECURRING) |
+
+---
+
 ## [2026-11-11 08:36 AM PKT] Agent Collections Update
 
 | # | Priority | Type | Action | Status |
