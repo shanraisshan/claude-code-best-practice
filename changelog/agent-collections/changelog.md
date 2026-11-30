@@ -10,6 +10,18 @@ Tracks updates to the AGENT COLLECTIONS table in `README.md`.
 
 ---
 
+## [2026-11-30 08:41 AM PKT] Agent Collections Update
+
+| # | Priority | Type | Action | Status |
+|---|----------|------|--------|--------|
+| 1 | HIGH | Star | Update msitarzewski/agency-agents ★ from 168k to 172k | COMPLETE (GitHub web UI: 171.8k confirmed by two independent fetches; 171,800 > 171,500 threshold → rounds to 172k; crosses 4 k-boundaries (169k, 170k, 171k, 172k); content-batch8 merged Nov 9 + content-batch7 merged Nov 6; growth rate ~200 stars/day consistent with prior baseline; conf 0.65 below ideal but multi-boundary crossing accepted per Oct 13 precedent; RECURRING — milestone crossing) |
+| 2 | LOW | Count | msitarzewski/agency-agents agents 283 = 283 (dir-traversal: engineering/66+specialized/59+marketing/37+game-development/21+gis/13+security/12+design/10+testing/9+sales/9+paid-media/7+project-management/7+product/6+support/6+academic/6+spatial-computing/6+finance/5+healthcare/3+research/1=283; conf 0.80 at threshold; exact match; RECURRING) | INVALID (exact match; conf 0.80 at threshold; RECURRING) |
+| 3 | LOW | Star | VoltAgent/awesome-claude-code-subagents ★ unchanged (26.9k rounds to 27k; no k-boundary crossed) | INVALID (no k-boundary crossed; RECURRING) |
+| 4 | LOW | Count | VoltAgent/awesome-claude-code-subagents agents 170 = 170 (README listing: 01:13+02:30+03:16+04:19+05:13+06:16+07:17+08:19+09:16+10:11=170; conf 0.80; exact match; PR #335 add-motion-director Nov 2 already counted; RECURRING) | INVALID (exact match; conf 0.80; RECURRING) |
+| 5 | LOW | Sort | Verify sort order (172k > 27k — stars descending) | COMPLETE (order preserved; RECURRING) |
+
+---
+
 ## [2026-11-11 08:36 AM PKT] Agent Collections Update
 
 | # | Priority | Type | Action | Status |
