@@ -5412,4 +5412,51 @@
 | 30 | LOW | Workflow | humanlayer/humanlayer: Agent 2 found spec→research(sub)→plan→dev→code-review(sub)→ship (inferred from CLAUDE.md Linear stages; confidence 0.82; vs current skill-name-based 6-step) | ON HOLD (RECURRING — inferred workflow, not traced from repo docs; keep current grind-research pipeline) |
 | 31 | LOW | Workflow | github/spec-kit: Agent 1 confirmed same 6 steps (speckit-constitution/specify/plan/tasks/implement/converge); notation uses hyphens vs current dots but steps unchanged | COMPLETE (RECURRING — no change; keep current /speckit.* dot-notation) |
 | 32 | LOW | Sort | Sort order 335k>329k>313k>153k>143k>99.7k(OOS)>76k>64.1k>55.9k>41.1k>26.3k>13.0k — relative positions unchanged | COMPLETE (no re-sort needed) |
+
+---
+
+## [2026-11-30 09:15 AM PKT] Development Workflows Update
+
+| # | Priority | Type | Action | Status |
+|---|----------|------|--------|--------|
+| 1 | HIGH | Star | Update mattpocock/skills ★ from 335k to 336k (Agent 1: 335.7k via HTML WebFetch; stars-don't-fall rule applied) | COMPLETE (RECURRING — updated README table) |
+| 2 | HIGH | Star | Update obra/superpowers ★ from 329k to 330k (Agent 1: 330.0k via HTML WebFetch; stars-don't-fall rule applied) | COMPLETE (RECURRING — updated README table) |
+| 3 | LOW | Star | affaan-m/ECC 313k — no change (Agent 1: 313.1k via HTML; rounds to 313k; unchanged) | COMPLETE (RECURRING — no action) |
+| 4 | LOW | Star | github/spec-kit 153k — no change (Agent 1: 153k confirmed; unchanged) | COMPLETE (RECURRING — no action) |
+| 5 | LOW | Star | garrytan/gstack 143k — no change (Agent 2: 143k; unchanged) | COMPLETE (RECURRING — no action) |
+| 6 | LOW | Star | Fission-AI/OpenSpec 76k — no change (Agent 2: 76k/76,000; unchanged) | COMPLETE (RECURRING — no action) |
+| 7 | LOW | Star | gsd-build/GSD 64.1k — no change (archived; Agent 2: 64.1k; unchanged) | COMPLETE (RECURRING — no action) |
+| 8 | LOW | Star | bmad-code-org/BMAD 55.9k — no change (Agent 2: 55.9k/55,900; unchanged) | COMPLETE (RECURRING — no action) |
+| 9 | LOW | Star | Yeachan-Heo/omc 41.1k — no change (Agent 2: 41.1k/41,100; unchanged) | COMPLETE (RECURRING — no action) |
+| 10 | LOW | Star | EveryInc/CE 26.3k — no change (Agent 2: 26.3k/26,300; unchanged) | COMPLETE (RECURRING — no action) |
+| 11 | LOW | Star | humanlayer/humanlayer 13.0k — no change (Agent 2: 13k/13,000; rounds to 13.0k; unchanged) | COMPLETE (RECURRING — no action) |
+| 12 | LOW | Count | affaan-m/ECC commands 102+ (Agent 1: 99 in commands/ + 3+ in .claude/commands/; confidence 0.70; methodology change combining two directories; counts-don't-fall from 99c) | ON HOLD (RECURRING — methodology change; confidence 0.70 insufficient; keep 99c) |
+| 13 | LOW | Count | affaan-m/ECC skills 286+ (Agent 1: v2.2.0 release notes cite 286; current 328s; counts-don't-fall) | INVALID (RECURRING — counts-don't-fall; keep 328s) |
+| 14 | LOW | Count | affaan-m/ECC agents 72 — confirmed unchanged (Agent 1: 72 enumerated from complete directory listing) | COMPLETE (RECURRING — no action) |
+| 15 | LOW | Count | github/spec-kit commands 9 — confirmed unchanged (Agent 1: 9 in templates/commands/) | COMPLETE (RECURRING — no action) |
+| 16 | LOW | Count | obra/superpowers skills 15 — confirmed unchanged (Agent 1: 15 enumerated from complete skills/ listing) | COMPLETE (RECURRING — no action) |
+| 17 | LOW | Count | mattpocock/skills skills 39 — confirmed unchanged (Agent 1: 20 engineering + 7 productivity + 4 misc + 8 in-progress = 39) | COMPLETE (RECURRING — no action) |
+| 18 | LOW | Count | garrytan/gstack skills 62 — confirmed unchanged (Agent 2: 62 from docs/skills.md authoritative catalog) | COMPLETE (RECURRING — no action) |
+| 19 | LOW | Count | Fission-AI/OpenSpec skills 17 — confirmed unchanged (Agent 2: 13 in skills/ + 4 in .agents/skills/ = 17; matches current 17s from Nov 29 update) | COMPLETE (RECURRING — no action) |
+| 20 | LOW | Count | Fission-AI/OpenSpec commands 12 (Agent 2: 12 openspec-* skill folders counted as slash commands; methodology change from current 0c; counts-don't-fall) | INVALID (RECURRING — methodology change counting skills as commands; keep 0c) |
+| 21 | LOW | Count | bmad-code-org/BMAD skills 31 (Agent 2: 12 core-tools + 14 method + 1 creative + 3 toolsmith + 1 founder = 31; method page shows "View all files" suggesting truncation; counts-don't-fall from 32s) | ON HOLD (RECURRING — counts-don't-fall; "View all files" truncation risk; keep 32s) |
+| 22 | LOW | Count | bmad-code-org/BMAD agents 0 (Agent 2: agents embedded in skill files, no separate .md agent definitions; counts-don't-fall from 7a) | INVALID (RECURRING — counts-don't-fall; embedded agent methodology established; keep 7a) |
+| 23 | LOW | Count | EveryInc/CE skills 39 (Agent 2: 38 in root skills/ + 1 in .agents/skills/; .agents/skills/ methodology change; counts-don't-fall from 38s; second consecutive finding of 39) | ON HOLD (RECURRING — second consecutive but methodology change; .agents/skills/ unresolved for CE; keep 38s) |
+| 24 | LOW | Count | EveryInc/CE commands 1 — confirmed unchanged (Agent 2: .claude/commands/triage-prs.md) | COMPLETE (RECURRING — no action) |
+| 25 | LOW | Count | humanlayer/humanlayer skills 29 — confirmed unchanged (Agent 2: 29 in .claude/skills/) | COMPLETE (RECURRING — no action) |
+| 26 | LOW | Count | Yeachan-Heo/omc agents 19, skills 84, commands 21 — all confirmed unchanged | COMPLETE (RECURRING — no action) |
+| 27 | LOW | Count | gsd-build/GSD agents 33 — confirmed unchanged (Agent 2: 33 in agents/; archived) | COMPLETE (RECURRING — no action) |
+| 28 | LOW | Count | gsd-build/GSD commands 67 (Agent 2: 67 enumerated in commands/gsd/; archived; counts-don't-fall from 85c) | INVALID (RECURRING — counts-don't-fall; archived; keep 85c) |
+| 29 | LOW | Workflow | github/spec-kit: speckit-constitution/specify/plan/tasks/implement/converge (hyphens vs current dots; same 6 steps) | ON HOLD (RECURRING — notation change only; keep current /speckit.* dot-notation) |
+| 30 | LOW | Workflow | affaan-m/ECC: plan→tdd-workflow→implement→code-review→build-fix→security-scan→save-session→learn (8-step chain reset from current 7-step) | ON HOLD (RECURRING — chain reset; keep current plan/test/implement/review/verify/remember/improve pipeline) |
+| 31 | LOW | Workflow | obra/superpowers: brainstorming→using-git-worktrees→writing-plans→executing-plans→tdd→requesting-code-review→finishing (7-step; executing-plans vs subagent-driven-development oscillation; confidence 0.88) | ON HOLD (RECURRING — chain oscillation executing-plans/subagent-driven-development; keep current 8-step with subagent-driven-development) |
+| 32 | LOW | Workflow | mattpocock/skills: setup-matt-pocock-skills→grill-with-docs→to-spec→to-tickets→implement-spec→tdd→code-review→pr (8-step; starts with setup-matt-pocock-skills vs current grill-me start) | ON HOLD (RECURRING — chain reset; keep current 9-step starting with grill-me) |
+| 33 | LOW | Workflow | Fission-AI/OpenSpec: openspec-explore→openspec-propose→review-plan→openspec-apply-change→openspec-verify-change→openspec-archive-change (6-step adding review-plan; vs current 5-step without review; confidence 0.80; possible reversion after Nov 26 simplification) | ON HOLD (RECURRING — potential review-step reversion; confidence 0.80; keep current 5-step) |
+| 34 | LOW | Workflow | garrytan/gstack: autoplan→plan-eng-review→office-hours→build-check(sub)→qa(sub)→gstack-ship→land-and-deploy (7-step; plan-eng-review appears as top-level vs current pipeline without it; v1.105.2.0 Nov 30 activity) | ON HOLD (RECURRING — chain oscillation; keep current 7-step /office-hours→/autoplan→/review→/qa→/gstack-ship→/land-and-deploy→/retro) |
+| 35 | LOW | Workflow | bmad-code-org/BMAD: bmad→bmad-facilitate→bmad-agent-pm(sub)→bmad-agent-ux-designer(sub)→bmad-agent-architect(sub)→bmad-agent-po→bmad-agent-dev(sub)→bmad-build (8-step; v7.0.0 major release Nov 29; confidence 0.85; severe oscillation history) | ON HOLD (RECURRING — v7.0.0 major release but severe oscillation history; keep current brainstorming/facilitate/build pipeline pending second confirmation) |
+| 36 | LOW | Workflow | EveryInc/CE: ce-brainstorm→ce-plan→ce-work(sub)→ce-simplify-code(sub)→ce-code-review(sub)→ce-compound→lfg→ce-debug(sub)→ce-babysit-pr(sub) (9-step; lfg/ce-debug/ce-babysit-pr added; confidence 0.82; chain reset) | ON HOLD (RECURRING — chain reset; keep current 7-step) |
+| 37 | LOW | Workflow | Yeachan-Heo/omc: deep-interview→ralplan→autopilot→team-plan(sub)→team-prd(sub)→team-exec(sub)→team-verify(sub)→team-fix(sub)→ralph (9-step; omc-setup absent; different structure from current pipeline) | ON HOLD (RECURRING — chain reset; keep current 9-step starting with omc-setup) |
+| 38 | LOW | Workflow | humanlayer/humanlayer: grind-research→grind-design-discussion→codebase-design(sub)→html-mockups(sub)→implement(sub)→test-it-locally(sub)→bump-version (7-step; html-mockups added, subagent-orchestrator absent; confidence 0.72; chain oscillation) | ON HOLD (RECURRING — chain oscillation; keep current 6-step with subagent-orchestrator) |
+| 39 | LOW | Sort | Sort order 336k>330k>313k>153k>143k>99.7k(OOS)>76k>64.1k>55.9k>41.1k>26.3k>13.0k — relative positions unchanged | COMPLETE (no re-sort needed) |
+| 40 | INFO | Infra | shields.io blocked (empty responses — RECURRING); GitHub API (api.github.com) returned 403 for all requests (Agent 2 note); gh CLI also 403; WebFetch HTML used for all star verification by both agents | ON HOLD (RECURRING — WebFetch/HTML method confirmed authoritative) |
 | 33 | INFO | Badge | Updated README.md last-updated badge to Nov 29, 2026 9:19 AM PKT | COMPLETE |
