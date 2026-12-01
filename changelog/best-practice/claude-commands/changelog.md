@@ -1876,3 +1876,7 @@ _No frontmatter or command drift (20 frontmatter fields, 97 built-in commands st
 |---|----------|------|--------|--------|
 | 1 | HIGH | New Command | Add `/plugin-authoring` to Extensions tag — Load the reference Claude works from to write a mod; skill from a built-in plugin, can be turned off in `/plugin`; requires v2.1.287+ (count 97 → 98) | ✅ COMPLETE (added as #50 in Extensions tag; downstream rows 50–97 renumbered 51–98; count heading updated 97 → 98) |
 | 2 | LOW | Changed Argument | `/help` — v2.1.326 changelog adds `/help <command>` for per-command help; official docs table not yet updated | ✋ ON HOLD (recurring from 2026-11-18 — official docs still do not reflect this change) |
+
+## [2026-12-01 11:05 AM PKT] Claude Code v2.1.333
+
+No priority action items — report is fully in sync with official documentation (20 frontmatter fields, 98 built-in commands). Version badge bumped v2.1.332 → v2.1.333.
