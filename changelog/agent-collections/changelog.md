@@ -10,6 +10,18 @@ Tracks updates to the AGENT COLLECTIONS table in `README.md`.
 
 ---
 
+## [2026-12-01 08:41 AM PKT] Agent Collections Update
+
+| # | Priority | Type | Action | Status |
+|---|----------|------|--------|--------|
+| 1 | HIGH | Star | Update msitarzewski/agency-agents ★ from 168k to 172k | COMPLETE (GitHub page 172,400 confirmed twice by WebFetch; 172,400 > 171,500 threshold → rounds to 172k; k-boundary crossed ×4 (169k,170k,171k,172k); RECURRING — milestone crossing; conf 0.83; active development Nov 6–9 content batches 7+8) |
+| 2 | LOW | Count | msitarzewski/agency-agents agents 283 → 284 (git tree API + dir browse: academic/6+design/10+engineering/66+finance/5+game-dev/21+gis/13+healthcare/3+integrations/1+marketing/37+paid-media/7+product/6+project-management/7+research/1+sales/9+security/12+spatial-computing/6+specialized/59+support/6+testing/9=284; strategy/ excluded as docs; conf 0.83 below 0.88 threshold; RECURRING oscillation) | INVALID (RECURRING oscillation; conf 0.83 below 0.88 threshold; +1 within oscillation band; strategy/ exclusion methodology consistent; no change) |
+| 3 | LOW | Star | VoltAgent/awesome-claude-code-subagents ★ unchanged (26,900 exact; rounds to 27k; no k-boundary crossed) | INVALID (no k-boundary crossed; RECURRING) |
+| 4 | LOW | Count | VoltAgent/awesome-claude-code-subagents agents 170 → 166 (dir-traversal: 01:13+02:30+03:16+04:19+05:13+06:16+07:17+08:19+09:12+10:11=166; conf 0.91 above threshold BUT methodology mismatch persists — Nov 11 COMPLETE established 170 at conf 0.87 via README listing with 09:16; dir-traversal gives 09:12; no confirmed file deletions from meta-orchestration since Nov 11; RECURRING oscillation between 166–170 for cat09) | INVALID (RECURRING oscillation; cat09 methodology mismatch dir-traversal/12 vs README-listing/16 persists since Oct 23; Nov 11 COMPLETE at conf 0.87 via README listing stands; no confirmed net removals; no change) |
+| 5 | LOW | Sort | Verify sort order (172k > 27k — stars descending) | COMPLETE (order preserved; RECURRING) |
+
+---
+
 ## [2026-11-11 08:36 AM PKT] Agent Collections Update
 
 | # | Priority | Type | Action | Status |
