@@ -1880,3 +1880,13 @@ _No frontmatter or command drift (20 frontmatter fields, 97 built-in commands st
 ## [2026-12-01 11:05 AM PKT] Claude Code v2.1.333
 
 No priority action items — report is fully in sync with official documentation (20 frontmatter fields, 98 built-in commands). Version badge bumped v2.1.332 → v2.1.333.
+
+---
+
+## [2026-12-02 11:04 AM PKT] Claude Code v2.1.334
+
+| # | Priority | Type | Action | Status |
+|---|----------|------|--------|--------|
+| 1 | LOW | Changed Argument | `/help` — v2.1.326 changelog adds `/help <command>` for per-command help; official docs table not yet updated | ✋ ON HOLD (recurring from 2026-11-18 — official docs still do not reflect this change) |
+
+_No frontmatter or command drift (20 frontmatter fields, 98 built-in commands still in sync). Version badge bumped v2.1.333 → v2.1.334._
