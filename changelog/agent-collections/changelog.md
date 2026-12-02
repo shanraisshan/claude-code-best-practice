@@ -10,6 +10,18 @@ Tracks updates to the AGENT COLLECTIONS table in `README.md`.
 
 ---
 
+## [2026-12-02 08:39 AM PKT] Agent Collections Update
+
+| # | Priority | Type | Action | Status |
+|---|----------|------|--------|--------|
+| 1 | HIGH | Star | Update msitarzewski/agency-agents ★ from 168k to 173k | COMPLETE (GitHub page shows ~172.6k; 172,600 > 172,500 threshold → rounds to 173k; 5 k-boundaries crossed since 168k; research conf 0.90 on stars via webpage display; RECURRING — milestone crossing; content batches #1199–#1208 merged Nov 6–9; ongoing active development) |
+| 2 | LOW | Count | msitarzewski/agency-agents agents 283 = 283 (git tree API reconstructed from two partial reads; engineering/66+specialized/59+marketing/37+game-development/21+gis/13+security/12+design/10+testing/9+sales/9+paid-media/7+project-management/7+academic/6+support/6+spatial-computing/6+product/6+finance/5+healthcare/3+research/1=283; strategy/ excluded as runbooks/playbooks; conf 0.65 below 0.88 threshold; RECURRING oscillation; exact match with table) | INVALID (exact match; conf 0.65 below 0.88 threshold; RECURRING) |
+| 3 | LOW | Star | VoltAgent/awesome-claude-code-subagents ★ unchanged (26,900 exact; rounds to 27k; no k-boundary crossed) | INVALID (no k-boundary crossed; RECURRING) |
+| 4 | LOW | Count | VoltAgent/awesome-claude-code-subagents agents 170 = 170 (166 in-repo .md agent files + 4 external-linked repos = 170; full git tree returned in one pass; conf 0.95; exact match with table; no commits after Nov 2, 2026) | INVALID (exact match; conf 0.95 above threshold; RECURRING) |
+| 5 | LOW | Sort | Verify sort order (173k > 27k — stars descending) | COMPLETE (order preserved; RECURRING) |
+
+---
+
 ## [2026-11-11 08:36 AM PKT] Agent Collections Update
 
 | # | Priority | Type | Action | Status |
