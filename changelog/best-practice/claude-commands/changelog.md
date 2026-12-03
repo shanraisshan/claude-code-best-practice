@@ -1890,3 +1890,15 @@ No priority action items — report is fully in sync with official documentation
 | 1 | LOW | Changed Argument | `/help` — v2.1.326 changelog adds `/help <command>` for per-command help; official docs table not yet updated | ✋ ON HOLD (recurring from 2026-11-18 — official docs still do not reflect this change) |
 
 _No frontmatter or command drift (20 frontmatter fields, 98 built-in commands still in sync). Version badge bumped v2.1.333 → v2.1.334._
+
+---
+
+## [2026-12-03 11:05 AM PKT] Claude Code v2.1.335
+
+| # | Priority | Type | Action | Status |
+|---|----------|------|--------|--------|
+| 1 | HIGH | New Command | Add `/access` to Auth tag — open a read-only list of the verification programs your account is in, such as the Cyber Verification Program; count updated 98 → 99 | ✅ COMPLETE (added as #1 in Auth tag; all rows renumbered 1–98 → 2–99; count heading updated → 99) |
+| 2 | MED | Changed Description | Update `/desktop` — platform restriction "macOS or x64 Windows" is out of date; ARM Windows (v2.1.334) and Linux desktop (v2.1.335) now supported | ✅ COMPLETE (replaced platform-specific text with requirements doc link at #72 in Remote tag) |
+| 3 | MED | Changed Description | Update `/mcp` — argument syntax changed from `[reconnect (<server>\|all)\|enable\|disable [...]]` to `[(reconnect\|enable\|disable) (<server>\|all)]`; description reworded per official docs | ✅ COMPLETE (signature and description updated at #49 in Extensions tag) |
+| 4 | MED | Changed Description | Update `/focus` — official docs dropped subagent-count detail, background-task-notification collapse detail, and VS Code extension toggle note | ✅ COMPLETE (description updated at #12 in Config tag) |
+| 5 | LOW | Changed Argument | `/help` — v2.1.326 changelog adds `/help <command>` for per-command help; official docs table not yet updated | ✋ ON HOLD (recurring from 2026-11-18 — official docs still do not reflect this change) |
