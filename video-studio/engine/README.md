@@ -1,11 +1,11 @@
 # Video studio engine
 
-Makes short narrated videos with the pixel Claude mascot: a local Kokoro voice, burned-in subtitles, a mouth that follows the voice, and scenes rendered frame by frame from HTML.
+Makes short narrated videos with the pixel Claude mascot: sentence-by-sentence narration, burned-in subtitles, a mouth that follows the voice, and scenes rendered frame by frame from HTML.
 
 ## Pipeline
 
 ```
-script.md ──► tts.mjs (Kokoro) ──► build.cjs tts ──► timeline.json + narration.wav + <name>.srt
+script.md ──► tts.mjs (voice) ──► build.cjs tts ──► timeline.json + narration.wav + <name>.srt
                                                           │
 scenes.html.tpl ◄─────────────── window.render(frame) ◄───┘
         │
@@ -25,6 +25,8 @@ cd video-studio/engine && npm install
 ```
 
 The Kokoro model (about 90 MB) downloads on the first run. To stay offline, point `KOKORO_CACHE` at a folder that already holds `onnx-community/Kokoro-82M-v1.0-ONNX`.
+
+To use the global MiniMax speech API, set `MINIMAX_API_KEY` in the build environment and add `"minimax": {}` to the video's `video.json`. Each uncached sentence is sent to MiniMax and saved as a WAV clip. To choose a voice, set `"minimax": { "voice": "English_expressive_narrator" }`, replacing the default voice ID shown here. The engine also applies the video's `speed` and `sayAs` settings.
 
 ## Make a video
 
