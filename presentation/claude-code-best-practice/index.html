@@ -1008,7 +1008,13 @@
 <g fill="#2e7d32" text-anchor="middle"><text x="125" y="288" font-size="15.5" font-weight="700">final answer</text><text x="125" y="306" font-size="13.5">(no tool call &#8594;</text><text x="125" y="322" font-size="13.5">loop ends)</text></g></g>
 </svg></div>
         </div>
-        <div style="margin-top: 40px; text-align: center;">
+        <div style="margin-top: 28px; text-align: center;">
+            <div style="display: inline-block; background: #e8f5e9; border: 1px solid #a5d6a7; border-radius: 12px; padding: 10px 26px;">
+                <div style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.12em; color: #5f7a63; font-weight: 600; margin-bottom: 2px;">A more precise, more literal title</div>
+                <div style="font-size: 1.5rem; font-weight: 700; color: #1b5e20; letter-spacing: -0.01em;">Agents are models choosing tools in a loop that a harness runs.</div>
+            </div>
+        </div>
+        <div style="margin-top: 22px; text-align: center;">
             <p style="font-size: 2.3rem; font-weight: 700; color: #1a1a1a; margin: 0 0 6px; letter-spacing: -0.02em;">Claude Code = the harness (tools + loop). <span style="color: #C0392B;">Claude Code + Claude = the agent.</span></p>
             <p style="font-size: 1.2rem; color: #444; margin: 0 0 3px;">The previous slide showed one pass of this loop (Turn &times; 1 &middot; Inference &times; 2). Real tasks go around it many times &mdash; every <code>env.state = tools.run(...)</code> result is added to the context.</p>
             <p style="font-size: 1.2rem; color: #666; margin: 0; font-style: italic;">Barry&rsquo;s <code>while True</code> has no exit; in practice the loop ends when the model replies without a tool call.</p>
