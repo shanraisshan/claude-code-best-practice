@@ -972,9 +972,53 @@
     </div>
 
     <!-- ============================================================ -->
-    <!-- SLIDE 21: Harness (1 of 2) &mdash; mind, methods, memory       -->
+    <!-- SLIDE 21: Agents are models using tools in a loop             -->
     <!-- ============================================================ -->
-    <div class="slide" data-slide="21">
+    <div class="slide" data-slide="21" style="padding: 40px 48px; max-width: 1560px;">
+        <h1 style="margin-bottom: 18px; padding-bottom: 12px;">&#x1F501; Agents are models using tools in a loop</h1>
+        <div style="display: flex; gap: 32px; align-items: flex-start; margin-top: 0;">
+            <!-- Left: Barry's code -->
+            <div style="flex: 0 0 45%; min-width: 0;">
+                <div class="code-block" style="margin: 0; font-size: 1.12rem; line-height: 1.95; padding: 18px 16px; overflow-x: hidden; display: flex; flex-direction: column;"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;"><span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:#C0392B;color:#fff;font-size:0.72rem;font-weight:700;font-family:system-ui,sans-serif;flex-shrink:0;">1</span><span style="flex:1;white-space:pre;">env <span class="key">=</span> <span class="cmd">Environment</span>()</span></div><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;"><span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:#C0392B;color:#fff;font-size:0.72rem;font-weight:700;font-family:system-ui,sans-serif;flex-shrink:0;">2</span><span style="flex:1;white-space:pre;">tools <span class="key">=</span> <span class="cmd">Tools</span>(env)</span></div><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;"><span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:#C0392B;color:#fff;font-size:0.72rem;font-weight:700;font-family:system-ui,sans-serif;flex-shrink:0;">3</span><span style="flex:1;white-space:pre;">system_prompt <span class="key">=</span> <span class="string">"Goals, constraints, and how to act"</span></span></div><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;"><span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:#C0392B;color:#fff;font-size:0.72rem;font-weight:700;font-family:system-ui,sans-serif;flex-shrink:0;">5</span><span style="flex:1;white-space:pre;"><span class="key">while</span> <span class="key">True</span>:</span></div><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;"><span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:#C0392B;color:#fff;font-size:0.72rem;font-weight:700;font-family:system-ui,sans-serif;flex-shrink:0;">4</span><span style="flex:1;white-space:pre;">    action <span class="key">=</span> llm.<span class="cmd">run</span>(system_prompt + env.state)</span></div><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;"><span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:#C0392B;color:#fff;font-size:0.72rem;font-weight:700;font-family:system-ui,sans-serif;flex-shrink:0;">6</span><span style="flex:1;white-space:pre;">    env.state <span class="key">=</span> tools.<span class="cmd">run</span>(action)</span></div></div>
+                <div style="display: flex; align-items: center; gap: 12px; margin-top: 14px;">
+                    <img src="../assets/harness/agents-tools-in-a-loop-talk.png" alt="Barry Zhang presenting at AI Engineer Summit 2025" onerror="this.style.display='none'" style="width: 340px; object-fit: cover; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.15);" />
+                    <p style="font-size: 1.15rem; color: #444; margin: 0; line-height: 1.4;"><span style="font-weight: 600; color: #1a1a1a;">Barry Zhang, Anthropic</span> &mdash; <a href="https://www.youtube.com/watch?v=D7_ipDqhtwk" target="_blank" rel="noopener noreferrer" style="color: #0d47a1; text-decoration: underline;">&ldquo;How We Build Effective Agents&rdquo;</a>, AI Engineer Summit 2025</p>
+                </div>
+            </div>
+            <!-- Right: slide-20 diagram annotated -->
+            <div style="flex: 1; min-width: 0;"><svg viewBox="0 0 650 350" style="width:100%;height:auto;display:block;" font-family="system-ui, sans-serif">
+<defs><marker id="ah" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 Z" fill="#444"/></marker></defs>
+<rect x="190" y="8" width="456" height="338" rx="16" fill="rgba(192,57,43,0.04)" stroke="#C0392B" stroke-width="2.5" stroke-dasharray="8 5"/>
+<rect x="355" y="-2" width="110" height="30" rx="15" fill="#C0392B"/><text x="410" y="19" text-anchor="middle" font-size="16" font-weight="800" fill="#fff" letter-spacing="1.5">AGENT</text>
+<g font-size="15" font-weight="700" text-anchor="middle" fill="#1a1a1a">
+<rect x="15" y="38" width="90" height="30" rx="6" fill="#eee" stroke="#999"/><text x="60" y="59">You</text>
+<rect x="182" y="38" width="136" height="30" rx="6" fill="#fff3e0" stroke="#ef6c00"/><text x="250" y="59">Coding Assistant</text>
+<rect x="412" y="38" width="136" height="30" rx="6" fill="#f3e5f5" stroke="#7b1fa2"/><text x="480" y="59">Language Model</text></g>
+<g stroke="#bbb" stroke-width="1.5" stroke-dasharray="3 4"><line x1="60" y1="68" x2="60" y2="346"/><line x1="250" y1="68" x2="250" y2="346"/><line x1="480" y1="68" x2="480" y2="346"/></g>
+<g font-size="15.5" fill="#1a1a1a">
+<line x1="60" y1="98" x2="247" y2="98" stroke="#444" stroke-width="2.5" marker-end="url(#ah)"/><text x="155" y="90" text-anchor="middle" font-size="15.5">goal</text>
+<line x1="250" y1="136" x2="477" y2="136" stroke="#444" stroke-width="2.5" marker-end="url(#ah)"/><text x="262" y="128">prompt + state</text><circle cx="410" cy="123" r="11" fill="#C0392B"/><text x="410" y="128" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">3</text><circle cx="434" cy="123" r="11" fill="#C0392B"/><text x="434" y="128" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">4</text>
+<line x1="480" y1="174" x2="253" y2="174" stroke="#444" stroke-width="2.5" marker-end="url(#ah)"/><text x="262" y="166">action: ReadFile main.go</text>
+<path d="M250 192 H286 V218 H254" fill="none" stroke="#444" stroke-width="2.5" marker-end="url(#ah)"/><text x="296" y="210">run tool &#8594; result</text><circle cx="440" cy="205" r="11" fill="#C0392B"/><text x="440" y="210" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">2</text><circle cx="464" cy="205" r="11" fill="#C0392B"/><text x="464" y="210" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">6</text><circle cx="488" cy="205" r="11" fill="#C0392B"/><text x="488" y="210" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">1</text>
+<line x1="250" y1="254" x2="477" y2="254" stroke="#444" stroke-width="2.5" marker-end="url(#ah)"/><text x="262" y="246">result (new env.state)</text>
+<path d="M518 112 H534 V260 H518" fill="none" stroke="#C0392B" stroke-width="2.5"/>
+<text x="560" y="192" font-size="28" fill="#C0392B" font-weight="700" text-anchor="middle">&#8634;</text><circle cx="560" cy="216" r="11" fill="#C0392B"/><text x="560" y="221" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">5</text>
+<text transform="translate(596,186) rotate(-90)" text-anchor="middle" font-size="14" font-weight="700" fill="#C0392B">repeat N times</text>
+<line x1="250" y1="334" x2="63" y2="334" stroke="#2e7d32" stroke-width="2.5" stroke-dasharray="5 4" marker-end="url(#ah)"/>
+<g fill="#2e7d32" text-anchor="middle"><text x="125" y="288" font-size="15.5" font-weight="700">final answer</text><text x="125" y="306" font-size="13.5">(no tool call &#8594;</text><text x="125" y="322" font-size="13.5">loop ends)</text></g></g>
+</svg></div>
+        </div>
+        <div style="margin-top: 40px; text-align: center;">
+            <p style="font-size: 2.3rem; font-weight: 700; color: #1a1a1a; margin: 0 0 6px; letter-spacing: -0.02em;">Claude Code = the harness (tools + loop). <span style="color: #C0392B;">Claude Code + Claude = the agent.</span></p>
+            <p style="font-size: 1.2rem; color: #444; margin: 0 0 3px;">The previous slide showed one pass of this loop (Turn &times; 1 &middot; Inference &times; 2). Real tasks go around it many times &mdash; every <code>env.state = tools.run(...)</code> result is added to the context.</p>
+            <p style="font-size: 1.2rem; color: #666; margin: 0; font-style: italic;">Barry&rsquo;s <code>while True</code> has no exit; in practice the loop ends when the model replies without a tool call.</p>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- SLIDE 22: Harness (1 of 2) &mdash; mind, methods, memory       -->
+    <!-- ============================================================ -->
+    <div class="slide" data-slide="22">
         <h1>&#x1F4AA; Harness &mdash; the body around the brain</h1>
         <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; margin: 28px 0;">
             <div class="col-card" style="flex: 0 1 calc(33.333% - 12px); border-left: 4px solid #009688; text-align: center;">
@@ -1017,9 +1061,9 @@
     </div>
 
     <!-- ============================================================ -->
-    <!-- SLIDE 22: Harness (2 of 2) &mdash; senses, rules, reflexes     -->
+    <!-- SLIDE 23: Harness (2 of 2) &mdash; senses, rules, reflexes     -->
     <!-- ============================================================ -->
-    <div class="slide" data-slide="22">
+    <div class="slide" data-slide="23">
         <h1>&#x1F4AA; Harness &mdash; the body around the brain</h1>
         <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; margin: 28px 0;">
             <div class="col-card" style="flex: 0 1 calc(33.333% - 12px); border-left: 4px solid #4caf50; text-align: center;">
@@ -1054,9 +1098,9 @@
     </div>
 
     <!-- ============================================================ -->
-    <!-- SLIDE 23: Problem solved with harness &mdash; success case     -->
+    <!-- SLIDE 24: Problem solved with harness &mdash; success case     -->
     <!-- ============================================================ -->
-    <div class="slide" data-slide="23">
+    <div class="slide" data-slide="24">
         <h1>&#x1F389; Yayyyyy! Problem solved with harness</h1>
         <p>The harness reaches out via <strong>WebSearch</strong> and fetches a real answer from live sources.</p>
         <div style="text-align: center; margin: 24px 0;">
@@ -1065,9 +1109,9 @@
     </div>
 
     <!-- ============================================================ -->
-    <!-- SLIDE 24: Suspense / transition &mdash; But...?                -->
+    <!-- SLIDE 25: Suspense / transition &mdash; But...?                -->
     <!-- ============================================================ -->
-    <div class="slide" data-slide="24">
+    <div class="slide" data-slide="25">
         <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 75vh; text-align: center;">
             <div style="font-size: 12rem; color: #3f51b5; line-height: 1; font-weight: 700;">?</div>
             <p style="font-size: 1.6rem; color: #555; margin: 24px 0 0; max-width: 900px; font-weight: 600;">Really?</p>
@@ -1075,9 +1119,9 @@
     </div>
 
     <!-- ============================================================ -->
-    <!-- SLIDE 25: Non-determinism 1 &mdash; Refuses to use tools       -->
+    <!-- SLIDE 26: Non-determinism 1 &mdash; Refuses to use tools       -->
     <!-- ============================================================ -->
-    <div class="slide" data-slide="25">
+    <div class="slide" data-slide="26">
         <h1>&#x1F4AA; Non-determinism &mdash; Doesn&rsquo;t always use its tools</h1>
         <p>Similar prompt &mdash; but this time <strong>the model decided not to use the tool</strong>.</p>
         <div style="text-align: center; margin: 24px 0;">
@@ -1086,9 +1130,9 @@
     </div>
 
     <!-- ============================================================ -->
-    <!-- SLIDE 26: Non-determinism 2 &mdash; Tools can fail             -->
+    <!-- SLIDE 27: Non-determinism 2 &mdash; Tools can fail             -->
     <!-- ============================================================ -->
-    <div class="slide" data-slide="26">
+    <div class="slide" data-slide="27">
         <h1>&#x1F4AA; Non-determinism &mdash; Tools can fail</h1>
         <p>The model first tried <strong>one source</strong> &mdash; it <strong>failed (403)</strong> &mdash; so it fell back to <strong>another</strong>.</p>
         <div style="text-align: center; margin: 24px 0;">
@@ -1097,9 +1141,9 @@
     </div>
 
     <!-- ============================================================ -->
-    <!-- SLIDE 27: The Two Problems &mdash; what we're solving          -->
+    <!-- SLIDE 28: The Two Problems &mdash; what we're solving          -->
     <!-- ============================================================ -->
-    <div class="slide" data-slide="27">
+    <div class="slide" data-slide="28">
         <h1>&#x1F6A8; Problem Statement</h1>
         <ol style="padding-left: 32px; margin: 40px 0 0 0; line-height: 2;">
             <li style="font-size: 1.25rem; color: #444; margin-bottom: 24px;">
@@ -1114,9 +1158,9 @@
     </div>
 
     <!-- ============================================================ -->
-    <!-- SLIDE 28: Vibe Coding &mdash; Karpathy&rsquo;s original tweet  -->
+    <!-- SLIDE 29: Vibe Coding &mdash; Karpathy&rsquo;s original tweet  -->
     <!-- ============================================================ -->
-    <div class="slide" data-slide="28">
+    <div class="slide" data-slide="29">
         <h1>Vibe Coding &mdash; Andrej Karpathy</h1>
         <div style="text-align: center; margin: 16px 0;">
             <img src="../assets/concepts/vibe-coding.jpg" alt="Andrej Karpathy's Feb 3 2025 tweet coining 'vibe coding' — 'fully give in to the vibes, embrace exponentials, and forget that the code even exists'" style="max-width: 100%; max-height: 55vh; border-radius: 12px; box-shadow: 0 4px 24px rgba(0,0,0,0.12);" />
@@ -1126,9 +1170,9 @@
     </div>
 
     <!-- ============================================================ -->
-    <!-- SLIDE 29: Vibe Coding — A Skeptic's View                      -->
+    <!-- SLIDE 30: Vibe Coding — A Skeptic's View                      -->
     <!-- ============================================================ -->
-    <div class="slide" data-slide="29">
+    <div class="slide" data-slide="30">
         <h1>Vibe Coding &mdash; Robert C. &ldquo;Uncle Bob&rdquo; Martin</h1>
         <div style="display: grid; grid-template-columns: 45fr 55fr; gap: 40px; align-items: start; margin-top: 16px;">
             <!-- Left column: Uncle Bob image -->
@@ -1145,9 +1189,9 @@
     </div>
 
     <!-- ============================================================ -->
-    <!-- SLIDE 30: Vibe Coding vs Agentic Engineering                   -->
+    <!-- SLIDE 31: Vibe Coding vs Agentic Engineering                   -->
     <!-- ============================================================ -->
-    <div class="slide" data-slide="30">
+    <div class="slide" data-slide="31">
         <h1>Vibe Coding vs Agentic Engineering</h1>
         <div class="two-col">
             <div>
@@ -1216,7 +1260,7 @@ todoapp/
     <!-- ============================================================ -->
 
     <!-- Slide 8: Agents Section Divider -->
-    <div class="slide section-slide" data-slide="31" data-level="agents">
+    <div class="slide section-slide" data-slide="32" data-level="agents">
         <div class="slide-viewport-content">
             <h1>👤 Agents</h1>
             <div style="text-align: center; margin: 12px auto 20px auto;">
@@ -1274,7 +1318,7 @@ todoapp/
     </div>
 
     <!-- Slide 9: The Restaurant Kitchen -->
-    <div class="slide" data-slide="32">
+    <div class="slide" data-slide="33">
         <div style="min-height: calc(100vh - 120px);">
             <h1>Create your first agent &mdash; <code>/agents</code></h1>
             <div style="max-width: 600px;">
@@ -1328,7 +1372,7 @@ todoapp/
     </div>
 
     <!-- Slide 10: Prompting vs Agent table -->
-    <div class="slide" data-slide="33">
+    <div class="slide" data-slide="34">
         <div style="min-height: calc(100vh - 120px);">
             <h1>Demo</h1>
             <video
@@ -1379,7 +1423,7 @@ todoapp/
     </div>
 
     <!-- Slide: Agent Created (image only) -->
-    <div class="slide" data-slide="34" data-level="agents">
+    <div class="slide" data-slide="35" data-level="agents">
         <h1>&#x1F389; Yayyyyy! Problem solved with agents</h1>
         <div style="min-height: calc(100vh - 200px); display: flex; align-items: center; justify-content: center;">
             <img src="../assets/concepts/agents/agent-created.png" alt="Agent created" style="max-width: 1200px; max-height: 80vh; width: 100%; height: auto; display: block; margin: 0 auto; border-radius: 8px; box-shadow: 0 4px 16px rgba(0,0,0,0.1);" />
@@ -1424,7 +1468,7 @@ todoapp/
     </div>
 
     <!-- Slide 27: Skeptical counter-beat (mirrors slide 17) -->
-    <div class="slide" data-slide="35" data-level="agents">
+    <div class="slide" data-slide="36" data-level="agents">
         <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: calc(100vh - 120px); text-align: center;">
             <div style="font-size: 12rem; color: #3f51b5; line-height: 1; font-weight: 700;">?</div>
             <p style="font-size: 1.6rem; color: #555; margin: 24px 0 0; max-width: 900px; font-weight: 600;">Not so fast...</p>
@@ -1469,7 +1513,7 @@ todoapp/
     </div>
 
     <!-- Slide 28: Callback to problem statement — agents solve half -->
-    <div class="slide" data-slide="36" data-level="agents">
+    <div class="slide" data-slide="37" data-level="agents">
         <h1>&#x1F6A8; Problem Statement</h1>
         <div style="min-height: calc(100vh - 120px);">
         <ol style="padding-left: 32px; margin: 40px 0 0 0; line-height: 2;">
@@ -1523,7 +1567,7 @@ todoapp/
     </div>
 
     <!-- Slide 13: Agent Config Fields -->
-    <div class="slide" data-slide="37" data-level="agents">
+    <div class="slide" data-slide="38" data-level="agents">
             <h1>Agent config fields with frontmatter</h1>
             <div style="margin: 24px 0;">
                 <div class="field-row" style="padding-bottom: 6px; border-bottom: 2px solid #ddd;">
@@ -1613,7 +1657,7 @@ todoapp/
     </div>
 
     <!-- Slide 30: Agent tips and tricks — part 1 -->
-    <div class="slide" data-slide="38" data-level="agents">
+    <div class="slide" data-slide="39" data-level="agents">
         <h1><code>claude-code-best-practice</code> Tips &amp; Tricks</h1>
         <div style="min-height: calc(100vh - 200px); display: flex; align-items: center; justify-content: center;">
             <img src="../assets/concepts/agents/agent-tips-1.png" alt="Claude Code tips and tricks — part 1" style="max-width: 1200px; max-height: 80vh; width: auto; height: auto; display: block; margin: 20px auto 0 auto; border-radius: 8px; box-shadow: 0 4px 16px rgba(0,0,0,0.1); object-fit: contain;" />
@@ -1658,7 +1702,7 @@ todoapp/
     </div>
 
     <!-- Slide 31: Agent tips and tricks — part 2 -->
-    <div class="slide" data-slide="39" data-level="agents">
+    <div class="slide" data-slide="40" data-level="agents">
         <h1><code>claude-code-best-practice</code> Tips &amp; Tricks</h1>
         <div style="min-height: calc(100vh - 200px); display: flex; align-items: center; justify-content: center;">
             <img src="../assets/concepts/agents/agent-tips-2.png" alt="Claude Code tips and tricks — part 2" style="max-width: 1200px; max-height: 80vh; width: auto; height: auto; display: block; margin: 20px auto 0 auto; border-radius: 8px; box-shadow: 0 4px 16px rgba(0,0,0,0.1); object-fit: contain;" />
@@ -1707,7 +1751,7 @@ todoapp/
     <!-- ============================================================ -->
 
     <!-- Slide 32: CLAUDE.md concept intro -->
-    <div class="slide section-slide" data-slide="40">
+    <div class="slide section-slide" data-slide="41">
         <div class="slide-viewport-content">
             <h1>&#x1F4DD; CLAUDE.md</h1>
             <div style="text-align: center; margin: 12px auto 20px auto;">
@@ -1763,7 +1807,7 @@ todoapp/
     </div>
 
     <!-- Slide 33: Create your first CLAUDE.md — /init -->
-    <div class="slide" data-slide="41" data-level="claude-md">
+    <div class="slide" data-slide="42" data-level="claude-md">
         <div style="min-height: calc(100vh - 120px);">
             <h1>Create your first CLAUDE.md &mdash; <code>/init</code></h1>
             <div style="max-width: 600px;">
@@ -1817,7 +1861,7 @@ todoapp/
     </div>
 
     <!-- Slide 34: CLAUDE.md — the real thing (screenshot) -->
-    <div class="slide" data-slide="42" data-level="claude-md">
+    <div class="slide" data-slide="43" data-level="claude-md">
         <div style="min-height: calc(100vh - 120px);">
             <h1>&#x1F4DD; CLAUDE.md &mdash; the real thing</h1>
             <div style="display: flex; align-items: center; justify-content: center;">
@@ -1864,7 +1908,7 @@ todoapp/
     </div>
 
     <!-- Slide 35: claude-code-best-practice Tips & Tricks (CLAUDE.md) -->
-    <div class="slide" data-slide="43" data-level="claude-md">
+    <div class="slide" data-slide="44" data-level="claude-md">
         <h1><code>claude-code-best-practice</code> Tips &amp; Tricks</h1>
         <div style="min-height: calc(100vh - 200px); display: flex; align-items: center; justify-content: center;">
             <img src="../assets/concepts/claudemd/claudemd-tips.png" alt="Claude Code tips and tricks for CLAUDE.md" style="max-width: 1200px; max-height: 80vh; width: auto; height: auto; display: block; margin: 20px auto 0 auto; border-radius: 8px; box-shadow: 0 4px 16px rgba(0,0,0,0.1); object-fit: contain;" />
@@ -1909,7 +1953,7 @@ todoapp/
     </div>
 
     <!-- Slide 36: CLAUDE.md problem — keep it under 200 lines -->
-    <div class="slide" data-slide="44" data-level="claude-md">
+    <div class="slide" data-slide="45" data-level="claude-md">
         <div style="min-height: calc(100vh - 120px);">
             <h1>&#x26A0;&#xFE0F; CLAUDE.md problem &mdash; keep it under 200 lines</h1>
             <div style="min-height: calc(100vh - 200px); display: flex; align-items: center; justify-content: center;">
@@ -1960,7 +2004,7 @@ todoapp/
     <!-- ============================================================ -->
 
     <!-- Slide: Skills -->
-    <div class="slide section-slide" data-slide="45">
+    <div class="slide section-slide" data-slide="46">
         <div class="slide-viewport-content">
             <h1>&#x1F3AF; Skills</h1>
             <div style="text-align: center; margin: 12px auto 20px auto;">
@@ -2021,7 +2065,7 @@ todoapp/
     <!-- NEW SLIDE 38: Create your first skill                         -->
     <!-- ============================================================ -->
 
-    <div class="slide" data-slide="46" data-level="skills">
+    <div class="slide" data-slide="47" data-level="skills">
         <div style="min-height: calc(100vh - 120px);">
             <h1>Create your first skill</h1>
             <div class="two-col" style="margin-top: 28px;">
@@ -2084,7 +2128,7 @@ todoapp/
     <!-- Slide 39: Skills — a real one (screenshot)                    -->
     <!-- ============================================================ -->
 
-    <div class="slide" data-slide="47" data-level="skills">
+    <div class="slide" data-slide="48" data-level="skills">
         <div style="min-height: calc(100vh - 200px);">
             <h1>&#x1F3AF; Skills &mdash; a real one</h1>
             <div style="display: flex; align-items: center; justify-content: center;">
@@ -2134,7 +2178,7 @@ todoapp/
     <!-- Slide 40: Skill config fields with frontmatter (was 39)       -->
     <!-- ============================================================ -->
 
-    <div class="slide" data-slide="48" data-level="skills">
+    <div class="slide" data-slide="49" data-level="skills">
         <h1>Skill config fields with frontmatter</h1>
         <p style="font-style: italic; color: #666; margin: 8px 0 20px 0;">Most fields control how and when the skill loads &mdash; enforced by the harness. Only <code>description</code> lives in prompt-land.</p>
         <div style="margin: 0 0 24px 0;">
@@ -2229,7 +2273,7 @@ todoapp/
     <!-- ============================================================ -->
 
     <!-- Slide: Context -->
-    <div class="slide section-slide" data-slide="49">
+    <div class="slide section-slide" data-slide="50">
         <div class="slide-viewport-content">
             <h1>&#x1F4AD; Context</h1>
             <div style="text-align: center; margin: 12px auto 20px auto;">
@@ -2288,7 +2332,7 @@ todoapp/
     </div>
 
     <!-- Slide 42: Context — Claude's Brain -->
-    <div class="slide" data-slide="50" data-level="context">
+    <div class="slide" data-slide="51" data-level="context">
         <div style="min-height: calc(100vh - 120px);">
             <h1>&#x1F9E0; Claude's Brain</h1>
             <div class="analogy-box">
@@ -2364,7 +2408,7 @@ todoapp/
     </div>
 
     <!-- Slide 43: Context — What Loads at Session Start -->
-    <div class="slide" data-slide="51" data-level="context">
+    <div class="slide" data-slide="52" data-level="context">
         <div style="min-height: calc(100vh - 120px);">
             <h1>What Loads at Session Start</h1>
             <p>The moment you open Claude Code, certain things land in Claude's brain <strong>before you've typed a word</strong>. The rest waits in the wings &mdash; only loaded when you actually need it. This is called <strong>progressive disclosure</strong>.</p>
@@ -2437,7 +2481,7 @@ todoapp/
     </div>
 
     <!-- Slide 44: Context — Lost in the Middle (Liu et al., Stanford 2023) -->
-    <div class="slide" data-slide="52" data-level="context">
+    <div class="slide" data-slide="53" data-level="context">
         <div style="min-height: calc(100vh - 120px);">
             <h1 style="text-align: center;">&#x1F4C4; Lost in the Middle</h1>
             <p style="text-align: center; color: #666; font-style: italic; font-size: 1.1rem; margin-top: -20px; margin-bottom: 30px;">by Nelson F. Liu &middot; Stanford University &middot; 2023</p>
@@ -2512,7 +2556,7 @@ todoapp/
     </div>
 
     <!-- Slide 45: Workflow concept-intro -->
-    <div class="slide section-slide" data-slide="53" data-level="workflow">
+    <div class="slide section-slide" data-slide="54" data-level="workflow">
         <div class="slide-viewport-content">
             <h1>&#x1F4D8; Workflow</h1>
             <div style="text-align: center; margin: 12px auto 20px auto;">
@@ -2565,7 +2609,7 @@ todoapp/
     </div>
 
     <!-- Slide 46: Orchestration Workflow diagram -->
-    <div class="slide" data-slide="54" data-level="workflow">
+    <div class="slide" data-slide="55" data-level="workflow">
         <div style="min-height: calc(100vh - 120px);">
             <h1>&#x1F4CB; Orchestration Workflow</h1>
             <img src="../../orchestration-workflow/orchestration-workflow.svg" alt="Command → Agent → Skill architecture flow"
@@ -2611,7 +2655,7 @@ todoapp/
     </div>
 
     <!-- Slide 47: Workflow in action (GIF) -->
-    <div class="slide" data-slide="55" data-level="workflow">
+    <div class="slide" data-slide="56" data-level="workflow">
         <div style="min-height: calc(100vh - 120px);">
             <h1>&#x1F4F9; Workflow in action</h1>
             <div style="text-align: center; margin: 24px 0;">
@@ -2660,7 +2704,7 @@ todoapp/
 
 
     <!-- Slide 50: Thank you -->
-    <div class="slide section-slide" data-slide="56">
+    <div class="slide section-slide" data-slide="57">
         <div class="slide-viewport-content">
             <h1>&#x1F64F; Thank you!</h1>
             <div style="margin: 20px auto 28px auto; text-align: center;">
