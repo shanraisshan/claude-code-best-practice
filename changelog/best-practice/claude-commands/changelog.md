@@ -1902,3 +1902,13 @@ _No frontmatter or command drift (20 frontmatter fields, 98 built-in commands st
 | 3 | MED | Changed Description | Update `/mcp` — argument syntax changed from `[reconnect (<server>\|all)\|enable\|disable [...]]` to `[(reconnect\|enable\|disable) (<server>\|all)]`; description reworded per official docs | ✅ COMPLETE (signature and description updated at #49 in Extensions tag) |
 | 4 | MED | Changed Description | Update `/focus` — official docs dropped subagent-count detail, background-task-notification collapse detail, and VS Code extension toggle note | ✅ COMPLETE (description updated at #12 in Config tag) |
 | 5 | LOW | Changed Argument | `/help` — v2.1.326 changelog adds `/help <command>` for per-command help; official docs table not yet updated | ✋ ON HOLD (recurring from 2026-11-18 — official docs still do not reflect this change) |
+
+---
+
+## [2026-12-04 11:04 AM PKT] Claude Code v2.1.336
+
+| # | Priority | Type | Action | Status |
+|---|----------|------|--------|--------|
+| 1 | LOW | Changed Argument | `/help` — v2.1.326 changelog adds `/help <command>` for per-command help; official docs table not yet updated | ✋ ON HOLD (recurring since 2026-11-18 — official docs still do not reflect this change) |
+
+_No frontmatter or command drift (20 frontmatter fields, 99 built-in commands still in sync). Version badge bumped v2.1.335 → v2.1.336._
