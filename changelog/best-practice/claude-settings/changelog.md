@@ -1360,3 +1360,23 @@
 | 28 | MED | Useful Commands | Fix `--doctor` → `claude doctor`/`/doctor` (was listed as a CLI flag, not a command) | COMPLETE (corrected) — NEW |
 | 29 | MED | Useful Commands | Fix Ultracode: v2.1.284 enables parallel multi-agent workflow (not extended thinking) | COMPLETE (updated) — NEW |
 | 30 | MED | Wrong Scope | Fix `forceLoginMethod`/`forceLoginGatewayUrl` scope to Managed only | COMPLETE (corrected) — NEW |
+
+---
+
+## [2026-11-29 10:44 AM PKT] Claude Code v2.1.332
+
+| # | Priority | Type | Action | Status |
+|---|----------|------|--------|--------|
+| 1 | HIGH | Removed Setting | Remove `subagentStatusLine` (removed in v2.1.323) | COMPLETE (deleted row) — NEW |
+| 2 | HIGH | Missing Settings | Add `managedSourcesBehavior`, `isolatePeerMachines` to Managed-only policy keys table | COMPLETE (added both rows) — NEW |
+| 3 | HIGH | Missing Settings | Add `enableWorkflows`, `terminalTitleFromRename` to General/Display Settings | COMPLETE (added both rows) — NEW |
+| 4 | HIGH | Wrong Descriptions | Fix 12 env var descriptions (`CLAUDE_CODE_AUTO_MODE_MODEL`, `CLAUDE_CODE_AUTO_MODE_SERVER`, `CLAUDE_CODE_LOOP_KEEPALIVE`, `CLAUDE_CODE_DISABLE_REFUSAL_FALLBACK`, `MCP_DISCOVERY_CACHE`, `CLAUDE_CODE_IDLE_COMPACT_MIN_TOKENS`, `CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS`, `CLAUDE_CODE_FORCE_STRIKETHROUGH`, `CLAUDE_CODE_DISABLE_STRUCTURED_OUTPUTS`, `CLAUDE_CODE_DISABLE_NESTED_SESSION_ID`, `CLAUDE_CODE_SUBAGENT_MODEL_FORCE`, `CLAUDE_CODE_TOOL_MEMORY_LIMIT`) | COMPLETE (all 12 fixed) — NEW |
+| 5 | HIGH | Missing Env Vars | Add 9 new env vars from v2.1.323–v2.1.331: `CLAUDE_CODE_AUTOMOUNT_ROOTS`, `CLAUDE_CODE_RESUME_HINT_COMMAND`, `CLAUDE_CODE_DISABLE_AGENT_PROGRESS_SUMMARIES`, `CLAUDE_CODE_GATEWAY_HINT_HEADERS`, `CLAUDE_CODE_DISABLE_DEFERRED_TOOL_RESUME`, `SELF_HOSTED_RUNNER_START_DIR`, `CLAUDE_CODE_FULL_SIGN_IN_LINK`, `CLAUDE_GATEWAY_IDP_CONNECT_BY_HOSTNAME`, `CLAUDE_CODE_DISABLE_RESPONSE_COMPRESSION` | COMPLETE (all 9 added) — NEW |
+| 6 | HIGH | Model Aliases | Update `sonnet` for Foundry/Agent Platform (5.5), Mantle (5); `opus` Foundry now 5.5 | COMPLETE (updated) — NEW |
+| 7 | MED | Stale Annotation | Remove "(in JSON schema, not on official settings page)" from `sandbox.ignoreViolations` | COMPLETE (removed) — NEW |
+| 8 | MED | Settings Hierarchy | Update line 51: reflect `managedSourcesBehavior` context ("sources do not merge" now outdated) | COMPLETE (updated) — NEW |
+| 9 | MED | Version Note | Fix `effortLevel` version note: v2.1.243 → v2.1.251 | COMPLETE (corrected) — NEW |
+| 10 | MED | Version + Count | Update badge (v2.1.322→v2.1.332) and header counts (249+/403+ → 253+/412+) | COMPLETE (updated) — NEW |
+| 11 | LOW | Env Var Default | Fix `CLAUDE_CODE_IDLE_COMPACT_MIN_TOKENS` default: 0 → 200000 | COMPLETE (corrected) — NEW |
+| R1 | - | Recurring ON HOLD | `CLAUDE_CODE_RETRY_WATCHDOG` — not on official env-vars page | ON HOLD (still not on official page after 50+ runs) — RECURRING |
+| R2 | - | Recurring ON HOLD | `OTEL_LOG_TOOL_DETAILS` — not on official env-vars page | ON HOLD (still not on official page) — RECURRING |
