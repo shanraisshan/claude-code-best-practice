@@ -1360,3 +1360,30 @@
 | 28 | MED | Useful Commands | Fix `--doctor` → `claude doctor`/`/doctor` (was listed as a CLI flag, not a command) | COMPLETE (corrected) — NEW |
 | 29 | MED | Useful Commands | Fix Ultracode: v2.1.284 enables parallel multi-agent workflow (not extended thinking) | COMPLETE (updated) — NEW |
 | 30 | MED | Wrong Scope | Fix `forceLoginMethod`/`forceLoginGatewayUrl` scope to Managed only | COMPLETE (corrected) — NEW |
+
+---
+
+## [2026-12-04 10:48 AM PKT] Claude Code v2.1.336
+
+| # | Priority | Type | Action | Status |
+|---|----------|------|--------|--------|
+| 1 | HIGH | New Settings | Added `enforceAnthropicSignIn` (v2.1.329, managed only), `disableWindowsBashCommandSplit` (v2.1.335, Windows managed), `allowedAdminConsoleOrgUUIDs` (v2.1.336, managed) to Managed-Only Keys table | COMPLETE (added) — NEW |
+| 2 | HIGH | New Settings | Added `managedSourcesBehavior` (v2.1.242, managed only) to Managed-Only Keys table; updated managed-tier description to reference multi-source priority control | COMPLETE (added) — NEW |
+| 3 | HIGH | New Settings | Added `isolatePeerMachines` to General Settings table | COMPLETE (added) — NEW |
+| 4 | HIGH | New Settings | Added `attributionProject` and `attributionProjectPolicy` to Attribution Settings table | COMPLETE (added) — NEW |
+| 5 | HIGH | New Settings | Added `disableDirectMcpSkills` to MCP Settings table | COMPLETE (added) — NEW |
+| 6 | HIGH | Missing Env Vars | Added 13 missing env vars from v2.1.323–v2.1.336: `CLAUDE_CODE_DISABLE_PROXY_SCHEME_REPAIR`, `CLAUDE_CODE_DISABLE_SHELL_HEAD_START`, `CLAUDE_CODE_DISABLE_DEFERRED_TOOL_RESUME`, `CLAUDE_CODE_FULL_SIGN_IN_LINK`, `SELF_HOSTED_RUNNER_START_DIR`, `CLAUDE_CODE_DISABLE_SHIP`, `CLAUDE_CODE_DISABLE_RESPONSE_COMPRESSION`, `CLAUDE_CODE_DISABLE_POWERSHELL_PARSER_OVERLAP`, `CLAUDE_CODE_DISABLE_REPLAYED_THINKING_PROBE`, `CLAUDE_CODE_WEBFETCH_SILENCE_MS`, `BASH_DEFAULT_BACKGROUND_TIMEOUT_MS`, `CLAUDE_CODE_RETRY_WATCHDOG_MAX_SUBAGENT_MODEL_LIMIT_WAIT_MS` | COMPLETE (added) — NEW |
+| 7 | HIGH | Removed Setting | Marked `subagentStatusLine` as REMOVED in v2.1.323 (strikethrough) | COMPLETE (marked) — NEW |
+| 8 | HIGH | Wrong Default | Fixed `sandbox.autoAllowBashIfSandboxed` default: `true` → `false` (changed in v2.1.324) | COMPLETE (corrected) — NEW |
+| 9 | HIGH | Wrong Type | Fixed `sandbox.credentials.awsPairs` type: `object` → `array` | COMPLETE (corrected) — NEW |
+| 10 | HIGH | Wrong Scope | Fixed `allowClaudeInChromeWithManagedMcp` scope: `false` → `Managed only` | COMPLETE (corrected) — NEW |
+| 11 | MED | Wrong Description | Fixed `managedMcpServers` description: only http/sse with https:// URLs supported | COMPLETE (corrected) — NEW |
+| 12 | MED | Wrong Description | Fixed `opus` model alias description: Opus 5.5 on all providers including Foundry (removed incorrect "Opus 4.6 on Foundry" note) | COMPLETE (corrected) — NEW |
+| 13 | MED | Wrong Description | Fixed `policyHelper.timeoutMs` description: "omit or 0 for no timeout" → minimum 1000ms, default 10000 | COMPLETE (corrected) — NEW |
+| 14 | MED | Wrong Description | Fixed `sandbox.credentials.sigv4` description to match official docs | COMPLETE (corrected) — NEW |
+| 15 | MED | Wrong Description | Fixed `CLAUDE_CODE_IDLE_COMPACT_MIN_TOKENS` default: `0` → `200000`; values below `100000` raised | COMPLETE (corrected) — NEW |
+| 16 | MED | Wrong Version | Fixed `CLAUDE_CODE_SUBAGENT_EFFORT` version: v2.1.316 → v2.1.315 | COMPLETE (corrected) — NEW |
+| 17 | MED | Wrong Version | Fixed `modelPricing` introduced version: v2.1.243 → v2.1.242; added shape description | COMPLETE (corrected) — NEW |
+| 18 | MED | Wrong Version | Fixed `/effort` persistence version note: v2.1.243 → v2.1.251 | COMPLETE (corrected) — NEW |
+| 19 | MED | Wrong Values | Fixed `allowedProviders` values list: added `aws`, `gateway`, `bedrock`, `vertex`, `foundry`, `anthropic-aws` | COMPLETE (corrected) — NEW |
+| 20 | LOW | Badge/Counts | Updated Last Updated badge to Dec 04, 2026; version to v2.1.336; settings count to 254+; env vars count to 427+ | COMPLETE (updated) — NEW |
