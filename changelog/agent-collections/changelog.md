@@ -10,6 +10,18 @@ Tracks updates to the AGENT COLLECTIONS table in `README.md`.
 
 ---
 
+## [2026-12-05 08:39 AM PKT] Agent Collections Update
+
+| # | Priority | Type | Action | Status |
+|---|----------|------|--------|--------|
+| 1 | HIGH | Star | Update msitarzewski/agency-agents ★ from 168k to 173k | COMPLETE (GitHub page 173.1k; multiple k-boundaries crossed (169k–173k); conf 0.72 overall but stars well-confirmed from page; RECURRING — milestone crossing) |
+| 2 | LOW | Star | VoltAgent/awesome-claude-code-subagents ★ unchanged (26.9k rounds to 27k; no k-boundary crossed) | INVALID (no k-boundary crossed; RECURRING) |
+| 3 | LOW | Count | msitarzewski/agency-agents agents 230+ (README self-reports 230+; engineering/ confirmed 66 of 19 total dirs; true count unverified; conf 0.72 below 0.88 threshold; RECURRING oscillation) | INVALID (RECURRING oscillation; conf 0.72 below 0.88 threshold; within oscillation band; no change) |
+| 4 | LOW | Count | VoltAgent/awesome-claude-code-subagents agents 170 = 170 (README listing: 01:13+02:30+03:16+04:19+05:13+06:16+07:17+08:19+09:16+10:11=170; 4 external links; conf 0.85; exact match; RECURRING) | INVALID (exact match; conf 0.85 above threshold; RECURRING) |
+| 5 | LOW | Sort | Verify sort order (173k > 27k — stars descending) | COMPLETE (order preserved; RECURRING) |
+
+---
+
 ## [2026-11-11 08:36 AM PKT] Agent Collections Update
 
 | # | Priority | Type | Action | Status |
