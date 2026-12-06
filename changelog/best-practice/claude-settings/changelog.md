@@ -1360,3 +1360,30 @@
 | 28 | MED | Useful Commands | Fix `--doctor` → `claude doctor`/`/doctor` (was listed as a CLI flag, not a command) | COMPLETE (corrected) — NEW |
 | 29 | MED | Useful Commands | Fix Ultracode: v2.1.284 enables parallel multi-agent workflow (not extended thinking) | COMPLETE (updated) — NEW |
 | 30 | MED | Wrong Scope | Fix `forceLoginMethod`/`forceLoginGatewayUrl` scope to Managed only | COMPLETE (corrected) — NEW |
+
+---
+
+## [2026-12-06 10:48 AM PKT] Claude Code v2.1.337
+
+| # | Priority | Type | Action | Status |
+|---|----------|------|--------|--------|
+| 1 | HIGH | Security Default | Fix `sandbox.autoAllowBashIfSandboxed` default from `true` to `false` with security note (v2.1.324/325) | COMPLETE (corrected default and added warning) — NEW |
+| 2 | HIGH | Removed Setting | Remove `subagentStatusLine` from Display Settings (removed in v2.1.323) | COMPLETE (removed) — NEW |
+| 3 | HIGH | Wrong Semantics | Fix `bashEditDiffEnabled` description — records all Bash-modified files, not just previews | COMPLETE (corrected) — NEW |
+| 4 | HIGH | Wrong Semantics | Fix Write/NotebookEdit/Glob rules note — never matched in ANY rule type (allow, deny, or ask) | COMPLETE (corrected) — NEW |
+| 5 | HIGH | Missing Setting | Add `allowedAdminConsoleOrgUUIDs` to MCP Settings (Managed only; v2.1.336) | COMPLETE (added) — NEW |
+| 6 | HIGH | Missing Setting | Add `disableWindowsBashCommandSplit` near `wslInheritsWindowsSettings` (Windows managed; v2.1.335) | COMPLETE (added) — NEW |
+| 7 | HIGH | Wrong Alias | Fix `opus` model alias — Opus 5.5 on all providers as of v2.1.280; removed wrong Foundry/ultracode claims | COMPLETE (corrected) — NEW |
+| 8 | HIGH | Wrong Alias | Fix `sonnet` model alias — added Foundry change (v2.1.332), Claude Platform on AWS 4.6, Mantle = Sonnet 5 | COMPLETE (corrected) — NEW |
+| 9 | HIGH | Missing Alias | Add `opusplan[1m]` alias row to Model Aliases table (available since v2.1.265+) | COMPLETE (added) — NEW |
+| 10 | HIGH | Deprecated Setting | Mark `keybindingFlavor` as DEPRECATED (has no effect; shortcuts always follow readline-style) | COMPLETE (marked deprecated) — NEW |
+| 11 | HIGH | Wrong Count | Update hook event count from "33" to "34+" (added PreSkillShellCommand v2.1.332, Interrupt v2.1.335) | COMPLETE (updated) — NEW |
+| 12 | HIGH | Missing Env Var | Add `CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR` (v2.1.337) | COMPLETE (added) — NEW |
+| 13 | HIGH | Missing Env Var | Add `CLAUDE_CODE_WEBFETCH_SILENCE_MS` (v2.1.336) | COMPLETE (added) — NEW |
+| 14 | HIGH | Missing Env Var | Add `BASH_DEFAULT_BACKGROUND_TIMEOUT_MS` (v2.1.336) | COMPLETE (added) — NEW |
+| 15 | HIGH | Missing Env Var | Add `CLAUDE_CODE_RETRY_WATCHDOG_MAX_SUBAGENT_MODEL_LIMIT_WAIT_MS` (v2.1.336) | COMPLETE (added) — NEW |
+| 16 | HIGH | Missing Env Vars | Add 5 env vars from v2.1.328–334: `CLAUDE_CODE_DISABLE_DEFERRED_TOOL_RESUME`, `CLAUDE_CODE_FULL_SIGN_IN_LINK`, `CLAUDE_CODE_DISABLE_RESPONSE_COMPRESSION`, `CLAUDE_CODE_DISABLE_POWERSHELL_PARSER_OVERLAP`, `CLAUDE_CODE_DISABLE_REPLAYED_THINKING_PROBE` | COMPLETE (all 5 added) — NEW |
+| 17 | HIGH | Wrong Count | Update header counts: 249+ → 255+ settings, 403+ → 429+ env vars; bump version to v2.1.337 | COMPLETE (updated) — NEW |
+| 18 | MED | Wrong Annotation | Fix `sandbox.ignoreViolations` — remove "not on official settings page" annotation (now documented) | COMPLETE (annotation removed) — NEW |
+| 19 | MED | Version Error | Fix `/effort` save version in How to Set Effort section: v2.1.243 → v2.1.251 | COMPLETE (corrected) — NEW |
+| 20 | LOW | Hyperlinks | Validate all hyperlinks in claude-settings.md | COMPLETE (all valid; schemastore 301 redirect is functional) — NEW |
