@@ -10,6 +10,18 @@ Tracks updates to the AGENT COLLECTIONS table in `README.md`.
 
 ---
 
+## [2026-12-09 08:39 AM PKT] Agent Collections Update
+
+| # | Priority | Type | Action | Status |
+|---|----------|------|--------|--------|
+| 1 | LOW | Star | msitarzewski/agency-agents ★ unchanged (173.7k rounds to 174k; no k-boundary crossed) | INVALID (no k-boundary crossed; RECURRING) |
+| 2 | LOW | Count | msitarzewski/agency-agents agents 283 (research 230+ README; engineering/66 enumerated; only 2 of ~19 dirs sampled; conf 0.65 below 0.88 threshold; RECURRING oscillation) | INVALID (RECURRING oscillation; conf 0.65 below 0.88 threshold; within oscillation band; no change) |
+| 3 | LOW | Star | VoltAgent/awesome-claude-code-subagents ★ unchanged (27.0k rounds to 27k; no k-boundary crossed; repo quiet since Nov 2) | INVALID (no k-boundary crossed; RECURRING) |
+| 4 | LOW | Count | VoltAgent/awesome-claude-code-subagents agents 161 file-count vs 170 table (research badge=161; 4/10 categories sampled: 01:13+04:19+08:19+09:12=63; extrapolated ~98 more=161; conf 0.88 at threshold; RECURRING oscillation between file-count 161 and README-listing 170; last commit Nov 2; Dec 8 COMPLETE established 170 via README-listing stands; no new agents) | INVALID (RECURRING oscillation; conf 0.88 at threshold; file-count methodology gives 161 vs README-listing 170; Dec 8 baseline at conf 0.90 via README-listing stands; no confirmed net removals since Nov 2; no change) |
+| 5 | LOW | Sort | Verify sort order (174k > 27k — stars descending) | COMPLETE (order preserved; RECURRING) |
+
+---
+
 ## [2026-12-08 08:39 AM PKT] Agent Collections Update
 
 | # | Priority | Type | Action | Status |
