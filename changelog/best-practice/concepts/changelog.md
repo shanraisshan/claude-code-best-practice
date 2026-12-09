@@ -5308,3 +5308,24 @@ Tracks drift between the README CONCEPTS table and official Claude Code document
 | 12 | LOW | Verification | Bundled skill/command rename tracking (rule #9): `/code-review`, `/batch`, `/ship`, `/steward` verified on `/en/skills#bundled-skills`; no renames in v2.1.338–v2.1.339 CHANGELOG | ✅ COMPLETE (no command renames detected) |
 | 13 | LOW | Verification | TIPS URL consistency (rule #6): Auto Mode anchor consistent ✓; Commands tips linking to `/en/skills` carried forward as known | ✅ COMPLETE (TIPS URLs consistent) |
 | 14 | LOW | Verification | Research: own WebFetch validation (50+ URLs); claude-code-guide agent (v2.1.339 feature inventory); workflow-concepts-agent (comprehensive drift report — 0 new missing concepts, 4 recurring ON HOLD confirmed); 0 items auto-applied; version bump v2.1.337→v2.1.339 | ✅ COMPLETE (0 auto-applied; 4 RECURRING ON HOLD carried forward; steady-state run) |
+
+---
+
+## [2026-12-09 09:38 AM PKT] Claude Code v2.1.340
+
+| # | Priority | Type | Action | Status |
+|---|----------|------|--------|--------|
+| 1 | HIGH | Deprecated Concept (recurring) | **Slack** row references a retired feature — `/en/slack` page explicitly states "The earlier Claude Code in Slack is retired" and directs to Claude Tag; `slack.md` absent from llms.txt docs index; confidence 0.95 | ⏸️ ON HOLD (RECURRING first seen 2026-12-02; structural change requires user decision — rename to Claude Tag, add retirement note, or remove row) |
+| 2 | MED | Missing Concept (recurring) | Memory row missing `AGENTS.md` mention — `/en/memory` confirms AGENTS.md support; Location column should reference it; confidence 0.85 | ⏸️ ON HOLD (RECURRING first seen 2026-03-02; structural change to Memory row Location column) |
+| 3 | MED | Changed Description (recurring) | **Routines** page now titled "Automate work with scheduled tasks" and says "formerly a routine" — still research preview; rename row or add note; confidence 0.90 | ⏸️ ON HOLD (RECURRING first seen 2026-04-14; page still says "formerly a routine" with research preview badge) |
+| 4 | MED | Changed Description (recurring) | **Slack** → **Claude Tag** rename — `/en/slack` says "Claude Tag replaces Claude Code in Slack"; Claude Tag has own page at `/en/claude-tag`; confidence 0.95 | ⏸️ ON HOLD (RECURRING first seen 2026-05-25; ties to item #1) |
+| 5 | LOW | Verification | Version check: v2.1.340 (up from v2.1.339); changes: lockedEffortLevel managed setting, Google sign-in for Vertex AI orgs, gateway audit events, auto mode blocks flagged browser/simulator MCP actions, computer use on macOS 15+ background, Code Mode 5-min file-op timeout | ✅ COMPLETE (version bump v2.1.339→v2.1.340; no new CONCEPTS-worthy features) |
+| 6 | LOW | Verification | URL validation (rules #1, #2): all 50+ external docs URLs in CONCEPTS/Hot tables verified live via WebFetch; 0 broken links, 0 stale anchors; Slack URL serves retirement notice but resolves | ✅ COMPLETE (full validation — all URLs and anchors valid) |
+| 7 | LOW | Verification | Beta Badge Currency (rule #7) — Ultrareview ✓, Channels ✓, No Flicker Mode ✓, Fast Mode ✓, Advisor ✓, Code Mode ✓, Computer Use ✓, Agent Teams ✓, Agent View ✓, Projects ✓, Routines ✓, Claude Code Web ⚠️ (potentially GA — recurring low-confidence 0.60) | ✅ COMPLETE (11/12 confirmed; 1 low-confidence carried forward) |
+| 8 | LOW | Verification | llms.txt sitemap: ~220 docs pages; no new concept-worthy docs pages detected | ✅ COMPLETE (no new pages requiring CONCEPTS rows) |
+| 9 | LOW | Verification | Local badge/link targets (rule #4): all best-practice/*.md (8), implementation/*.md (6), reports/*.md paths verified ✓ | ✅ COMPLETE (all local targets exist) |
+| 10 | LOW | Verification | Description currency (rule #5): all concept descriptions/badges verified; zero prose violations in Description columns | ✅ COMPLETE (no new description drift) |
+| 11 | LOW | Verification | Location column factual accuracy (rule #8): all Location values verified accurate against official docs | ✅ COMPLETE (all Location values accurate) |
+| 12 | LOW | Verification | Bundled skill/command rename tracking (rule #9): `/code-review`, `/batch` verified on `/en/skills#bundled-skills`; no renames in v2.1.340 CHANGELOG | ✅ COMPLETE (no command renames detected) |
+| 13 | LOW | Verification | TIPS URL consistency (rule #6): section URLs consistent; Commands tips linking to `/en/skills` carried forward as known | ✅ COMPLETE (TIPS URLs consistent) |
+| 14 | LOW | Verification | Research: workflow-concepts-agent (comprehensive drift report — 0 new missing, 4 recurring ON HOLD confirmed); claude-code-guide agent (v2.1.340 feature inventory — no new concepts); own WebFetch validation (50+ URLs); 0 items auto-applied; version bump v2.1.339→v2.1.340 | ✅ COMPLETE (0 auto-applied; 4 RECURRING ON HOLD carried forward; steady-state run) |
