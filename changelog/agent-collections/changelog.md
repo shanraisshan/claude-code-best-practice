@@ -10,6 +10,18 @@ Tracks updates to the AGENT COLLECTIONS table in `README.md`.
 
 ---
 
+## [2026-12-10 08:40 AM PKT] Agent Collections Update
+
+| # | Priority | Type | Action | Status |
+|---|----------|------|--------|--------|
+| 1 | LOW | Star | msitarzewski/agency-agents ★ unchanged (173,900 exact from GitHub HTML; rounds to 174k; no k-boundary crossed; API 403) | INVALID (no k-boundary crossed; RECURRING) |
+| 2 | LOW | Count | msitarzewski/agency-agents agents 283 (dir-scan lower-bound 268 visible across 20 dirs; conf 0.72 below 0.88 threshold; several dirs showed truncation; strategy/ and integrations/ subdirs not fully counted; active December commits: 15 commits Nov 10–Dec 3) | INVALID (RECURRING oscillation; conf 0.72 below 0.88 threshold; within oscillation band; no change) |
+| 3 | LOW | Star | VoltAgent/awesome-claude-code-subagents ★ unchanged (27,100 exact from GitHub HTML; rounds to 27k; no k-boundary crossed; repo quiet since Nov 2) | INVALID (no k-boundary crossed; RECURRING) |
+| 4 | LOW | Count | VoltAgent/awesome-claude-code-subagents agents 170 (dir-count 166; cat09 discrepancy: dir=12 vs README=16; Dec 8 COMPLETE established 170 at conf 0.90 via README-listing methodology; conf 0.87 below 0.88 threshold; repo quiet since Nov 2; no confirmed net additions/removals) | INVALID (RECURRING oscillation; conf 0.87 below 0.88 threshold; Dec 8 baseline 170 at conf 0.90 stands; cat09 discrepancy is methodology mismatch; no change) |
+| 5 | LOW | Sort | Verify sort order (174k > 27k — stars descending) | COMPLETE (order preserved; RECURRING) |
+
+---
+
 ## [2026-12-08 08:39 AM PKT] Agent Collections Update
 
 | # | Priority | Type | Action | Status |
