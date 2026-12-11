@@ -10,6 +10,18 @@ Tracks updates to the AGENT COLLECTIONS table in `README.md`.
 
 ---
 
+## [2026-12-11 08:40 AM PKT] Agent Collections Update
+
+| # | Priority | Type | Action | Status |
+|---|----------|------|--------|--------|
+| 1 | LOW | Star | msitarzewski/agency-agents ★ unchanged (~174,100 exact; rounds to 174k; no k-boundary crossed; GitHub API 403; web UI only) | INVALID (no k-boundary crossed; RECURRING) |
+| 2 | LOW | Count | msitarzewski/agency-agents agents 283 = 283 (git tree API truncated=false; engineering/66+specialized/59+marketing/37+game-development/21+gis/13+security/12+design/10+testing/9+sales/9+paid-media/7+project-management/7+product/6+support/6+academic/6+spatial-computing/6+finance/5+healthcare/3+research/1=283; strategy/ excluded as runbooks; conf 0.87 above threshold; exact match) | INVALID (exact match; conf 0.87; RECURRING) |
+| 3 | LOW | Star | VoltAgent/awesome-claude-code-subagents ★ unchanged (~27,100 exact; rounds to 27k; no k-boundary crossed; GitHub API 403; web UI only; repo quiet since Nov 2) | INVALID (no k-boundary crossed; RECURRING) |
+| 4 | LOW | Count | VoltAgent/awesome-claude-code-subagents agents 170 = 170 (git tree API truncated=false; 166 local .md files in categories/ + 4 external README-only links = 170 README-listing count; 01-core-dev/13+02-lang-specialists/30+03-infrastructure/16+04-quality-security/19+05-data-ai/13+06-devex/16+07-specialized/17+08-biz-product/19+09-meta-orchestration/12+10-research-analysis/11=166 files; conf 0.92 above threshold; exact match via README-listing methodology; last commit Nov 2) | INVALID (exact match; conf 0.92; RECURRING) |
+| 5 | LOW | Sort | Verify sort order (174k > 27k — stars descending) | COMPLETE (order preserved; RECURRING) |
+
+---
+
 ## [2026-12-08 08:39 AM PKT] Agent Collections Update
 
 | # | Priority | Type | Action | Status |
