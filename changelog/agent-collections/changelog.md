@@ -10,6 +10,18 @@ Tracks updates to the AGENT COLLECTIONS table in `README.md`.
 
 ---
 
+## [2026-12-12 08:37 AM PKT] Agent Collections Update
+
+| # | Priority | Type | Action | Status |
+|---|----------|------|--------|--------|
+| 1 | LOW | Star | msitarzewski/agency-agents ★ unchanged (174.3k rounds to 174k; no k-boundary crossed; HTML scrape only — GitHub API blocked; conf 0.55 on exact count) | INVALID (no k-boundary crossed; RECURRING) |
+| 2 | LOW | Count | msitarzewski/agency-agents agents 283 = 283 (git-clone authoritative: engineering/66+specialized/59+marketing/37+game-development/21+gis/13+security/12+design/10+testing/9+sales/9+paid-media/7+project-management/7+product/6+support/6+academic/6+spatial-computing/6+finance/5+healthcare/3+research/1=283; conf 0.98; exact match; RECURRING) | INVALID (exact match; conf 0.98; RECURRING) |
+| 3 | LOW | Star | VoltAgent/awesome-claude-code-subagents ★ unchanged (27.2k rounds to 27k; no k-boundary crossed; repo quiet since Nov 2) | INVALID (no k-boundary crossed; RECURRING) |
+| 4 | LOW | Count | VoltAgent/awesome-claude-code-subagents agents 170 (README-listing methodology) vs 165 (git-clone: 01:13+02:30+03:16+04:19+05:13+06:15+07:17+08:19+09:12+10:11=165; cat09-meta-orchestration discrepancy git/12 vs README/16; no commits since Nov 2; Nov 4 COMPLETE at 170 via README listing stands; conf 0.85; RECURRING oscillation) | INVALID (RECURRING oscillation; methodology mismatch; no commits since Nov 2; Nov 4 COMPLETE baseline at 170 stands; no change) |
+| 5 | LOW | Sort | Verify sort order (174k > 27k — stars descending) | COMPLETE (order preserved; RECURRING) |
+
+---
+
 ## [2026-12-08 08:39 AM PKT] Agent Collections Update
 
 | # | Priority | Type | Action | Status |
