@@ -2143,3 +2143,23 @@ No new drift detected — frontmatter fields (20) and bundled skills (30 in repo
 | 8 | LOW | Description Update | Add alias note to `code-review` row: `/review` is an alias since v2.1.223 | ✋ ON HOLD (recurring from 2026-11-23; autonomous run defers description edits to human review) |
 | 9 | LOW | Description Update | Add alias note to `doctor` row: `/checkup` is an alias since v2.1.205 | ✋ ON HOLD (recurring from 2026-11-23; autonomous run defers description edits to human review) |
 | 10 | LOW | Potential New Skill | Investigate `ship-local` — appears in name-conflict table in official docs alongside `ship` and `steward`; no description or version available yet | ✋ ON HOLD (recurring from 2026-11-25; insufficient docs context — no description, no version introduced; needs human review before adding) |
+
+---
+
+## [2026-12-12 10:03 AM PKT] Claude Code v2.1.346
+
+New drift found: `eval-builder` added as row 31 (count 30→31). `review` removal and 9 other items remain ON HOLD from previous runs. Version badge updated v2.1.345 → v2.1.346.
+
+| # | Priority | Type | Action | Status |
+|---|----------|------|--------|--------|
+| 1 | HIGH | New Bundled Skill | Add `eval-builder` to official skills table — test `/code-review` on past bugs and tune `REVIEW.md`, or test a Claude Approvals custom classifier; requires subscription sign-in and v2.1.346+ | ✅ COMPLETE (added as row 31; count updated 30→31) |
+| 2 | HIGH | Removed Skill | Remove `review` (row 15) — confirmed alias of `/code-review` since v2.1.223; skills page states "Its alias `/review` is also bundled"; row 15 description still describes standalone fast-single-pass PR review behavior. Count should update 31→30 after removal | ✋ ON HOLD (recurring from 2026-07-30; autonomous run cannot remove without human review) |
+| 3 | MED | Potential Removed Skill | `security-review` (row 16) — official docs classify it as a built-in command reachable via Skill tool, not a distinct bundled skill; commands reference carries no [Skill] marker; no changelog corroboration of removal in last 10 versions (v2.1.337–v2.1.346) | ✋ ON HOLD (recurring from 2026-07-30; awaiting human review before removing or reclassifying) |
+| 4 | MED | Potential Removed Skill | `skill-doctor` (row 18) — commands reference does not mark it [Skill]; official docs list it as a built-in command requiring v2.1.252+; no changelog corroboration of removal in last 10 versions (v2.1.337–v2.1.346) | ✋ ON HOLD (recurring from 2026-09-15; awaiting human review before removing or reclassifying) |
+| 5 | MED | Potential Removed Skill | `plugin-authoring` (row 25) — commands reference does not mark it [Skill]; docs describe it as "a skill from a built-in plugin"; no changelog corroboration of removal in last 10 versions (v2.1.337–v2.1.346) | ✋ ON HOLD (recurring from 2026-10-17; awaiting human review before removing or reclassifying) |
+| 6 | MED | Potential Removed Skill | `artifact-design` (row 24) — commands reference does not mark it [Skill]; confirmed bundled via changelog v2.1.281; appears model-invoked only; no changelog corroboration of removal in last 10 versions (v2.1.337–v2.1.346) | ✋ ON HOLD (recurring from 2026-11-14; awaiting human review before removing or reclassifying) |
+| 7 | MED | Description Update | Update `loop` row: description says "up to 3 days" but `/loop` has run for up to 30 days since v2.1.329 — update to "up to 30 days" | ✋ ON HOLD (recurring from 2026-11-23; autonomous run defers description edits to human review) |
+| 8 | LOW | Potential New Skill | Investigate `computer-use` as a possible bundled skill — v2.1.332 changed it to a "reserved skill name on Macs with computer use on"; not explicitly listed as bundled in official docs or changelog | ✋ ON HOLD (recurring from 2026-11-30; reserved-name vs bundled-skill ambiguity; needs human review before adding) |
+| 9 | LOW | Description Update | Add alias note to `code-review` row: `/review` is an alias since v2.1.223 | ✋ ON HOLD (recurring from 2026-11-23; autonomous run defers description edits to human review) |
+| 10 | LOW | Description Update | Add alias note to `doctor` row: `/checkup` is an alias since v2.1.205 | ✋ ON HOLD (recurring from 2026-11-23; autonomous run defers description edits to human review) |
+| 11 | LOW | Potential New Skill | Investigate `ship-local` — appears in name-conflict table in official docs alongside `ship` and `steward`; no description or version available yet | ✋ ON HOLD (recurring from 2026-11-25; insufficient docs context — no description, no version introduced; needs human review before adding) |
