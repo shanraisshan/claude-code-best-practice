@@ -1360,3 +1360,24 @@
 | 28 | MED | Useful Commands | Fix `--doctor` → `claude doctor`/`/doctor` (was listed as a CLI flag, not a command) | COMPLETE (corrected) — NEW |
 | 29 | MED | Useful Commands | Fix Ultracode: v2.1.284 enables parallel multi-agent workflow (not extended thinking) | COMPLETE (updated) — NEW |
 | 30 | MED | Wrong Scope | Fix `forceLoginMethod`/`forceLoginGatewayUrl` scope to Managed only | COMPLETE (corrected) — NEW |
+| 31 | LOW | Model Alias Note | Fix `fable` alias: `[1m]` suffix auto-stripped since v2.1.173; Fable 5.2 as of v2.1.321 | COMPLETE (description already reflects this — confirmed current) — VERIFIED |
+
+---
+
+## [2026-11-30 10:43 AM PKT] Claude Code v2.1.332
+
+| # | Priority | Type | Action | Status |
+|---|----------|------|--------|--------|
+| 1 | HIGH | Version Metadata | Update badge v2.1.322 → v2.1.332; header "249+ settings / 403+ env vars" → "251+ settings / 429+ env vars" | COMPLETE (badge, version, and counts updated) — NEW |
+| 2 | HIGH | Changed Default | Fix `sandbox.autoAllowBashIfSandboxed`: default changed from `true` → `false` in v2.1.324. Added inline note to table | COMPLETE (default corrected, note added) — NEW |
+| 3 | HIGH | Settings Hierarchy | Add HKLM registry outranks file-based managed-settings note (v2.1.331). Updated managed tier internal precedence order in hierarchy section | COMPLETE (blockquote note added, precedence line updated) — NEW |
+| 4 | HIGH | New Setting | Add `attributionProject` to Attribution table — string, project name appended to commit/PR attribution messages in multi-project managed environments (v2.1.327) | COMPLETE (added to Attribution table) — NEW |
+| 5 | HIGH | Hook Events | Update hooks section: 33 → 34 events; add PreModelSwitch, PostModelSwitch (v2.1.330), PreSkillShellCommand (v2.1.332) to parenthetical list | COMPLETE (count and list updated) — NEW |
+| 6 | HIGH | CLAUDE.md Sync | Update CLAUDE.md hook events list: add PreModelSwitch, PostModelSwitch, PreSkillShellCommand; update count 33 → 34. Rule 7A | COMPLETE (CLAUDE.md hook list updated) — NEW |
+| 7 | HIGH | New Env Var | Add `OTEL_RESOURCE_INCLUDE_HOST` (v2.1.326) — include host system info as OTel resource attributes | COMPLETE (added after `OTEL_RESOURCE_ATTRIBUTES`) — NEW |
+| 8 | HIGH | New Env Var | Add `CLAUDE_CODE_RESUME_HINT_COMMAND` (v2.1.323) — shell command whose stdout is prepended as a hint on session resume | COMPLETE (added near end of table) — NEW |
+| 9 | HIGH | New Env Var | Add `CLAUDE_CODE_DISABLE_DEFERRED_TOOL_RESUME` (v2.1.328) — disable deferred tool resume on session restart | COMPLETE (added near end of table) — NEW |
+| 10 | HIGH | New Env Var | Add `CLAUDE_CODE_DISABLE_RESPONSE_COMPRESSION` (v2.1.331) — disable HTTP response compression (gzip/brotli) | COMPLETE (added near end of table) — NEW |
+| 11 | MED | Missing Settings | Identified 14 possibly missing settings keys and 6 global config keys from v2.1.323–v2.1.332 (`enableWorkflows`, `isolatePeerMachines`, `skipAutoPermissionPrompt`, `sandbox.ripgrep`, `managedSourcesBehavior`, `enforceAnthropicSignIn`, `gatewayInternalNetworks`, `disableDirectMcpSkills`, `disableDesktopLocalSessions`, `disableRemotePreviewScripts`, `sshHostAllowlist`, `sshHostCommands`, `terminalTitleFromRename`, `worktree.location`; global: `claudeInChromeDefaultEnabled`, `copyFullResponse`, `copyOnSelect`, `defaultToAgentsView`, `leftArrowOpensAgents`, `prStatusFooterEnabled`) | ON HOLD (require source verification per Rule 8A — deferred to next run) |
+| 12 | MED | Deprecated Keys | Identified 4 keys possibly deprecated/removed: `thinkingBudgetTokens`, `dynamicWorkflowSize`, `skippedMarketplaces`, `skippedPlugins` | ON HOLD (require source verification per Rule 8A — deferred to next run) |
+| 13 | MED | Wrong Descriptions | Identified 11 env var descriptions possibly needing updates: `CLAUDE_CODE_AUTO_MODE_MODEL`, `CLAUDE_CODE_DISABLE_REFUSAL_FALLBACK`, `CLAUDE_CODE_MODEL_CATALOG`, `CLAUDE_CODE_DISABLE_LOOPED_CROSS_CERT_DROP`, `CLAUDE_CODE_DISABLE_NESTED_SESSION_ID`, `CLAUDE_CODE_AUTO_MODE_SERVER`, `CLAUDE_CODE_LOOP_KEEPALIVE`, `CLAUDE_CODE_PLUGIN_DIR_WATCH`, `CLAUDE_CODE_SUBAGENT_MODEL_FORCE`, `CLAUDE_CODE_DISABLE_FILE_MENTIONS`, `CLAUDE_CODE_DISABLE_FEATURE_FLAGS` | ON HOLD (specific correct text not retrieved — deferred to next run with targeted official doc fetch) |
