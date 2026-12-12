@@ -1,6 +1,6 @@
 # Skills Best Practice
 
-![Last Updated](https://img.shields.io/badge/Last_Updated-Dec%2011%2C%202026%2010%3A02%20AM%20PKT-white?style=flat&labelColor=555) ![Version](https://img.shields.io/badge/Claude_Code-v2.1.345-blue?style=flat&labelColor=555)<br>
+![Last Updated](https://img.shields.io/badge/Last_Updated-Dec%2012%2C%202026%2010%3A03%20AM%20PKT-white?style=flat&labelColor=555) ![Version](https://img.shields.io/badge/Claude_Code-v2.1.346-blue?style=flat&labelColor=555)<br>
 [![Implemented](https://img.shields.io/badge/Implemented-2ea44f?style=flat)](../implementation/claude-skills-implementation.md)
 
 Claude Code skills — frontmatter fields and official bundled skills.
@@ -41,7 +41,7 @@ Claude Code skills — frontmatter fields and official bundled skills.
 
 ---
 
-## ![Official](../!/tags/official.svg) **(30)**
+## ![Official](../!/tags/official.svg) **(31)**
 
 | # | Skill | Description |
 |---|-------|-------------|
@@ -75,6 +75,7 @@ Claude Code skills — frontmatter fields and official bundled skills.
 | 28 | `claude-approvals` | Edit, explain, or tune a Claude Approvals policy file or classifier. Use `/claude-approvals [what to change or explain]`. Requires v2.1.331+ |
 | 29 | `motion` | Make a new animation from your brief as a Claude Motion artifact (e.g., `/motion an explainer of how our deploy pipeline works`). Available on local Desktop app sessions and Anthropic-hosted cloud sessions only; not available in the terminal or IDE extensions. Requires a Team or Enterprise account where the Motion template is available. Requires v2.1.323+ |
 | 30 | `whiteboard` | Make a new whiteboard from your brief as a Claude Whiteboards artifact (e.g., `/whiteboard a service map of the checkout flow`). Requires a session where artifacts are available and the Whiteboards template enabled; hidden when the organization turns that template off. Requires v2.1.323+ |
+| 31 | `eval-builder` | Test `/code-review` on your repository's past bugs and tune `REVIEW.md` from the results, or test a Claude Approvals custom classifier. Requires a Claude subscription sign-in and v2.1.346+ |
 
 See also: [Official Skills Repository](https://github.com/anthropics/skills/tree/main/skills) for community-maintained installable skills.
 
