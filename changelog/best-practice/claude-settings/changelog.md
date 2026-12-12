@@ -1360,3 +1360,21 @@
 | 28 | MED | Useful Commands | Fix `--doctor` → `claude doctor`/`/doctor` (was listed as a CLI flag, not a command) | COMPLETE (corrected) — NEW |
 | 29 | MED | Useful Commands | Fix Ultracode: v2.1.284 enables parallel multi-agent workflow (not extended thinking) | COMPLETE (updated) — NEW |
 | 30 | MED | Wrong Scope | Fix `forceLoginMethod`/`forceLoginGatewayUrl` scope to Managed only | COMPLETE (corrected) — NEW |
+
+---
+
+## [2026-12-09 10:45 AM PKT] Claude Code v2.1.340
+
+| # | Priority | Type | Action | Status |
+|---|----------|------|--------|--------|
+| 1 | HIGH | Version Metadata | Update badge v2.1.322 → v2.1.340; header "249+ settings / 403+ env vars" → "253+ settings / 416+ env vars" | COMPLETE (all updated) — NEW |
+| 2 | HIGH | Wrong Default | Fix `sandbox.autoAllowBashIfSandboxed` default `true` → `false` (changed in v2.1.324) | COMPLETE (default fixed, note added) — NEW |
+| 3 | HIGH | Removed Setting | Mark `subagentStatusLine` as REMOVED in v2.1.323 | COMPLETE (marked as removed) — NEW |
+| 4 | HIGH | Missing Settings | Add `disableWindowsBashCommandSplit` (boolean, Managed only, v2.1.319) to Managed-only policy keys table | COMPLETE (added) — NEW |
+| 5 | HIGH | Missing Settings | Add `enforceAnthropicSignIn` (boolean, Managed only, v2.1.329) to Authentication Helpers table | COMPLETE (added) — NEW |
+| 6 | HIGH | Missing Settings | Add `allowedAdminConsoleOrgUUIDs` (string\|array, Managed only, v2.1.336) to Authentication Helpers table | COMPLETE (added) — NEW |
+| 7 | HIGH | Missing Settings | Add `disableDirectMcpSkills` (boolean, Managed only, v2.1.331) to MCP Settings table | COMPLETE (added) — NEW |
+| 8 | HIGH | Missing Env Vars | Add 13 new env vars: `CLAUDE_CODE_AUTOMOUNT_ROOTS`, `CLAUDE_CODE_RESUME_HINT_COMMAND`, `OTEL_RESOURCE_INCLUDE_HOST`, `CLAUDE_CODE_DISABLE_PROXY_SCHEME_REPAIR`, `CLAUDE_CODE_DISABLE_SHELL_HEAD_START`, `CLAUDE_CODE_DISABLE_DEFERRED_TOOL_RESUME`, `CLAUDE_CODE_FULL_SIGN_IN_LINK`, `CLAUDE_CODE_DISABLE_RESPONSE_COMPRESSION`, `CLAUDE_CODE_DISABLE_SHIP`, `CLAUDE_CODE_WEBFETCH_SILENCE_MS`, `CLAUDE_CODE_DISABLE_REPLAYED_THINKING_PROBE`, `CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR`, `CLAUDE_CODE_DISABLE_STREAM_DAMAGE_CHECK` (v2.1.323–v2.1.337) | COMPLETE (all 13 added) — NEW |
+| 9 | HIGH | Wrong Description | Fix `sonnet` alias: "Claude Sonnet 4.5 on Bedrock, Vertex, Agent Platform, and Foundry" → Sonnet 5.5 on all major providers | COMPLETE (updated) — NEW |
+| 10 | HIGH | Wrong Description | Fix `opus` alias: "Opus 4.6 on Foundry" → Opus 5.5 on all major providers including Foundry | COMPLETE (updated) — NEW |
+| 11 | LOW | Annotation | CHANGELOG-ONLY items (not added as keys — Rule 8A): `lockedEffortLevel`, `CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG`, `BASH_DEFAULT_BACKGROUND_TIMEOUT_MS`, `CLAUDE_CODE_RETRY_WATCHDOG_MAX_SUBAGENT_MODEL_LIMIT_WAIT_MS` — noted for monitoring, not documented (changelog mentions only, no official settings page entry) | COMPLETE (annotated, not added) — NEW |
