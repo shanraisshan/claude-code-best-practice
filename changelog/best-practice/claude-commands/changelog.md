@@ -1988,3 +1988,9 @@ _No frontmatter or command drift (20 frontmatter fields, 99 built-in commands st
 |---|----------|------|--------|--------|
 | 1 | HIGH | Renamed Command | Rename `/release-notes` → `/changelog` at row #41 in Debug tag — official docs now show `/changelog` as primary with `/release-notes` as alias; description updated to "Browse and search the release notes for each version. Requires Claude Code v2.1.345 or later. Alias: `/release-notes`"; resolves ON HOLD from 2026-12-11 | ✅ COMPLETE (row #41 updated to `/changelog`; count unchanged at 99; version badge bumped v2.1.345 → v2.1.346) |
 | 2 | LOW | Changed Argument | `/help` — v2.1.326 changelog adds `/help <command>` for per-command help; official docs table not yet updated | ✋ ON HOLD (recurring since 2026-11-18 — official docs still do not reflect this change) |
+
+---
+
+## [2026-12-13 11:04 AM PKT] Claude Code v2.1.346
+
+No priority action items — report is fully in sync with official documentation (20 frontmatter fields, 99 built-in commands). Version badge date bumped Dec 12 → Dec 13, 2026.
