@@ -1360,3 +1360,22 @@
 | 28 | MED | Useful Commands | Fix `--doctor` → `claude doctor`/`/doctor` (was listed as a CLI flag, not a command) | COMPLETE (corrected) — NEW |
 | 29 | MED | Useful Commands | Fix Ultracode: v2.1.284 enables parallel multi-agent workflow (not extended thinking) | COMPLETE (updated) — NEW |
 | 30 | MED | Wrong Scope | Fix `forceLoginMethod`/`forceLoginGatewayUrl` scope to Managed only | COMPLETE (corrected) — NEW |
+
+---
+
+## [2026-12-13 10:36 AM PKT] Claude Code v2.1.346
+
+| # | Priority | Type | Action | Status |
+|---|----------|------|--------|--------|
+| 1 | HIGH | Version Metadata | Update badge v2.1.322 → v2.1.346; header "249+ settings / 403+ env vars" → "260+ settings / 412+ env vars" | COMPLETE (badge and counts updated) — NEW |
+| 2 | HIGH | Missing Settings | Add `isolatePeerMachines` (any scope, scope exception) to General Settings | COMPLETE (added with scope exception note) — NEW |
+| 3 | HIGH | Missing Settings | Add `customHeadersHelper` to Authentication Helpers (v2.1.341) | COMPLETE (added) — NEW |
+| 4 | HIGH | Missing Settings | Add `lockedEffortLevel` (managed, v2.1.340), `allowedAdminConsoleOrgUUIDs` (managed, v2.1.336), `disableWindowsBashCommandSplit` (managed, v2.1.336) to Managed-only policy keys | COMPLETE (all 3 added) — NEW |
+| 5 | HIGH | Missing Settings | Add `permissions.webFetchAllowRulesSkipAsk` (managed, v2.1.345) to Permission Keys | COMPLETE (added) — NEW |
+| 6 | HIGH | Missing Settings | Add `sandbox.allowNewRepositories` (macOS, v2.1.346) and `sandbox.allowManagedExcludedCommandsOnly` (managed, v2.1.345) to Sandbox Settings | COMPLETE (both added) — NEW |
+| 7 | HIGH | Missing Settings | Add `sandbox.credentials.preset` with v2.1.341 credential defaults change note | COMPLETE (added with breaking change explanation) — NEW |
+| 8 | HIGH | Wrong Default | Fix `sandbox.autoAllowBashIfSandboxed` default from `true` to `false` (changed in v2.1.324); add v2.1.345 auto-mode note | COMPLETE (default corrected, notes added) — NEW |
+| 9 | HIGH | Wrong Description | Add v2.1.339 breaking change note to `disableRemoteControl` (semantics changed, remove `true` to restore Remote Control) | COMPLETE (note added) — NEW |
+| 10 | HIGH | Missing Env Vars | Add 8 new env vars: `OTEL_LOG_SYSTEM_PROMPTS` (v2.1.346), `CLAUDE_CODE_DISABLE_SHELL_HEAD_START` (v2.1.346), `CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG` (v2.1.339), `CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR` (v2.1.337), `CLAUDE_CODE_WEBFETCH_SILENCE_MS` (v2.1.336), `BASH_DEFAULT_BACKGROUND_TIMEOUT_MS` (v2.1.336), `CLAUDE_CODE_RETRY_WATCHDOG_MAX_SUBAGENT_MODEL_LIMIT_WAIT_MS` (v2.1.336), `CLAUDE_CODE_GOOGLE_CREDENTIAL_HOSTS` (v2.1.341) | COMPLETE (all 8 added in correct sections) — NEW |
+| 11 | MED | Useful Commands | Add `/changelog` (replaces `/release-notes`, v2.1.345) and `--allow-account-switch` (v2.1.341) to Useful Commands | COMPLETE (both added) — NEW |
+| 12 | MED | Cross-file | CLAUDE.md hook event count stale: docs now list 35 events (up from 33), adding Interrupt, PostToolUseFailure, PreModelSwitch, PostModelSwitch, PreSkillShellCommand | ON HOLD (CLAUDE.md outside claude-settings.md workflow scope; flag for separate update) |
