@@ -10,6 +10,18 @@ Tracks updates to the AGENT COLLECTIONS table in `README.md`.
 
 ---
 
+## [2026-12-14 08:35 AM PKT] Agent Collections Update
+
+| # | Priority | Type | Action | Status |
+|---|----------|------|--------|--------|
+| 1 | HIGH | Star | Update msitarzewski/agency-agents ★ from 174k to 175k | COMPLETE (175,100 exact; > 174,500 threshold → rounds to 175k; k-boundary crossed; RECURRING — milestone crossing; conf 0.90) |
+| 2 | MED | Count | Update VoltAgent/awesome-claude-code-subagents agents from 170 to 172 | COMPLETE (6 new agents merged Dec 13: launch-readiness-auditor, aeo-visibility-auditor, meeting-notes-synthesizer, fitness-app-architect, session-historian, production-debugger; conf 0.90 above 0.88 threshold; NEW) |
+| 3 | LOW | Count | msitarzewski/agency-agents agents 283 → 284 | INVALID (RECURRING oscillation; conf 0.78 below 0.88 threshold; within oscillation band; strategy/ dir classified as non-agent docs; no change) |
+| 4 | LOW | Star | VoltAgent/awesome-claude-code-subagents ★ unchanged (27,200 rounds to 27k; no k-boundary crossed) | INVALID (no k-boundary crossed; RECURRING) |
+| 5 | LOW | Sort | Verify sort order (175k > 27k — stars descending) | COMPLETE (order preserved; RECURRING) |
+
+---
+
 ## [2026-12-08 08:39 AM PKT] Agent Collections Update
 
 | # | Priority | Type | Action | Status |
