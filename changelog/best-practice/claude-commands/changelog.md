@@ -2000,3 +2000,15 @@ No priority action items — report is fully in sync with official documentation
 ## [2026-12-14 11:04 AM PKT] Claude Code v2.1.346
 
 No priority action items — report is fully in sync with official documentation (20 frontmatter fields, 99 built-in commands). Version badge date bumped Dec 13 → Dec 14, 2026.
+
+---
+
+## [2026-12-15 11:05 AM PKT] Claude Code v2.1.347
+
+| # | Priority | Type | Action | Status |
+|---|----------|------|--------|--------|
+| 1 | HIGH | New Command | Add `/tags [tag=value ...\|clear]` to Context tag — in Enterprise organizations, choose up to five admin tags for the session's usage; requires v2.1.345+, claude.ai sign-in, feature-flag fetching, and admin-configured tag with predefined values; not available in cloud sessions (count 99 → 100) | ✅ COMPLETE (added as row #35 in Context tag between /status and /usage; downstream rows 35–99 renumbered 36–100; count heading updated to 100) |
+| 2 | MED | Changed Description | Update `/design consent`, `/design revoke` — official docs now say "Manage your consent for Claude to access standalone Claude Design at claude.ai/design, which has closed" (site closed Dec 14, 2026) | ✅ COMPLETE (description updated at row #2 in Auth tag) |
+| 3 | MED | Changed Description | Update `/design-login` — official docs now say "which has closed" instead of "closes by December 14, 2026" (site closed Dec 14, 2026) | ✅ COMPLETE (closure phrase updated at row #3 in Auth tag) |
+| 4 | LOW | Changed Description | `/remote-control` — v2.1.347 changelog: `/remote-control <message>` turns Remote Control on and sends a message; `/remote-control off` turns it off; official docs row unchanged | ✋ ON HOLD (changelog-only — defer until official docs table reflects new syntax) |
+| 5 | LOW | Changed Argument | `/help` — v2.1.326 changelog adds `/help <command>` for per-command help; official docs table not yet updated | ✋ ON HOLD (recurring since 2026-11-18 — official docs still do not reflect this change) |
