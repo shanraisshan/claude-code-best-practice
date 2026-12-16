@@ -10,6 +10,18 @@ Tracks updates to the AGENT COLLECTIONS table in `README.md`.
 
 ---
 
+## [2026-12-16 08:37 AM PKT] Agent Collections Update
+
+| # | Priority | Type | Action | Status |
+|---|----------|------|--------|--------|
+| 1 | HIGH | Star | Update msitarzewski/agency-agents ★ from 174k to 176k | COMPLETE (GitHub header 176.1k; 176,100 > 175,500 threshold → rounds to 176k; crosses 175k and 176k boundaries; conf 0.72 on overall but star boundary crossing from page display is clear; RECURRING — milestone crossing) |
+| 2 | LOW | Count | msitarzewski/agency-agents agents 283→284 (per-dir: engineering/66+specialized/59+marketing/37+game-development/21+gis/13+security/12+design/10+testing/9+sales/9+paid-media/7+project-management/7+product/6+support/6+academic/6+spatial-computing/6+finance/5+healthcare/3+research/1+strategy/1=284; conf 0.72 below 0.88 threshold; RECURRING oscillation; Dec 3 commits are content refinements not new agent files) | INVALID (RECURRING oscillation; conf 0.72 below 0.88 threshold; within oscillation band; no change) |
+| 3 | LOW | Star | VoltAgent/awesome-claude-code-subagents ★ unchanged (27,300 exact; rounds to 27k; no k-boundary crossed) | INVALID (no k-boundary crossed; RECURRING) |
+| 4 | LOW | Count | VoltAgent/awesome-claude-code-subagents agents 170→173 file-count (01:14+02:30+03:17+04:20+05:13+06:17+07:18+08:21+09:12+10:11=173; conf 0.85 below 0.88 threshold; +4 confirmed new agents Dec 13: launch-readiness-auditor/04, aeo-visibility-auditor/08, meeting-notes-synthesizer/08, fitness-app-architect/07; RECURRING oscillation on cat09 12 vs 16 methodology mismatch; README curated list ~176 total; Dec 8 COMPLETE established 170 at conf 0.90) | INVALID (RECURRING oscillation; conf 0.85 below 0.88 threshold; cat09 oscillation 12 vs 16 unresolved; Dec 8 COMPLETE at 170 stands pending higher-conf verification; no change) |
+| 5 | LOW | Sort | Verify sort order (176k > 27k — stars descending) | COMPLETE (order preserved; RECURRING) |
+
+---
+
 ## [2026-12-08 08:39 AM PKT] Agent Collections Update
 
 | # | Priority | Type | Action | Status |
