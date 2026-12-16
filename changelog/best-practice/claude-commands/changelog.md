@@ -2012,3 +2012,17 @@ No priority action items — report is fully in sync with official documentation
 | 3 | MED | Changed Description | Update `/design-login` — official docs now say "which has closed" instead of "closes by December 14, 2026" (site closed Dec 14, 2026) | ✅ COMPLETE (closure phrase updated at row #3 in Auth tag) |
 | 4 | LOW | Changed Description | `/remote-control` — v2.1.347 changelog: `/remote-control <message>` turns Remote Control on and sends a message; `/remote-control off` turns it off; official docs row unchanged | ✋ ON HOLD (changelog-only — defer until official docs table reflects new syntax) |
 | 5 | LOW | Changed Argument | `/help` — v2.1.326 changelog adds `/help <command>` for per-command help; official docs table not yet updated | ✋ ON HOLD (recurring since 2026-11-18 — official docs still do not reflect this change) |
+
+---
+
+## [2026-12-16 11:04 AM PKT] Claude Code v2.1.348
+
+| # | Priority | Type | Action | Status |
+|---|----------|------|--------|--------|
+| 1 | HIGH | New Command | Add `/buddy` to Config tag — virtual pet feature Dec 15–Jan 3 UTC, requires Pro/Max/Ultra, v2.1.347+ in terminal fullscreen (count 100 → 101) | ✅ COMPLETE (added as #10 in Config tag; downstream rows 10–100 renumbered 11–101; count heading updated to 101) |
+| 2 | MED | Changed Argument | Update `/review` — add `[--include-nits] [--include-pre-existing]` flags; v2.1.348 hides minor/pre-existing findings on Opus 5.5 and Fable below max effort | ✅ COMPLETE (signature updated at #68 in Project tag) |
+| 3 | MED | Changed Description | Update `/plan` — changed from "Enter plan mode directly from the prompt" to "Have Claude write a plan before it starts the work, in plan mode or a sidebar" | ✅ COMPLETE (description updated at #64 in Model tag) |
+| 4 | LOW | Changed Description | Update `/design-login` — ending updated: removed migration guide link, now "which has closed. Claude can still ask for it while you sync to a design system that moved" | ✅ COMPLETE (description updated at #3 in Auth tag) |
+| 5 | LOW | Changed Argument | `/help` — v2.1.326 changelog adds `/help <command>` for per-command help; official docs table not yet updated | ✋ ON HOLD (recurring since 2026-11-18 — official docs still do not reflect this change) |
+| 6 | LOW | Changed Description | `/remote-control` — v2.1.347 changelog adds `/remote-control <message>` and `/remote-control off` syntax; official docs row not yet updated | ✋ ON HOLD (recurring from 2026-12-15 — official docs still do not reflect this change) |
+| 7 | LOW | Changed Description | `/autocompact` — per-model saving feature (v2.1.288 changelog) not yet in official docs table | ✋ ON HOLD (recurring since 2026-10-03 — official docs table still not updated; defer until docs catch up) |
