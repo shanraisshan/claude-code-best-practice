@@ -35,7 +35,7 @@ Claude Code provides several hook events that run at different points in the wor
 | 27 | `PermissionDenied` | Runs after auto mode classifier denies a tool call. Return `{retry: true}` to tell the model it can retry | `async`, `timeout: 5000`, `tool_name`, `tool_input`, `tool_use_id`, `reason` |
 | 28 | `UserPromptExpansion` | Runs when a user-typed slash command or MCP prompt expands into a prompt, before it reaches Claude (can block). **Supports `matcher` on `command_name`** (e.g. `deploy\|review`) | `async`, `timeout: 5000`, `expansion_type`, `command_name`, `command_args`, `command_source`, `prompt` |
 | 29 | `PostToolBatch` | Runs after a full batch of parallel tool calls resolves, before the next model call (can block). No matcher support | `async`, `timeout: 5000`, `tool_calls` (array of `tool_name`, `tool_input`, `result`, `succeeded`) |
-| 30 | `MessageDisplay` | Runs while an assistant message is displayed to the user. Display-only — **cannot block**; can rewrite on-screen text via `displayContent` without changing the transcript. No matcher support | `async`, `timeout: 5000`, `message`, `message_index` |
+| 30 | `MessageDisplay` | Runs while an assistant message is displayed to the user. Display-only — **cannot block**; can rewrite on-screen text via `displayContent` without changing the transcript. No matcher support | `turn_id`, `message_id`, `index`, `final`, `delta` |
 
 > **Note:** Hooks 15-17 (`TeammateIdle`, `TaskCreated`, and `TaskCompleted`) require the experimental agent teams feature. Set `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1` when launching Claude Code to enable them.
 
