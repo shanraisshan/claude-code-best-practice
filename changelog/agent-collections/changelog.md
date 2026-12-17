@@ -10,6 +10,18 @@ Tracks updates to the AGENT COLLECTIONS table in `README.md`.
 
 ---
 
+## [2026-12-17 08:36 AM PKT] Agent Collections Update
+
+| # | Priority | Type | Action | Status |
+|---|----------|------|--------|--------|
+| 1 | HIGH | Star | Update msitarzewski/agency-agents ★ from 174k to 177k | COMPLETE (GitHub API: 176,505 exact; 176,505 > 176,500 threshold → rounds to 177k; crosses 175k, 176k, 177k boundaries; conf 0.80 on overall but stars are API-confirmed; RECURRING — milestone crossing) |
+| 2 | MED | Count | Update VoltAgent/awesome-claude-code-subagents agents from 170 to 176 | COMPLETE (git tree API truncated:false; README listing: 01:13+02:30+03:17+04:20+05:13+06:17+07:18+08:21+09:16+10:11=176; Dec 2026 merges confirmed: launch-readiness-auditor, aeo-visibility-auditor, session-historian, meeting-notes-synthesizer, fitness-app-architect, production-debugger; +6 net; conf 0.92 above 0.88 threshold; NEW) |
+| 3 | LOW | Count | msitarzewski/agency-agents agents 284 → 283 unchanged (dir-by-dir: engineering/66+specialized/59+marketing/37+game-development/21+gis/13+security/12+design/10+testing/9+sales/9+paid-media/7+project-management/7+product/6+support/6+academic/6+spatial-computing/6+finance/5+healthcare/3+integrations/1+research/1=284; conf 0.80 below 0.88 threshold; RECURRING oscillation; no change) | INVALID (RECURRING oscillation; conf 0.80 below 0.88 threshold; within oscillation band; no change) |
+| 4 | LOW | Star | VoltAgent/awesome-claude-code-subagents ★ unchanged (27,351 exact; rounds to 27k; no k-boundary crossed) | INVALID (no k-boundary crossed; RECURRING) |
+| 5 | LOW | Sort | Verify sort order (177k > 27k — stars descending) | COMPLETE (order preserved; RECURRING) |
+
+---
+
 ## [2026-12-08 08:39 AM PKT] Agent Collections Update
 
 | # | Priority | Type | Action | Status |
