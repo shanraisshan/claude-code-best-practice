@@ -2026,3 +2026,18 @@ No priority action items — report is fully in sync with official documentation
 | 5 | LOW | Changed Argument | `/help` — v2.1.326 changelog adds `/help <command>` for per-command help; official docs table not yet updated | ✋ ON HOLD (recurring since 2026-11-18 — official docs still do not reflect this change) |
 | 6 | LOW | Changed Description | `/remote-control` — v2.1.347 changelog adds `/remote-control <message>` and `/remote-control off` syntax; official docs row not yet updated | ✋ ON HOLD (recurring from 2026-12-15 — official docs still do not reflect this change) |
 | 7 | LOW | Changed Description | `/autocompact` — per-model saving feature (v2.1.288 changelog) not yet in official docs table | ✋ ON HOLD (recurring since 2026-10-03 — official docs table still not updated; defer until docs catch up) |
+
+---
+
+## [2026-12-18 11:03 AM PKT] Claude Code v2.1.352
+
+| # | Priority | Type | Action | Status |
+|---|----------|------|--------|--------|
+| 1 | HIGH | New Command | Add `/notifications` to Session tag — lists session notifications (expiring login, MCP server needing sign-in); requires v2.1.348+ | ✅ COMPLETE (added in Session tag between /list-agents and /recap; renumbered) |
+| 2 | HIGH | New Command | Add `/project [id\|address\|clear] [--save]` to Context tag — sets the claude.ai Project for session usage reports; requires v2.1.345+, Enterprise beta | ✅ COMPLETE (added in Context tag before /status; renumbered) |
+| 3 | HIGH | Removed Command | Remove `/design consent`, `/design revoke` and `/design-login` — removed in v2.1.349 since standalone Claude Design has closed | ✅ COMPLETE (rows removed from Auth tag; count stays 101 after 2 adds and 2 removals) |
+| 4 | MED | Changed Description | Update `/tags`, `/feedback`, `/plan` (adds `/plan open`), `/btw`, `/rename`, `/tui` descriptions to match official docs | ✅ COMPLETE (descriptions updated) |
+| 5 | LOW | Changed Argument | Add `--stack` to `/review` flags (v2.1.352 `/code-review --stack`) | ✅ COMPLETE (flag added to signature) |
+| 6 | LOW | Changed Argument | `/help` — v2.1.326 changelog adds `/help <command>`; official docs table not yet updated | ✋ ON HOLD (recurring since 2026-11-18 — official docs still do not reflect this change) |
+| 7 | LOW | Changed Description | `/remote-control` — v2.1.347 changelog adds `/remote-control <message>` and `off`; docs row not updated | ✋ ON HOLD (recurring from 2026-12-15 — official docs still do not reflect this change) |
+| 8 | LOW | Changed Description | `/autocompact` — per-model saving feature (v2.1.288) not in official docs table | ✋ ON HOLD (recurring since 2026-10-03 — official docs still not updated) |
