@@ -65,7 +65,7 @@ Reference for Claude Code startup flags, top-level subcommands, and startup envi
 |------|-------|-------------|
 | `--dangerously-skip-permissions` | | Skip ALL permission prompts. Use with extreme caution |
 | `--allow-dangerously-skip-permissions` | | Enable permission bypassing as an option without activating it |
-| `--permission-mode <MODE>` | | Begin in specified permission mode: `default`, `plan`, `acceptEdits`, `bypassPermissions` |
+| `--permission-mode <MODE>` | | Begin in specified permission mode: `default`, `acceptEdits`, `plan`, `auto`, `dontAsk`, `bypassPermissions` (`manual` is an alias for `default`) |
 | `--allowedTools <TOOLS>` | | Tools that execute without prompting (permission rule syntax) |
 | `--disallowedTools <TOOLS>` | | Tools removed from model context entirely |
 | `--tools <TOOLS>` | | Restrict which built-in tools Claude can use (use `""` to disable all) |
