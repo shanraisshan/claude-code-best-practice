@@ -9,9 +9,9 @@ Codex CLI provides **8 hooks** via hooks.json:
 |:-:|------|------------|-------------|-------------|
 | 1 | `SessionStart` | `SessionStart` | `hooks.json` | Runs once at session start — injects context + plays sound |
 | 2 | `PreToolUse` | `PreToolUse` | `hooks.json` | Runs before a tool executes — plays sound |
-| 3 | `PermissionRequest` | `PermissionRequest` | `hooks.json` | Runs when Codex requests approval for a sensitive op — plays sound |
+| 3 | `PermissionRequest` | `PermissionRequest` | `hooks.json` | Runs when Codex is about to ask for approval — plays sound. Does not run when `approval_policy` is `"never"` (the setting in `.codex/config.toml`) |
 | 4 | `PostToolUse` | `PostToolUse` | `hooks.json` | Runs after a tool completes — plays sound |
-| 5 | `Stop` | `stop` | `hooks.json` | Runs when the session ends — plays sound |
+| 5 | `Stop` | `Stop` | `hooks.json` | Runs when the session ends — plays sound |
 | 6 | `UserPromptSubmit` | `UserPromptSubmit` | `hooks.json` | Runs when the user submits a prompt — plays sound |
 | 7 | `PreCompact` | `PreCompact` | `hooks.json` | Runs before context compaction — plays sound |
 | 8 | `PostCompact` | `PostCompact` | `hooks.json` | Runs after context compaction — plays sound |
@@ -32,11 +32,9 @@ python3 .codex/hooks/scripts/hooks.py --hook PostCompact
 
 ### SessionStart Context Injection
 
-The SessionStart hook outputs context to **stdout**, which feeds directly into the model's context window. This includes:
-- Current date/time
-- Git branch name
-- Working tree status (clean or uncommitted changes)
-- Working directory path
+The SessionStart hook outputs context to **stdout**, which feeds directly into the model's context window. In this sample `get_session_context()` in `hooks.py` returns the fixed string `hooks context: run`; edit that function to inject real context such as the date/time, git branch or working tree status.
+
+`hooks.json` registers SessionStart with the matcher `^startup$`, so it runs when a session starts, not when one is resumed.
 
 ## Prerequisites
 
@@ -70,71 +68,106 @@ There are **two** configuration files:
 
 #### hooks.json
 
+Each event holds matcher groups, and each group has a `hooks` array of handlers with `"type": "command"` (see the [Codex hooks reference](https://developers.openai.com/codex/hooks)). A group without a `matcher` matches every occurrence of the event.
+
 ```json
 {
   "hooks": {
     "SessionStart": [
       {
-        "type": "shell",
-        "command": "python3 .codex/hooks/scripts/hooks.py --hook SessionStart",
-        "statusMessage": "Initializing session hooks...",
-        "timeout": 10
+        "matcher": "^startup$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 .codex/hooks/scripts/hooks.py --hook SessionStart",
+            "timeout": 10,
+            "statusMessage": "Loading project context"
+          }
+        ]
       }
     ],
     "PreToolUse": [
       {
-        "type": "shell",
-        "command": "python3 .codex/hooks/scripts/hooks.py --hook PreToolUse",
-        "statusMessage": "Running pre-tool-use hook...",
-        "timeout": 10
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 .codex/hooks/scripts/hooks.py --hook PreToolUse",
+            "timeout": 10,
+            "statusMessage": "Running pre-tool-use hook"
+          }
+        ]
       }
     ],
     "PermissionRequest": [
       {
-        "type": "shell",
-        "command": "python3 .codex/hooks/scripts/hooks.py --hook PermissionRequest",
-        "statusMessage": "Running permission request hook...",
-        "timeout": 10
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 .codex/hooks/scripts/hooks.py --hook PermissionRequest",
+            "timeout": 10,
+            "statusMessage": "Running permission request hook"
+          }
+        ]
       }
     ],
     "PostToolUse": [
       {
-        "type": "shell",
-        "command": "python3 .codex/hooks/scripts/hooks.py --hook PostToolUse",
-        "statusMessage": "Running post-tool-use hook...",
-        "timeout": 10
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 .codex/hooks/scripts/hooks.py --hook PostToolUse",
+            "timeout": 10,
+            "statusMessage": "Running post-tool-use hook"
+          }
+        ]
       }
     ],
     "Stop": [
       {
-        "type": "shell",
-        "command": "python3 .codex/hooks/scripts/hooks.py --hook Stop",
-        "statusMessage": "Running session stop hook...",
-        "timeout": 10
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 .codex/hooks/scripts/hooks.py --hook Stop",
+            "timeout": 10,
+            "statusMessage": "Running session stop hook"
+          }
+        ]
       }
     ],
     "UserPromptSubmit": [
       {
-        "type": "shell",
-        "command": "python3 .codex/hooks/scripts/hooks.py --hook UserPromptSubmit",
-        "statusMessage": "Running user prompt submit hook...",
-        "timeout": 10
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 .codex/hooks/scripts/hooks.py --hook UserPromptSubmit",
+            "timeout": 10,
+            "statusMessage": "Running user prompt submit hook"
+          }
+        ]
       }
     ],
     "PreCompact": [
       {
-        "type": "shell",
-        "command": "python3 .codex/hooks/scripts/hooks.py --hook PreCompact",
-        "statusMessage": "Running pre-compact hook...",
-        "timeout": 10
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 .codex/hooks/scripts/hooks.py --hook PreCompact",
+            "timeout": 10,
+            "statusMessage": "Running pre-compact hook"
+          }
+        ]
       }
     ],
     "PostCompact": [
       {
-        "type": "shell",
-        "command": "python3 .codex/hooks/scripts/hooks.py --hook PostCompact",
-        "statusMessage": "Running post-compact hook...",
-        "timeout": 10
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 .codex/hooks/scripts/hooks.py --hook PostCompact",
+            "timeout": 10,
+            "statusMessage": "Running post-compact hook"
+          }
+        ]
       }
     ]
   }
@@ -200,13 +233,13 @@ Create or edit `.codex/hooks/config/hooks-config.local.json` for personal prefer
 
 ### Logging
 
-When logging is enabled (`"disableLogging": false`), hook events are logged to `.codex/hooks/logs/hooks-log.jsonl` in JSON Lines format. Each entry contains the full JSON payload received from Codex CLI.
+When logging is enabled (`"disableLogging": false`), hook events are logged to `.codex/hooks/logs/hooks-log.jsonl` in JSON Lines format, one JSON object per line. Each entry contains three keys: `hook`, `timestamp` and `last_assistant_message`.
 
 ## Testing
 
-Run the test suite:
+This sample has no automated test suite. To check a hook by hand, send it a payload on stdin:
 ```bash
-python3 -m unittest tests.test_hooks -v
+echo '{}' | python3 .codex/hooks/scripts/hooks.py --hook Stop
 ```
 
 ## Voice
