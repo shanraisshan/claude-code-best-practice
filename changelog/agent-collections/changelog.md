@@ -1418,3 +1418,15 @@ Tracks updates to the AGENT COLLECTIONS table in `README.md`.
 | 4 | MED      | Count | Update VoltAgent/awesome-claude-code-subagents agents from 148 to 144  | COMPLETE (recursive tree count under categories/, excluding tools/) |
 | 5 | LOW      | Sort  | Verify sort order (stars descending)                                   | COMPLETE (msitarzewski 93k > VoltAgent 19k — order preserved) |
 | 6 | MED      | Rule  | Confirm 10k+ stars threshold for table inclusion                       | COMPLETE (user confirmed; both listed repos pass — msitarzewski 93k, VoltAgent 19k; saved as feedback memory for future runs) |
+
+---
+
+## [2026-12-18 08:31 AM PKT] Agent Collections Update
+
+| # | Priority | Type  | Action                                                                 | Status                                  |
+|---|----------|-------|------------------------------------------------------------------------|-----------------------------------------|
+| 1 | MED      | Star  | Update msitarzewski/agency-agents ★ from 174k to 177k                  | COMPLETE (GitHub page shows ~176.7k; API blocked, exact integer unavailable) |
+| 2 | MED      | Count | msitarzewski/agency-agents agents: README claims 230+ vs table 283     | ON HOLD (git tree API blocked; unverified README claim, table left at 283 — needs file-count recheck) |
+| 3 | LOW      | Star  | VoltAgent/awesome-claude-code-subagents ★ unchanged (27k = ~27.4k)     | INVALID (no change required)            |
+| 4 | MED      | Count | Update VoltAgent/awesome-claude-code-subagents agents from 170 to 176  | COMPLETE (sum of README per-category list counts; 172 in-repo + 4 external; file count unverified) |
+| 5 | LOW      | Sort  | Verify sort order (stars descending)                                   | COMPLETE (177k > 27k — order preserved) |
