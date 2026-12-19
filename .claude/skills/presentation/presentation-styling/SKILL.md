@@ -32,7 +32,7 @@ CSS classes and HTML patterns used in `presentation/index.html`.
 ### Tags & Badges
 
 - `.matcher-tag` — Gray inline pill tag
-- `.weight-badge` — Green pill badge (auto-injected by JS for weighted slides)
+- `.level-badge`: Green pill badge (auto-injected by JS when a `data-level` slide changes the level)
 
 ## Code Block Syntax Highlighting
 
@@ -55,7 +55,7 @@ Inside `.code-block`, use these spans for syntax coloring:
 
 ### Content Slide with Two Columns (Good vs Bad)
 ```html
-<div class="slide" data-slide="N" data-weight="5">
+<div class="slide" data-slide="N">
     <h1>Title</h1>
     <div class="two-col">
         <div class="col-card bad">
@@ -70,7 +70,7 @@ Inside `.code-block`, use these spans for syntax coloring:
 </div>
 ```
 
-Do not hardcode `<span class="weight-badge">` in slide HTML. The presentation JavaScript injects and removes weight badges automatically.
+Do not hardcode `<span class="level-badge">` in slide HTML. The presentation JavaScript injects and removes level badges automatically.
 
 ### Content Slide with Code Example
 ```html
@@ -102,5 +102,5 @@ Do not hardcode `<span class="weight-badge">` in slide HTML. The presentation Ja
 
 - `.journey-bar` — Fixed bar below progress bar
 - `.journey-bar.hidden` — Hidden on title slide
-- Journey bar color transitions from red (0%) to green (100%) via HSL interpolation
-- Weight badges are auto-injected by JS into `h1` elements of weighted slides
+- Journey bar color is set per level from the `LEVELS` map in the presentation JavaScript (Low, Medium, High, and Pro)
+- Level badges are auto-injected by JS into the `h1` of `data-level` slides when the level changes
