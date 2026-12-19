@@ -62,6 +62,12 @@ node --version   # Must be v18 or higher
 sudo dnf install -y nodejs npm
 ```
 
+**SLES / openSUSE:**
+
+```bash
+sudo zypper install -y nodejs npm
+```
+
 **Arch Linux:**
 
 ```bash
