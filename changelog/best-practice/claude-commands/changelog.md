@@ -2041,3 +2041,16 @@ No priority action items — report is fully in sync with official documentation
 | 6 | LOW | Changed Argument | `/help` — v2.1.326 changelog adds `/help <command>`; official docs table not yet updated | ✋ ON HOLD (recurring since 2026-11-18 — official docs still do not reflect this change) |
 | 7 | LOW | Changed Description | `/remote-control` — v2.1.347 changelog adds `/remote-control <message>` and `off`; docs row not updated | ✋ ON HOLD (recurring from 2026-12-15 — official docs still do not reflect this change) |
 | 8 | LOW | Changed Description | `/autocompact` — per-model saving feature (v2.1.288) not in official docs table | ✋ ON HOLD (recurring since 2026-10-03 — official docs still not updated) |
+
+---
+
+## [2026-12-19 11:03 AM PKT] Claude Code v2.1.353
+
+| # | Priority | Type | Action | Status |
+|---|----------|------|--------|--------|
+| 1 | MED | Changed Argument | Update `/plan` signature to `[open\|description]` to match official docs | ✅ COMPLETE (signature updated at #63 in Model tag) |
+| 2 | MED | Changed Description | Update `/tui`, `/project`, `/tags`, `/feedback`, `/add-dir`, `/review` descriptions to match official docs (dropped "in beta", reworded default/classic, removed dropped sentences) | ✅ COMPLETE (descriptions updated; counts unchanged at 20 fields / 101 commands) |
+| 3 | LOW | Changed Argument | `/review` — official docs omit `--stack`, but v2.1.352 changelog added `/code-review --stack` | ❌ INVALID (docs lag changelog; `--stack` intentionally kept in signature) |
+| 4 | LOW | Changed Argument | `/help` — v2.1.326 changelog adds `/help <command>`; official docs table not yet updated | ✋ ON HOLD (recurring since 2026-11-18 — official docs still do not reflect this change) |
+| 5 | LOW | Changed Description | `/remote-control` — v2.1.347 changelog adds `/remote-control <message>` and `off`; docs row not updated | ✋ ON HOLD (recurring from 2026-12-15 — official docs still do not reflect this change) |
+| 6 | LOW | Changed Description | `/autocompact` — per-model saving feature (v2.1.288) not in official docs table | ✋ ON HOLD (recurring since 2026-10-03 — official docs still not updated) |
