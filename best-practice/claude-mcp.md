@@ -48,15 +48,15 @@ MCP servers are configured in `.mcp.json` at the project root (project-scoped) o
   "mcpServers": {
     "context7": {
       "command": "npx",
-      "args": ["-y", "@upstash/context7-mcp"]
+      "args": ["-y", "@upstash/context7-mcp@2.1.8"]
     },
     "playwright": {
       "command": "npx",
-      "args": ["-y", "@playwright/mcp"]
+      "args": ["-y", "@playwright/mcp@0.0.70"]
     },
     "deepwiki": {
       "command": "npx",
-      "args": ["-y", "deepwiki-mcp"]
+      "args": ["-y", "deepwiki-mcp@0.0.6"]
     },
     "remote-api": {
       "type": "http",
@@ -66,14 +66,19 @@ MCP servers are configured in `.mcp.json` at the project root (project-scoped) o
 }
 ```
 
-Use environment variable expansion for secrets instead of committing API keys in `.mcp.json`:
+Pin exact package versions (as this repo's root `.mcp.json` does) rather than relying on `npx -y` to resolve the latest - unpinned installs are a supply-chain risk whenever a published package is compromised.
+
+Keep secrets out of URL query strings - query parameters leak into HTTP proxy logs, CDN access logs, and error traces. Use environment variable expansion for the values and pass them in headers instead of committing API keys in `.mcp.json`:
 
 ```json
 {
   "mcpServers": {
     "remote-api": {
       "type": "http",
-      "url": "https://mcp.example.com/mcp?token=${MCP_API_TOKEN}"
+      "url": "https://mcp.example.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${MCP_API_TOKEN}"
+      }
     }
   }
 }
@@ -91,13 +96,12 @@ These settings in `.claude/settings.json` control MCP server approval:
 
 ### Permission Rules for MCP Tools
 
-MCP tools follow the `mcp__<server>__<tool>` naming convention in permission rules:
+MCP tools follow the `mcp__<server>__<tool>` naming convention in permission rules. Avoid the `mcp__*` wildcard in `allow` - it silently auto-approves every tool, including write and destructive ones, across all connected MCP servers. Allowlist explicit read-only tools instead (or scope the server itself read-only):
 
 ```json
 {
   "permissions": {
     "allow": [
-      "mcp__*",
       "mcp__context7__*",
       "mcp__playwright__browser_snapshot"
     ],
