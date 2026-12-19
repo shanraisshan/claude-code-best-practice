@@ -1226,3 +1226,20 @@
 | 13 | LOW | Method | api.github.com and git trees API blocked (403) this run; stars from github.com HTML (rounded only), skill counts from README text/directory listing rather than recursive SKILL.md counts | NEW |
 
 ---
+
+## [2026-12-19 08:02 AM PKT] Skill Collections Update
+
+| # | Priority | Type | Action | Status |
+|---|----------|------|--------|--------|
+| 1 | MEDIUM | Star | Update anthropics/skills ★ from 209k to 210k (210k header / 209.5k About via GitHub HTML — +1k) | RECURRING (routine star bumps logged through 2026-12-18) |
+| 2 | HIGH | Star | Update mattpocock/skills ★ from 351k to 352k (352.1k via GitHub HTML — +1k, sixty-seventh consecutive amplification event) | RECURRING (surges logged 2026-05-01 through 2026-12-18) |
+| 3 | MEDIUM | Count | Update mattpocock/skills active skills from 27 to 30 (engineering 20 + productivity 7 + misc 3; misc/ folder is back with 3 skills, counted per 2026-11-10 precedent; deprecated/ and in-progress/ excluded and not enumerated; folder listing, SKILL.md not verified; without misc the count would be 27) | NEW |
+| 4 | LOW | No Change | K-Dense-AI/scientific-agent-skills steady — ★ 61k (60.9k via GitHub HTML) and skills 177 (README badge/text) | COMPLETE (verified, no drift) |
+| 5 | LOW | No Change | wshobson/agents steady — ★ 44k (43.9k via GitHub HTML) and skills 186 (README claim, not file-counted) | COMPLETE (verified, no drift) |
+| 6 | LOW | No Change | VoltAgent/awesome-agent-skills steady — ★ 38k (38.2k via GitHub HTML) and curated count 1,497+ (README badge; curated list, not files) | COMPLETE (verified, no drift) |
+| 7 | LOW | No Change | anthropics/skills skill count steady at 19 (19 subfolders listed under skills/; "View all files" link suggests listing may be incomplete) | COMPLETE (verified, no drift) |
+| 8 | LOW | No Change | Sort order preserved — mattpocock (352k) > anthropics (210k) > Egonex-AI (67k, manual) > K-Dense-AI (61k) > wshobson (44k) > VoltAgent (38k) > manual rows (27k, 27k, 15k); no star crossings | COMPLETE (verified) |
+| 9 | LOW | No Change | Manual entries untouched — impeccable, addyosmani/agent-skills, alirezarezvani/claude-skills, Egonex-AI/Understand-Anything | COMPLETE (verified, manual entries preserved) |
+| 10 | LOW | Method | api.github.com (WebFetch and gh) blocked (403) again; stars from github.com HTML (rounded only), skill counts from README text/folder listings rather than recursive SKILL.md counts; 30-day changes not determinable | RECURRING (first logged 2026-12-18) |
+
+---
