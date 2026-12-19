@@ -1360,3 +1360,35 @@
 | 28 | MED | Useful Commands | Fix `--doctor` → `claude doctor`/`/doctor` (was listed as a CLI flag, not a command) | COMPLETE (corrected) — NEW |
 | 29 | MED | Useful Commands | Fix Ultracode: v2.1.284 enables parallel multi-agent workflow (not extended thinking) | COMPLETE (updated) — NEW |
 | 30 | MED | Wrong Scope | Fix `forceLoginMethod`/`forceLoginGatewayUrl` scope to Managed only | COMPLETE (corrected) — NEW |
+
+---
+
+## [2026-12-08 10:44 AM PKT] Claude Code v2.1.339
+
+| # | Priority | Type | Action | Status |
+|---|----------|------|--------|--------|
+| 1 | HIGH | Version Metadata | Bump badge v2.1.322 → v2.1.339; header "249+ settings / 403+ env vars" → "255+ settings / 429+ env vars"; Sources count "249+" → "255+" | COMPLETE (badge, header, sources all updated) — NEW |
+| 2 | HIGH | Wrong Default | Fix `sandbox.autoAllowBashIfSandboxed` default `true` → `false` (changed in v2.1.324); add note about behavior change | COMPLETE (corrected) — NEW |
+| 3 | HIGH | Deprecated Key | Mark `keybindingFlavor` as DEPRECATED (no effect since v2.1.261; always uses readline) | COMPLETE (marked deprecated) — NEW |
+| 4 | HIGH | Removed Key | Mark `subagentStatusLine` as REMOVED (removed in v2.1.323) | COMPLETE (marked removed) — NEW |
+| 5 | HIGH | Missing Settings | Add managed policy keys: `enforceAnthropicSignIn`, `attributionProjectPolicy`, `allowedAdminConsoleOrgUUIDs`, `disableWindowsBashCommandSplit`, `managedSourcesBehavior`, `gatewayInternalNetworks`, `disableDirectMcpSkills`, `disableDesktopLocalSessions`, `disableRemotePreviewScripts`, `sshHostAllowlist` | COMPLETE (all 10 added to Managed-only table) — NEW |
+| 6 | HIGH | Missing Settings | Add general settings: `attributionProject`, `enableWorkflows`, `skipAutoPermissionPrompt`, `terminalTitleFromRename`, `isolatePeerMachines` | COMPLETE (all 5 added to General Settings) — NEW |
+| 7 | HIGH | Missing Settings | Add Desktop/SSH settings: `sshHostCommands`, `worktree.location` | COMPLETE (added to Workspace & Teams) — NEW |
+| 8 | HIGH | Missing Settings | Add sandbox setting: `sandbox.ripgrep` | COMPLETE (added to Sandbox Settings) — NEW |
+| 9 | HIGH | Wrong Type | Fix `sandbox.credentials.awsPairs` (was object; is array of `{accessKeyIdVar, secretAccessKeyVar, sessionTokenVar?}`) | ON HOLD (table row still shows object — requires deeper refactoring of credential table rows; noted for next run) — NEW |
+| 10 | HIGH | Wrong Shape | Fix `sandbox.credentials.sigv4` fields (`streaming`, `presigned`, `sigv4a`: `"deny"` or `"passthrough"`) | ON HOLD (requires row-level rewrite of credential section; noted for next run) — NEW |
+| 11 | HIGH | Model Aliases | Fix `sonnet`/`opus` alias resolution per provider (v2.1.332): Sonnet 5.5 on Anthropic/Google/AgentPlatform/Foundry; Sonnet 4.6 on AWS; Sonnet 4.5 on Bedrock; Sonnet 5 on Mantle; Opus 5.5 everywhere | COMPLETE (corrected) — NEW |
+| 12 | HIGH | Wrong Env Vars | Fix 12 wrong env var descriptions: `CLAUDE_CODE_IDLE_COMPACT_MIN_TOKENS` (default 200000 not 0), `CLAUDE_CODE_AUTO_MODE_MODEL` (auto-mode classifier, not headless), `CLAUDE_CODE_DISABLE_REFUSAL_FALLBACK` (safety classifier switch), `CLAUDE_CODE_MODEL_CATALOG` (set to `off` to skip download), `CLAUDE_CODE_DISABLE_LOOPED_CROSS_CERT_DROP` (private CA cert loop), `CLAUDE_CODE_SUBAGENT_EFFORT` (not forks; v2.1.315 not .316), `CLAUDE_CODE_DISABLE_NESTED_SESSION_ID` (self-hosted session reuse), `CLAUDE_CODE_AUTO_MODE_SERVER` (set `0` to disable), `CLAUDE_CODE_DISABLE_MCP_TASK_BACKGROUND` (wait in interactive terminal), `CLAUDE_CODE_LOOP_KEEPALIVE` (extra `/loop` iteration), `CLAUDE_CODE_PLUGIN_DIR_WATCH` (mod live-reload), `CLAUDE_CODE_SUBAGENT_MODEL_FORCE` (set `1` not model name) | COMPLETE (all 12 corrected) — NEW |
+| 13 | HIGH | Missing Env Vars | Add new env vars from v2.1.323–v2.1.339: `CLAUDE_CODE_DISABLE_RESPONSE_COMPRESSION`, `CLAUDE_CODE_FULL_SIGN_IN_LINK`, `BASH_DEFAULT_BACKGROUND_TIMEOUT_MS`, `CLAUDE_CODE_RETRY_WATCHDOG_MAX_SUBAGENT_MODEL_LIMIT_WAIT_MS`, `CLAUDE_CODE_DISABLE_TERMINAL_TITLE`, `OTEL_RESOURCE_INCLUDE_HOST` | COMPLETE (6 new vars added) — NEW |
+| 14 | MED | Missing Settings | Add global config keys: `copyFullResponse`, `copyOnSelect`, `defaultToAgentsView`, `leftArrowOpensAgents`, `prStatusFooterEnabled`, `claudeInChromeDefaultEnabled` | COMPLETE (all 6 added to Global Config table) — NEW |
+| 15 | MED | Settings Hierarchy | Add `managedSourcesBehavior: "merge"` note to managed tier description | COMPLETE (added) — NEW |
+| 16 | MED | Deprecated Key | Mark `disableArtifact` as DEPRECATED (use `enableArtifact: false`) | COMPLETE (marked deprecated) — NEW |
+| 17 | MED | Wrong Default | Fix `autoContinueAtUsageLimit` default: `-` → `true`; add scope note | COMPLETE (corrected) — NEW |
+| 18 | MED | Wrong Description | Fix `desktopSessionCleanupPeriodDays`: now covers Desktop/Cowork transcripts; default 0 (no limit); must exceed `cleanupPeriodDays` | COMPLETE (corrected) — NEW |
+| 19 | MED | Wrong Fields | Fix `spinnerTipsOverride`: add `tipsFile`, `label` fields and tip object shape `{id, text, cooldownSessions, priority}` (v2.1.247) | COMPLETE (corrected) — NEW |
+| 20 | MED | Wrong Annotation | Remove stale `sandbox.ignoreViolations` "not on official page" annotation (key is now on the official settings reference) | COMPLETE (annotation removed) — NEW |
+| 21 | MED | Missing Env Vars | Report references env vars with no table row: `CLAUDE_CODE_PROMPT_CACHE_TTL`, `CLAUDE_CODE_SUBAGENT_PROMPT_CACHE_TTL`, `CLAUDE_CODE_USER_DIALOG_TIMEOUT_MS`, `CLAUDE_CODE_SEND_FEEDBACK`, `CLAUDE_CODE_BASH_EDIT_DIFF`, `CLAUDE_CODE_ATTRIBUTION_PROJECT` | ON HOLD (large batch; next run) — NEW |
+| 22 | MED | Missing Env Vars | Official env page has ~58 more vars not in report (Google Cloud vars, auth vars, OTEL vars, MCP vars, etc.) | ON HOLD (large batch; next run) — NEW |
+| 23 | LOW | Permission Syntax | Fix note about `Write`/`NotebookEdit`/`Glob` path rules — these never match in deny/ask rules | ON HOLD (requires permission section review; next run) — NEW |
+| 24 | LOW | Missing Settings | Missing keys `thinkingBudgetTokens` (unverified) and `dynamicWorkflowSize` (superseded) already annotated — no action needed | INVALID (already annotated as unverified/superseded) — NEW |
+| 25 | LOW | Broken Link | Fix broken anchor `./claude-settings.md#environment-variables` in `claude-cli-startup-flags.md` (should be `#environment-variables-via-env`) | ON HOLD (separate file; tracked for next run) — NEW |
