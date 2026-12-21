@@ -1430,3 +1430,15 @@ Tracks updates to the AGENT COLLECTIONS table in `README.md`.
 | 3 | LOW      | Count | agency-agents agents: README roster tally ~283 matches table (283)     | INVALID (no change required)            |
 | 4 | MED      | Count | VoltAgent agents: README lists 176 (badge says 161+) vs table 170      | ON HOLD (git tree API blocked; tally unverified, confidence 0.55) |
 | 5 | LOW      | Sort  | Verify sort order (stars descending)                                   | COMPLETE (177k > 27k — order preserved) |
+
+---
+
+## [2026-12-21 08:31 AM PKT] Agent Collections Update
+
+| # | Priority | Type  | Action                                                                 | Status                                  |
+|---|----------|-------|------------------------------------------------------------------------|-----------------------------------------|
+| 1 | LOW      | Star  | msitarzewski/agency-agents ★ unchanged (177k)                          | INVALID (no change required; github.com page shows 177.1k, API 403) |
+| 2 | LOW      | Star  | VoltAgent/awesome-claude-code-subagents ★ unchanged (27k)              | INVALID (no change required; page shows 27.4k) |
+| 3 | LOW      | Count | agency-agents agents: README claims 230+, table 283; tree API blocked  | ON HOLD (git tree API 403; count unverified, confidence 0.3) |
+| 4 | MED      | Count | VoltAgent agents: README says 161+, tally ~176, table 170              | ON HOLD (git tree API 403; count unverified, confidence 0.4, RECURRING) |
+| 5 | LOW      | Sort  | Verify sort order (stars descending)                                   | COMPLETE (177k > 27k — order preserved) |
