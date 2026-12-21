@@ -6097,3 +6097,20 @@
 | 8 | LOW | Workflow | All workflow changes deferred — agents' pipelines were low confidence (mattpocock 0.4, humanlayer no pipeline traceable, GSD 0.2 from command names, BMAD 0.3 persona chain, CE/OpenSpec/omc/gstack truncated short chains); spec-kit adds /speckit-converge, superpowers v7.1.0 tweaks without structural change | ON HOLD (RECURRING — workflow oscillation / low confidence; keep existing pipelines; 19th consecutive run) |
 | 9 | LOW | Sort | Sort order 352k>341k>325k>156k>145k>99.7k(OOS)>77k>64.1k>57.0k>41.4k>26.5k>13.1k — relative positions unchanged | COMPLETE (no re-sort needed) |
 | 10 | INFO | Infra | shields.io blocked by proxy (403, RECURRING for 19th run); api.github.com / gh API not enabled for these repos; github.com HTML via WebFetch used for star verification | ON HOLD (RECURRING — HTML method confirmed authoritative) |
+
+---
+
+## [2026-12-21 09:03 AM PKT] Development Workflows Update
+
+| # | Priority | Type | Action | Status |
+|---|----------|------|--------|--------|
+| 1 | HIGH | Star | Update mattpocock/skills ★ 352k → 354k (github.com HTML: 354.0k; Agent 1 API: 353,967) | COMPLETE (RECURRING — updated README table) |
+| 2 | MED | Star | Update affaan-m/ECC ★ 325k → 326k (HTML: 325.8k; Agent 1 API: 325,824) | COMPLETE (RECURRING — updated README table) |
+| 3 | MED | Star | Update bmad-code-org/BMAD ★ 57.0k → 57.1k (HTML: 57.1k; Agent 2: 57.1k) | COMPLETE (NEW — updated README table) |
+| 4 | LOW | Star | obra/superpowers 341k (341.4k), github/spec-kit 156k (156.4k), garrytan/gstack 145k (145.2k), Fission-AI/OpenSpec 77k (77.5k), omc 41.4k, EveryInc/CE 26.5k, humanlayer 13.1k (13,066) — no change (HTML/API-verified) | COMPLETE (RECURRING — no action) |
+| 5 | LOW | Star | gsd-build/GSD 64.1k — keep (HTML/API: 64.0k, 64,028; stars-don't-fall; archived, moved to open-gsd/gsd-core) | COMPLETE (RECURRING — no action) |
+| 6 | LOW | Count | Agent-reported counts differ or are unverifiable: ECC agents 72 (vs 75) and skills 329 (only 100 verified); mattpocock skills 39 (vs 40); OpenSpec skills 13 (vs 17); GSD commands 67 (vs 85); BMAD agents 8 (vs 11) and skills 31 (vs 32); CE skills 39 (vs 40), agents not determinable; omc skills 97 (vs 85, medium confidence); gstack skills and humanlayer agents/commands not determinable | INVALID (RECURRING — counts-don't-fall / low-confidence listings; keep current values) |
+| 7 | LOW | Count | Confirmed unchanged: spec-kit commands 9, superpowers skills 15, GSD agents 33, omc agents 19, humanlayer skills 29, CE commands 1 | COMPLETE (RECURRING — no action) |
+| 8 | LOW | Workflow | All workflow changes deferred — agents' pipelines were low confidence (GSD 0.4 inferred from filenames, BMAD 0.4, mattpocock 0.6, ECC 0.6, omc 0.6); humanlayer repurposed as product monorepo with no traceable workflow; OpenSpec 2.x skill-named chain; spec-kit adds converge sub-step | ON HOLD (RECURRING — workflow oscillation / low confidence; keep existing pipelines; 20th consecutive run) |
+| 9 | LOW | Sort | Sort order 354k>341k>326k>156k>145k>99.7k(OOS)>77k>64.1k>57.1k>41.4k>26.5k>13.1k — relative positions unchanged | COMPLETE (no re-sort needed) |
+| 10 | INFO | Infra | shields.io blocked by proxy (403, RECURRING for 20th run); github.com HTML via WebFetch used for all 11 star verifications | ON HOLD (RECURRING — HTML method confirmed authoritative) |
