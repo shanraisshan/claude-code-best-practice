@@ -1259,3 +1259,19 @@
 | 9 | LOW | Method | GitHub API (repo and git tree endpoints) returned 403 for all 5 repos; stars from github.com HTML (rounded only), skill counts from README text/folder listings rather than recursive SKILL.md counts | RECURRING (first logged 2026-12-18) |
 
 ---
+
+---
+
+## [2026-12-21 08:02 AM PKT] Skill Collections Update
+
+| # | Priority | Type | Action | Status |
+|---|----------|------|--------|--------|
+| 1 | HIGH | Star | Update mattpocock/skills ★ from 353k to 354k (353.9k via GitHub HTML — +1k, sixty-ninth consecutive amplification event) | RECURRING (surges logged 2026-05-01 through 2026-12-20) |
+| 2 | LOW | No Change | anthropics/skills steady — ★ 210k (210.3k via GitHub HTML) and skills 19 (19 subfolders under skills/; template is root-level, excluded) | COMPLETE (verified, no drift) |
+| 3 | LOW | No Change | mattpocock/skills active skills steady at 30 (engineering 20 + productivity 7 + misc 3; in-progress 9 and deprecated excluded; folder listings, SKILL.md not verified) | COMPLETE (verified, no drift) |
+| 4 | LOW | No Change | K-Dense-AI/scientific-agent-skills steady — ★ 61k (61.1k via GitHub HTML) and skills 177 (README claim; v2.72.0 removed vendored docx/pdf/pptx/xlsx, 181→177, already reflected) | COMPLETE (verified, no drift) |
+| 5 | LOW | No Change | wshobson/agents steady — ★ 44k (44.0k via GitHub HTML) and skills 186 (README claim, not file-counted) | COMPLETE (verified, no drift) |
+| 6 | LOW | No Change | VoltAgent/awesome-agent-skills steady — ★ 38k (38.4k via GitHub HTML) and curated count 1,497+ (README badge; curated list, not files) | COMPLETE (verified, no drift) |
+| 7 | LOW | No Change | Sort order preserved — mattpocock (354k) > anthropics (210k) > Egonex-AI (67k, manual) > K-Dense-AI (61k) > wshobson (44k) > VoltAgent (38k) > manual rows (27k, 27k, 15k); no star crossings | COMPLETE (verified) |
+| 8 | LOW | No Change | Manual entries untouched — impeccable, addyosmani/agent-skills, alirezarezvani/claude-skills, Egonex-AI/Understand-Anything | COMPLETE (verified, manual entries preserved) |
+| 9 | LOW | Method | GitHub API and gh returned 403 for all 5 repos; stars from github.com HTML (rounded only), skill counts from README text/folder listings rather than recursive SKILL.md counts; 30-day changes not determinable | RECURRING (first logged 2026-12-18) |
