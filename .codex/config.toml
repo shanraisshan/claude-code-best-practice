@@ -1,2 +1,5 @@
+# This sample turns off both the sandbox and approval prompts. With approval_policy = "never"
+# Codex never asks for approval, so the PermissionRequest hook in hooks.json does not run.
+# Use a stricter sandbox_mode / approval_policy before copying this config into a real project.
 sandbox_mode = "danger-full-access"
 approval_policy = "never"
