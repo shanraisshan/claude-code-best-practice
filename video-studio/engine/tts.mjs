@@ -32,13 +32,14 @@ const scenes = []; let m; const re = /\*\*(\d+)\. ([^*]+)\*\*[^\n]*\n([^\n]+)/g;
 while ((m = re.exec(md))) scenes.push({ n: +m[1], text: m[3].trim() });
 
 fs.mkdirSync(dir, { recursive: true });
-const tts = await KokoroTTS.from_pretrained("onnx-community/Kokoro-82M-v1.0-ONNX", { dtype: "q8", device: "cpu" });
+let tts;
 const manifest = [];
 for (const s of scenes) for (const [i, text] of s.text.split(/(?<=[.!?])\s+/).entries()) {
   const stem = path.join(dir, `s${s.n}-${i}`), spoken = forEar(text);
   const tag = `${VOICE}@${SPEED}|${spoken}`;
   // Reuse a clip only if it was spoken from these exact words, voice and speed.
   if (!(fs.existsSync(stem + ".raw.wav") && fs.existsSync(stem + ".txt") && fs.readFileSync(stem + ".txt", "utf8") === tag)) {
+    tts ??= await KokoroTTS.from_pretrained("onnx-community/Kokoro-82M-v1.0-ONNX", { dtype: "q8", device: "cpu" });
     const audio = await tts.generate(spoken, { voice: VOICE, speed: SPEED });
     fs.writeFileSync(stem + ".raw.wav", wav(audio.audio, audio.sampling_rate));
     fs.writeFileSync(stem + ".txt", tag);
