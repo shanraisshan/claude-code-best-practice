@@ -1360,3 +1360,34 @@
 | 28 | MED | Useful Commands | Fix `--doctor` → `claude doctor`/`/doctor` (was listed as a CLI flag, not a command) | COMPLETE (corrected) — NEW |
 | 29 | MED | Useful Commands | Fix Ultracode: v2.1.284 enables parallel multi-agent workflow (not extended thinking) | COMPLETE (updated) — NEW |
 | 30 | MED | Wrong Scope | Fix `forceLoginMethod`/`forceLoginGatewayUrl` scope to Managed only | COMPLETE (corrected) — NEW |
+
+---
+
+## [2026-12-23 10:36 AM PKT] Claude Code v2.1.357
+
+| # | Priority | Type | Action | Status |
+|---|----------|------|--------|--------|
+| 1 | HIGH | Wrong Default | `sandbox.autoAllowBashIfSandboxed` default `true`→`false` (v2.1.324); not auto-approved in auto mode since v2.1.345 | COMPLETE (default and description corrected) — NEW |
+| 2 | HIGH | Security Fix | `Write(path)`/`NotebookEdit(path)`/`Glob(path)` not matched in deny/ask rules either; `"deny":["*"]`+allow allowlist advice wrong (deny always wins) | COMPLETE (rows and notes rewritten per official permissions docs; Glob/Grep(path) noted) — NEW |
+| 3 | HIGH | Wrong Semantics | `sandbox.excludedCommands` entries without wildcard match only the bare command; examples now use `"git *"`, `"docker *"` | COMPLETE (table + both examples updated) — NEW |
+| 4 | HIGH | Wrong Semantics | `GCLOUD_PROJECT`/`GOOGLE_CLOUD_PROJECT` do NOT override `ANTHROPIC_VERTEX_PROJECT_ID` | COMPLETE (reversed) — NEW |
+| 5 | HIGH | Wrong Env Var | `CLAUDE_CODE_AUTO_MODE_MODEL` (classifier model), `CLAUDE_CODE_AUTO_MODE_SERVER` (toggle), `CLAUDE_CODE_SUBAGENT_MODEL_FORCE` (switch) descriptions | COMPLETE (3 rows rewritten) — NEW |
+| 6 | HIGH | Wrong Semantics | `DISABLE_TELEMETRY`/`DISABLE_ERROR_REPORTING`/`CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC`: `0`/`false` still opts out; OTel `*_INCLUDE_*` defaults inverted | COMPLETE (5 rows corrected) — NEW |
+| 7 | HIGH | Changed Behavior | `policyHelper` timeout (min 1000, default 10000) and background refresh; `parentSettingsBehavior: merge` caveat | COMPLETE (both rows updated) — NEW |
+| 8 | HIGH | Missing Settings | 35 keys in official index missing (sandbox.filesystem.ask, allowNewRepositories, credentials.preset, ripgrep, customHeadersHelper, managedSourcesBehavior, inferenceIdpOidc, enforceAnthropicSignIn, 7 global-config keys, etc.) | COMPLETE (added to General/Sandbox/Global Config tables; desktop-only keys `sshHostAllowlist`, `desktopMcpServersListScope`, `disableDesktopLocalSessions`, `disableRemotePreviewScripts`, `allowMobileSimulatorToolsOutsideSandbox`, `disableWindowsBashCommandSplit` not yet added — see item 20) — NEW |
+| 9 | MED | Missing Settings | Changelog-only keys `lockedEffortLevel`, `permissions.webFetchAllowRulesSkipAsk`, `sandbox.allowManagedExcludedCommandsOnly`, `sandbox.network.allowLocalPorts`, `pluginRedirects` | COMPLETE (added, annotated unverified per Rule 8A) — NEW |
+| 10 | MED | Model Aliases | `opus`→Opus 5.6, `sonnet`→Sonnet 5.6 since v2.1.354 (Enterprise default stays 5.5) | COMPLETE (alias rows updated; haiku/effort lists not re-verified — see item 21) — NEW |
+| 11 | MED | Deprecated/Removed | `subagentStatusLine` (removed 2.1.323), `feedbackDrafts` (removed Dec 7 2026), `keybindingFlavor` (no effect 2.1.261), `advisorModel`/`disableArtifact` deprecated | COMPLETE (rows annotated, following `teammateDefaultModel` pattern) — NEW |
+| 12 | MED | Unverified Keys | `thinkingBudgetTokens`, `dynamicWorkflowSize` not in docs/schema/changelog | COMPLETE (removed per rule 10B) — NEW |
+| 13 | MED | Display | `axScreenReader` scope user/managed only (regression); `wheelScrollAccelerationEnabled` description inverted | COMPLETE (both corrected) — NEW |
+| 14 | MED | Missing Env Vars | 5 new env vars with known semantics (`VERTEX_REGION_CLAUDE_5_6_OPUS/SONNET`, `CLAUDE_CODE_WEB_SEARCH_MODEL`, `CLAUDE_CODE_ENABLE_DEPRECATED_ADVISOR`, `CLAUDE_CODE_DISABLE_SHIP`) | COMPLETE (added) — NEW |
+| 15 | MED | Quick Reference | Remove deprecated `advisorModel`; fix `excludedCommands` wildcards | COMPLETE (JSON re-validated, parses) — NEW |
+| 16 | MED | Hierarchy | Managed sources "do not merge" only by default (`managedSourcesBehavior: merge`) | COMPLETE (L51 updated; cross-source key list L53/L74 still stale — see item 22) — NEW |
+| 17 | MED | Version Metadata | Header said 249+ settings / 403+ env vars at v2.1.322; official totals 265 / 455 at v2.1.357 | COMPLETE (header + Sources updated) — NEW |
+| 18 | LOW | Hyperlinks | All code.claude.com/platform.claude.com/schemastore links 200; github.com and datatracker blocked by session proxy (403), not verifiable | COMPLETE (no broken links found) — NEW |
+| 19 | MED | Ownership Boundary | `CLAUDE_CODE_PROJECT_DIR_NAME`, `CLAUDE_CODE_REMOTE`, `CLAUDE_CODE_ACCOUNT_UUID` ignored in settings `env`; startup-flags file has stale anchor and flag lists | ON HOLD (needs coordinated edit of claude-cli-startup-flags.md; deferred to human review) — NEW |
+| 20 | MED | Missing Settings | Desktop/managed-only keys not added (item 8 remainder) | ON HOLD (descriptions need official text; avoid inventing — Rule 8A) — NEW |
+| 21 | MED | Stale Descriptions | ~60 further description fixes: effort-level lists, status-line field names (`prompt_cache`, `spend_limit`, `pr.*`), sandbox credentials shapes (`awsPairs`, `sigv4`), plugin `prependPlugins`/`appendPlugins` semantics, MCP/`allowedProviders` values, permission-mode text, Useful Commands rows | ON HOLD (batched for a follow-up run; high-risk rows fixed this run) — NEW |
+| 22 | MED | Hierarchy | Cross-source key list (L53) missing ~13 keys; L74 wrongly lists `availableModels`/`modelSettings` as non-merging | ON HOLD (needs careful rewrite against official exceptions table) — NEW |
+| 23 | MED | Missing Env Vars | ~114 remaining env vars missing from official env-vars page (plus ~25 wrong env descriptions: defaults for `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS`, `MAX_STRUCTURED_OUTPUT_RETRIES`, etc.) | ON HOLD (row text must come from official page; list in agent report) — NEW |
+| 24 | MED | Unverified Env Vars | 11 report env vars with no official backing and no annotation (`INIT_PROMPT`, `CLAUDE_AFK_TIMEOUT_MS`, `CLAUDE_AFK_COUNTDOWN_MS`, `FALLBACK_FOR_ALL_PRIMARY_MODELS`, etc.) | ON HOLD (annotate or remove next run under rule 5D/10B) — NEW |
