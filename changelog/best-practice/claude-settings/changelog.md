@@ -1360,3 +1360,24 @@
 | 28 | MED | Useful Commands | Fix `--doctor` → `claude doctor`/`/doctor` (was listed as a CLI flag, not a command) | COMPLETE (corrected) — NEW |
 | 29 | MED | Useful Commands | Fix Ultracode: v2.1.284 enables parallel multi-agent workflow (not extended thinking) | COMPLETE (updated) — NEW |
 | 30 | MED | Wrong Scope | Fix `forceLoginMethod`/`forceLoginGatewayUrl` scope to Managed only | COMPLETE (corrected) — NEW |
+
+---
+
+## [2026-12-07 10:43 AM PKT] Claude Code v2.1.337
+
+| # | Priority | Type | Action | Status |
+|---|----------|------|--------|--------|
+| 1 | HIGH | Changed Default | Fix `sandbox.autoAllowBashIfSandboxed` default `true` → `false` (changed in v2.1.324) | COMPLETE (default corrected, example updated) — NEW |
+| 2 | HIGH | Removed Setting | Remove `subagentStatusLine` row — removed in v2.1.323 (subagent rows always use default look) | COMPLETE (row removed) — NEW |
+| 3 | HIGH | Missing Settings | Add `allowedAdminConsoleOrgUUIDs` (v2.1.336, managed only) and `disableWindowsBashCommandSplit` (v2.1.335, managed only) to managed-only table | COMPLETE (both added) — NEW |
+| 4 | HIGH | New Env Vars | Add 9 new env vars: `OTEL_RESOURCE_INCLUDE_HOST`, `CLAUDE_CODE_DISABLE_DEFERRED_TOOL_RESUME`, `CLAUDE_CODE_FULL_SIGN_IN_LINK`, `CLAUDE_CODE_DISABLE_RESPONSE_COMPRESSION`, `CLAUDE_CODE_DISABLE_REPLAYED_THINKING_PROBE`, `CLAUDE_CODE_WEBFETCH_SILENCE_MS`, `BASH_DEFAULT_BACKGROUND_TIMEOUT_MS`, `CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR` (v2.1.326–v2.1.337) | COMPLETE (all added) — NEW |
+| 5 | HIGH | Version Metadata | Update badge (Nov 11→Dec 07, v2.1.322→v2.1.337) and header counts (249+→255+ settings, 403+→434+ env vars) | COMPLETE (updated) — NEW |
+| 6 | MED | Missing Setting | Add `attributionProject` (v2.1.327, any scope) to attribution section | COMPLETE (added) — NEW |
+| 7 | MED | Changed Behavior | Update `allowedMcpServers`: no longer blocks built-in Artifacts server (v2.1.337) | COMPLETE (note added) — NEW |
+| 8 | MED | Changed Behavior | Update `deniedMcpServers`: name entries now hide only the named connector (v2.1.330) | COMPLETE (note added) — NEW |
+| 9 | MED | Stale Annotation | Remove "in JSON schema, not on official settings page" annotation from `sandbox.ignoreViolations` — now confirmed on official reference page | COMPLETE (annotation removed) — NEW |
+| 10 | MED | Changed Behavior | Add v2.1.336 breaking-change note to `context_window.used_percentage` status line field | COMPLETE (note added) — NEW |
+| 11 | MED | Model Aliases | Update `sonnet` alias: Foundry and Agent Platform now resolve to Sonnet 5.5 (v2.1.332) | COMPLETE (updated) — NEW |
+| 12 | MED | Changed Setting | Update `modelPricing` description with new sub-keys `cacheWrite5m`/`cacheWrite1h`/`longPrompt` (v2.1.334) | COMPLETE (updated) — NEW |
+| 13 | MED | Sources Count | Update settings-reference source line "249+" → "255+" | COMPLETE (updated) — NEW |
+| 14 | LOW | Deprecated Setting | Mark `keybindingFlavor` as deprecated (no effect) | COMPLETE (marked deprecated) — NEW |
