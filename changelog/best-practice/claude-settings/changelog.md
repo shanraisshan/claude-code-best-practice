@@ -1360,3 +1360,35 @@
 | 28 | MED | Useful Commands | Fix `--doctor` → `claude doctor`/`/doctor` (was listed as a CLI flag, not a command) | COMPLETE (corrected) — NEW |
 | 29 | MED | Useful Commands | Fix Ultracode: v2.1.284 enables parallel multi-agent workflow (not extended thinking) | COMPLETE (updated) — NEW |
 | 30 | MED | Wrong Scope | Fix `forceLoginMethod`/`forceLoginGatewayUrl` scope to Managed only | COMPLETE (corrected) — NEW |
+
+---
+
+## [2026-12-10 10:47 AM PKT] Claude Code v2.1.341
+
+| # | Priority | Type | Action | Status |
+|---|----------|------|--------|--------|
+| 1 | HIGH | Broken Link | Fix anchor `#eliminate-prompts-with-auto-mode` → `#eliminate-permission-prompts-with-auto-mode` on all 3 occurrences in report | COMPLETE (replaced all 3 with replace_all) — NEW |
+| 2 | HIGH | Wrong Default | Fix `sandbox.autoAllowBashIfSandboxed` default: `true` → `false` (changed in v2.1.324) | COMPLETE (corrected) — NEW |
+| 3 | HIGH | Wrong Type | Fix `sandbox.credentials.awsPairs` type: `object` → `array`; document shape as `{accessKeyIdVar, secretAccessKeyVar, sessionTokenVar?}` entries | COMPLETE (corrected) — NEW |
+| 4 | HIGH | Wrong Description | Fix `sandbox.credentials.sigv4`: document as object with `{streaming, presigned, sigv4a}` fields each `"deny"` or `"passthrough"` | COMPLETE (corrected) — NEW |
+| 5 | HIGH | Wrong Description | Fix model alias `"sonnet"`: Foundry now uses Sonnet 5.5 as of v2.1.332; remove Foundry from "4.5" list | COMPLETE (corrected) — NEW |
+| 6 | HIGH | Wrong Description | Fix model alias `"opus"`: Foundry now uses Opus 5.5 as of v2.1.332; remove "Opus 4.6 on Foundry" clause | COMPLETE (corrected) — NEW |
+| 7 | HIGH | Missing Settings | Add 17 missing managed-policy settings: `allowedAdminConsoleOrgUUIDs`, `enforceAnthropicSignIn`, `disableWindowsBashCommandSplit`, `managedSourcesBehavior`, `isolatePeerMachines`, `skipAutoPermissionPrompt`, `enableWorkflows`, `terminalTitleFromRename`, `desktopMcpServersListScope`, `disableDesktopLocalSessions`, `disableRemotePreviewScripts`, `sshHostAllowlist`, `sshHostCommands`, `disableDirectMcpSkills`, `gatewayInternalNetworks`, `attributionProject`, `attributionProjectPolicy` | COMPLETE (added) — NEW |
+| 8 | HIGH | Missing Settings | Add `customHeadersHelper` to Authentication Helpers section | COMPLETE (added) — NEW |
+| 9 | HIGH | Missing Settings | Add `worktree.location` to Worktree Settings section | COMPLETE (added) — NEW |
+| 10 | HIGH | Missing Settings | Add `sandbox.credentials.preset` and `sandbox.ripgrep` to Sandbox section | COMPLETE (added) — NEW |
+| 11 | HIGH | Missing Settings | Add 6 missing Global Config (`~/.claude.json`) keys: `claudeInChromeDefaultEnabled`, `copyFullResponse`, `copyOnSelect`, `defaultToAgentsView`, `leftArrowOpensAgents`, `prStatusFooterEnabled` | COMPLETE (added) — NEW |
+| 12 | HIGH | Missing Env Vars | Add 7 new env vars from v2.1.323–341: `CLAUDE_CODE_CUSTOM_HEADERS_HELPER_TTL_MS`, `CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR`, `CLAUDE_CODE_DISABLE_STREAM_DAMAGE_CHECK`, `CLAUDE_CODE_DISABLE_REPLAYED_THINKING_PROBE`, `CLAUDE_CODE_WEBFETCH_SILENCE_MS`, `CLAUDE_CODE_DISABLE_SHIP`, `CLAUDE_CODE_DISABLE_RESPONSE_COMPRESSION` | COMPLETE (added) — NEW |
+| 13 | HIGH | Missing Env Vars | Add 4 changelog-only env vars with annotations: `CLAUDE_CODE_GOOGLE_CREDENTIAL_HOSTS`, `CLAUDE_CODE_RETRY_WATCHDOG_MAX_SUBAGENT_MODEL_LIMIT_WAIT_MS`, `BASH_DEFAULT_BACKGROUND_TIMEOUT_MS`, `CLAUDE_GATEWAY_IDP_CONNECT_BY_HOSTNAME` | COMPLETE (added) — NEW |
+| 14 | MED | Wrong Count | Update hook events count: 33 → 34 (add `PreSkillShellCommand` added in v2.1.332) | COMPLETE (updated) — NEW |
+| 15 | MED | Wrong Count | Update CLAUDE.md hook events list and count from 33 to 34 events | COMPLETE (updated) — NEW |
+| 16 | MED | Wrong Description | Fix `channelsEnabled`: corrected description to reflect that it only affects Team/Enterprise/Console managed; Pro/Max/Ultra/unmanaged allow channels without it | COMPLETE (corrected) — NEW |
+| 17 | MED | Wrong Description | Fix `managedMcpServers`: document as HTTP/SSE entries only with required `https://` URL (not "Same shape as mcpServers") | COMPLETE (corrected) — NEW |
+| 18 | MED | Annotation Fix | Remove outdated "not on official settings page" annotation from `sandbox.ignoreViolations` (now confirmed in official docs) | COMPLETE (annotation removed) — NEW |
+| 19 | MED | Annotation | Add unverified annotation to `subagentStatusLine` | COMPLETE (added) — NEW |
+| 20 | MED | Annotation | Add `CLAUDE_CODE_WORKFLOW_SUBAGENT_MODEL` changelog-only annotation | COMPLETE (added) — NEW |
+| 21 | MED | Annotation | Add changelog-only annotation to `CLAUDE_CODE_DISABLE_ADMIN_ENV_UNION` | COMPLETE (added) — NEW |
+| 22 | MED | Annotation | Add unverified annotation to 8 env vars: `CLAUDE_CODE_PLAN_MODE_REQUIRED`, `CLAUDE_CODE_TEAM_NAME`, `CLAUDE_CODE_MAX_TOOL_USE_CONCURRENCY`, `CLAUDE_CODE_TEAM_TEARDOWN_PARK_TIMEOUT_MS`, `CLAUDE_CODE_USE_NATIVE_FILE_SEARCH`, `CLAUDE_DISABLE_ADOPT`, `FALLBACK_FOR_ALL_PRIMARY_MODELS`, `CLAUDE_CODE_ENABLE_APPEND_SUBAGENT_PROMPT` | COMPLETE (added) — NEW |
+| 23 | MED | Annotation | Add note to `GCLOUD_PROJECT` clarifying it's a standard GCP env var recognized by Claude Code's Vertex AI integration, not a Claude Code-specific documented var | COMPLETE (added) — NEW |
+| 24 | MED | Wrong Description | Fix 10 env var descriptions: `CLAUDE_CODE_AUTO_MODE_MODEL`, `CLAUDE_CODE_AUTO_MODE_SERVER`, `CLAUDE_CODE_DISABLE_REFUSAL_FALLBACK`, `CLAUDE_CODE_LOOP_KEEPALIVE`, `CLAUDE_CODE_SUBAGENT_MODEL_FORCE`, `CLAUDE_CODE_MODEL_CATALOG`, `CLAUDE_CODE_DISABLE_NESTED_SESSION_ID`, `CLAUDE_CODE_DISABLE_LOOPED_CROSS_CERT_DROP`, `MCP_DISCOVERY_CACHE`, `CLAUDE_CODE_DISABLE_FILE_MENTIONS`, `CLAUDE_CODE_PROJECT_DIR_NAME`, `CLAUDE_CODE_PLUGIN_DIR_WATCH`, `CLAUDE_CODE_DISABLE_ULTRATHINK` | COMPLETE (corrected) — NEW |
+| 25 | LOW | Counts | Update header count from 249+ to 270+, env var count from 403+ to 431+; update Sources section from 249+ to 270+ | COMPLETE (updated) — NEW |
