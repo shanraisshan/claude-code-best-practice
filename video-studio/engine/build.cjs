@@ -38,7 +38,7 @@ function readScript() {
 function tts() {
   const scenes = readScript(), dir = path.join(BUILD, "tts");
   fs.mkdirSync(dir, { recursive: true });
-  // Kokoro speaks every sentence first (tts.mjs), then this lays the clips out.
+  // The selected voice speaks every sentence first (tts.mjs), then this lays the clips out.
   execFileSync("node", [path.join(__dirname, "tts.mjs"), VIDEO, dir], { stdio: "inherit" });
   const manifest = JSON.parse(fs.readFileSync(path.join(dir, "manifest.json"), "utf8"));
   let frame0 = 0;
