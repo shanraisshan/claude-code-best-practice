@@ -1360,3 +1360,36 @@
 | 28 | MED | Useful Commands | Fix `--doctor` → `claude doctor`/`/doctor` (was listed as a CLI flag, not a command) | COMPLETE (corrected) — NEW |
 | 29 | MED | Useful Commands | Fix Ultracode: v2.1.284 enables parallel multi-agent workflow (not extended thinking) | COMPLETE (updated) — NEW |
 | 30 | MED | Wrong Scope | Fix `forceLoginMethod`/`forceLoginGatewayUrl` scope to Managed only | COMPLETE (corrected) — NEW |
+
+---
+
+## [2026-12-12 10:37 AM PKT] Claude Code v2.1.346
+
+| # | Priority | Type | Action | Status |
+|---|----------|------|--------|--------|
+| 1 | HIGH | Version Metadata | Update badge v2.1.322 → v2.1.346; header "249+ settings / 403+ env vars" → "260+ settings / 431+ env vars" | COMPLETE (badge and header updated) — NEW |
+| 2 | HIGH | Missing Settings | Add `sandbox.allowNewRepositories` (boolean, default `false`, macOS, v2.1.346) to Sandbox Settings table | COMPLETE (added) — NEW |
+| 3 | HIGH | Missing Settings | Add `sandbox.credentials.preset` (string, default `"standard"`, user/managed, v2.1.341) to Sandbox Credentials table | COMPLETE (added) — NEW |
+| 4 | HIGH | Missing Settings | Add `customHeadersHelper` (string, user/managed, v2.1.341) to Authentication Helpers table | COMPLETE (added) — NEW |
+| 5 | HIGH | Missing Settings | Add `allowedAdminConsoleOrgUUIDs` (string/array, Managed, v2.1.336) to Managed-only keys table | COMPLETE (added) — NEW |
+| 6 | HIGH | Missing Settings | Add `disableWindowsBashCommandSplit` (boolean, Managed, v2.1.335) to Managed-only keys table | COMPLETE (added) — NEW |
+| 7 | HIGH | Missing Settings | Add `permissions.webFetchAllowRulesSkipAsk` (boolean, Managed, v2.1.345) to Permission Keys table | COMPLETE (added) — NEW |
+| 8 | HIGH | Missing Settings | Add `sandbox.ripgrep` (object `{command, args}`, user/managed) to Sandbox Settings table | COMPLETE (added) — NEW |
+| 9 | HIGH | Missing Settings | Add `sandbox.allowManagedExcludedCommandsOnly` (boolean, Managed, v2.1.345) to Sandbox Settings table | COMPLETE (added) — NEW |
+| 10 | HIGH | Missing Settings | Add `enableWorkflows` (boolean, Any file, v2.1.271) to General Settings table | COMPLETE (added) — NEW |
+| 11 | HIGH | Wrong Default | Fix `sandbox.autoAllowBashIfSandboxed` default: was `true`, officially `false` since v2.1.324; add v2.1.345 auto-mode behavior note | COMPLETE (default corrected, behavior note added) — NEW |
+| 12 | HIGH | Removed Setting | Mark `subagentStatusLine` as REMOVED in v2.1.323 | COMPLETE (marked removed) — NEW |
+| 13 | HIGH | Wrong Description | Fix `policyHelper.timeoutMs`: was "omit or 0 for no timeout"; correctly default 10000ms, minimum 1000ms; add v2.1.323 env scope restriction | COMPLETE (description corrected) — NEW |
+| 14 | HIGH | Wrong Provider Map | Fix `sonnet` alias: Sonnet 5.5 on API/GCP/Foundry, Sonnet 5 on Mantle, Sonnet 4.6 on AWS, Sonnet 4.5 on Bedrock (v2.1.332) | COMPLETE (corrected) — NEW |
+| 15 | HIGH | Wrong Provider Map | Fix `opus` alias: Opus 5.5 on all providers as of v2.1.332 (was "Opus 4.6 on Foundry") | COMPLETE (corrected) — NEW |
+| 16 | HIGH | Wrong Effort Row | Update XHigh row: add Fable 5.2, Opus 5.5, Sonnet 5.5, Haiku 5.5, Opus 5, Sonnet 5; note 5.x defaults to `medium` | COMPLETE (updated) — NEW |
+| 17 | HIGH | Wrong `effortLevel` desc | Update `effortLevel` model list to cover Fable 5.2, Haiku 5.5; note all 5.x models ignore top-level `effortLevel` in user settings | COMPLETE (updated) — NEW |
+| 18 | HIGH | Hook Events | Update Hooks section: "33 hook events" → "35 hook events"; add `PreSkillShellCommand` (v2.1.332), `Interrupt` (v2.1.335), `PreModelSwitch`, `PostModelSwitch` | COMPLETE (updated) — NEW |
+| 19 | HIGH | Missing Env Vars | Add `OTEL_LOG_SYSTEM_PROMPTS` (v2.1.346) to OTel env vars table | COMPLETE (added) — NEW |
+| 20 | HIGH | Missing Env Vars | Add `BASH_DEFAULT_BACKGROUND_TIMEOUT_MS` (v2.1.336) to Bash env vars table | COMPLETE (added) — NEW |
+| 21 | HIGH | Missing Env Vars | Add `CLAUDE_CODE_WEBFETCH_SILENCE_MS` (v2.1.336) to env vars table | COMPLETE (added) — NEW |
+| 22 | HIGH | Missing Env Vars | Add `CLAUDE_CODE_RETRY_WATCHDOG_MAX_SUBAGENT_MODEL_LIMIT_WAIT_MS` (v2.1.336) to env vars table | COMPLETE (added) — NEW |
+| 23 | HIGH | Missing Env Vars | Add `CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG` (v2.1.339) to env vars table | COMPLETE (added) — NEW |
+| 24 | HIGH | Missing Env Vars | Add `CLAUDE_CODE_GOOGLE_CREDENTIAL_HOSTS` (v2.1.341) and `CLAUDE_CODE_CUSTOM_HEADERS_HELPER_TTL_MS` (v2.1.341) to env vars table | COMPLETE (both added) — NEW |
+| 25 | MED | Wrong Env Var Desc | Update `OTEL_LOG_TOOL_DETAILS`: as of v2.1.346 also records tool names | COMPLETE (description updated) — NEW |
+| 26 | MED | Sources | Settings canonical key index moved from /settings to /settings-reference — update Sources section URL | ON HOLD (sources section references not yet updated — minor navigation impact, confirmed settings-reference is the new canonical page) |
