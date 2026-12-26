@@ -48,15 +48,15 @@ MCP servers are configured in `.mcp.json` at the project root (project-scoped) o
   "mcpServers": {
     "context7": {
       "command": "npx",
-      "args": ["-y", "@upstash/context7-mcp"]
+      "args": ["-y", "@upstash/context7-mcp@2.1.8"]
     },
     "playwright": {
       "command": "npx",
-      "args": ["-y", "@playwright/mcp"]
+      "args": ["-y", "@playwright/mcp@0.0.70"]
     },
     "deepwiki": {
       "command": "npx",
-      "args": ["-y", "deepwiki-mcp"]
+      "args": ["-y", "deepwiki-mcp@0.0.6"]
     },
     "remote-api": {
       "type": "http",
@@ -66,14 +66,19 @@ MCP servers are configured in `.mcp.json` at the project root (project-scoped) o
 }
 ```
 
-Use environment variable expansion for secrets instead of committing API keys in `.mcp.json`:
+Pin exact package versions when passing `-y` to `npx` (as in [`.mcp.json`](../.mcp.json)) so `npx` does not silently pull an unverified release.
+
+Use environment variable expansion in `headers` for secrets instead of committing API keys in `.mcp.json` or passing tokens in URL query strings (which leak into proxy and access logs):
 
 ```json
 {
   "mcpServers": {
     "remote-api": {
       "type": "http",
-      "url": "https://mcp.example.com/mcp?token=${MCP_API_TOKEN}"
+      "url": "https://mcp.example.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${MCP_API_TOKEN}"
+      }
     }
   }
 }
@@ -91,13 +96,12 @@ These settings in `.claude/settings.json` control MCP server approval:
 
 ### Permission Rules for MCP Tools
 
-MCP tools follow the `mcp__<server>__<tool>` naming convention in permission rules:
+MCP tools follow the `mcp__<server>__<tool>` naming convention in permission rules. Scope `allow` entries to trusted read-only servers or specific non-destructive tools rather than `"mcp__*"` (which auto-approves write and destructive tools across every connected server):
 
 ```json
 {
   "permissions": {
     "allow": [
-      "mcp__*",
       "mcp__context7__*",
       "mcp__playwright__browser_snapshot"
     ],
@@ -121,6 +125,8 @@ MCP servers can be defined at three levels:
 | **Subagent** | Agent frontmatter (`mcpServers` field) | Servers scoped to a specific subagent |
 
 Precedence: Subagent > Project > User
+
+Scoping specialized servers at the **Subagent** level keeps their tool schemas out of the main coding session's context window. In phased workflows like [RPI](../development-workflows/rpi/rpi-workflow.md), attach research and specification servers (such as Context7, DeepWiki, or a read-only spec workspace like [MySpec](https://myspec.dev?utm_source=github&utm_medium=pr&utm_campaign=github-claude-code-best-practice)) only to the research and planning subagents so implementation sessions stay lean.
 
 ---
 
