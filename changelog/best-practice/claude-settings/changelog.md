@@ -1360,3 +1360,25 @@
 | 28 | MED | Useful Commands | Fix `--doctor` → `claude doctor`/`/doctor` (was listed as a CLI flag, not a command) | COMPLETE (corrected) — NEW |
 | 29 | MED | Useful Commands | Fix Ultracode: v2.1.284 enables parallel multi-agent workflow (not extended thinking) | COMPLETE (updated) — NEW |
 | 30 | MED | Wrong Scope | Fix `forceLoginMethod`/`forceLoginGatewayUrl` scope to Managed only | COMPLETE (corrected) — NEW |
+
+---
+
+## [2026-12-11 10:52 AM PKT] Claude Code v2.1.345
+
+| # | Priority | Type | Action | Status |
+|---|----------|------|--------|--------|
+| 1 | HIGH | Version Metadata | Update badge v2.1.322 → v2.1.345; header "249+ settings / 403+ env vars" → "258+ settings / 410+ env vars"; Sources count "249+" → "258+" | COMPLETE (all updated) — NEW |
+| 2 | HIGH | Wrong Default | Fix `sandbox.autoAllowBashIfSandboxed` default from `true` → `false` (changed in v2.1.324) | COMPLETE (corrected) — NEW |
+| 3 | HIGH | Wrong Description | Fix `policyHelper` object: `timeoutMs` minimum is 1000, default 10000ms (not "omit or 0 for no timeout"); `refreshIntervalMs` runs in background (not "re-runs at session start") | COMPLETE (corrected) — NEW |
+| 4 | HIGH | Missing Settings | Add `permissions.webFetchAllowRulesSkipAsk` (boolean, managed only, v2.1.345) to Permissions table | COMPLETE (added) — NEW |
+| 5 | HIGH | Missing Settings | Add `sandbox.credentials.preset` (string, default "standard", v2.1.341) and `sandbox.allowManagedExcludedCommandsOnly` (boolean, managed, v2.1.345) to Sandbox Settings table | COMPLETE (both added) — NEW |
+| 6 | HIGH | Wrong Description | Fix `sandbox.credentials.sigv4`: add correct object shape `{streaming, presigned, sigv4a}` each `"deny"\|"passthrough"` | COMPLETE (corrected) — NEW |
+| 7 | HIGH | Wrong Example | Remove `autoAllowBashIfSandboxed: true` from Sandbox example (default is now false) | COMPLETE (removed) — NEW |
+| 8 | HIGH | Stale Annotation | Remove "(in JSON schema, not on official settings page)" from `sandbox.ignoreViolations` — now on official reference | COMPLETE (annotation removed) — NEW |
+| 9 | HIGH | Missing Settings (Managed) | Add 10 new managed-only keys: `allowedAdminConsoleOrgUUIDs` (v2.1.336), `enforceAnthropicSignIn` (v2.1.329), `lockedEffortLevel` (v2.1.340), `disableWindowsBashCommandSplit` (v2.1.319), `disableDesktopLocalSessions`, `disableRemotePreviewScripts`, `managedSourcesBehavior`, `desktopMcpServersListScope` (v2.1.336), `disableDirectMcpSkills` (v2.1.336) | COMPLETE (all added) — NEW |
+| 10 | HIGH | Missing Settings | Add 4 new general settings: `attributionProject`, `attributionProjectPolicy` (both v2.1.305), `customHeadersHelper` (v2.1.341), `enableWorkflows` | COMPLETE (all added) — NEW |
+| 11 | HIGH | Missing Env Vars | Add 7 new env vars: `CLAUDE_CODE_WEBFETCH_SILENCE_MS` (v2.1.336), `CLAUDE_CODE_CUSTOM_HEADERS_HELPER_TTL_MS` (v2.1.341), `BASH_DEFAULT_BACKGROUND_TIMEOUT_MS` (v2.1.336), `CLAUDE_CODE_RETRY_WATCHDOG_MAX_SUBAGENT_MODEL_LIMIT_WAIT_MS` (v2.1.336), `CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG` (v2.1.339), `CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR` (v2.1.337), `CLAUDE_CODE_GOOGLE_CREDENTIAL_HOSTS` (v2.1.341) | COMPLETE (all 7 added) — NEW |
+| 12 | HIGH | Wrong Model Aliases | Update `sonnet` Foundry alias from Sonnet 4.5 → Sonnet 5.5; `opus` Foundry alias from Opus 4.6 → Opus 5.5 | COMPLETE (corrected) — NEW |
+| 13 | MED | Deprecated Setting | Mark `keybindingFlavor` as DEPRECATED since v2.1.261 (has no effect; replaced by keybindings.json) | COMPLETE (marked deprecated) — NEW |
+| 14 | MED | Missing Settings (Global Config) | Add 6 missing `~/.claude.json` keys: `claudeInChromeDefaultEnabled`, `copyFullResponse`, `copyOnSelect`, `defaultToAgentsView`, `leftArrowOpensAgents`, `prStatusFooterEnabled` | COMPLETE (all added) — NEW |
+| 15 | LOW | Schema URL | Hyperlink validation: `json.schemastore.org/claude-code-settings.json` now 301-redirects to `www.schemastore.org` — schema is still accessible, link works via redirect | INVALID (redirect link works fine; not a broken link) — NEW |
