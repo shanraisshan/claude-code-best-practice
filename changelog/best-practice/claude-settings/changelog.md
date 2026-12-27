@@ -1360,3 +1360,29 @@
 | 28 | MED | Useful Commands | Fix `--doctor` → `claude doctor`/`/doctor` (was listed as a CLI flag, not a command) | COMPLETE (corrected) — NEW |
 | 29 | MED | Useful Commands | Fix Ultracode: v2.1.284 enables parallel multi-agent workflow (not extended thinking) | COMPLETE (updated) — NEW |
 | 30 | MED | Wrong Scope | Fix `forceLoginMethod`/`forceLoginGatewayUrl` scope to Managed only | COMPLETE (corrected) — NEW |
+
+---
+
+## [2026-12-27 10:36 AM PKT] Claude Code v2.1.358
+
+| # | Priority | Type | Action | Status |
+|---|----------|------|--------|--------|
+| 1 | HIGH | Version Metadata | Update header counts "249+ settings / 403+ env vars" → "265+ / 455+"; Sources "249+ keys" → "265+" (official index: 265 keys, 455 env vars) | COMPLETE (header and Sources updated) — NEW |
+| 2 | HIGH | Wrong Security Guidance | `Write(path)`/`NotebookEdit(path)`/`Glob(path)` deny/ask rules were documented as working; official permissions docs say path specifiers never match for Write/NotebookEdit/MultiEdit/Glob/Grep, so such deny rules give no protection | COMPLETE (rows and warning note rewritten; use `Edit`/`Read`) — NEW |
+| 3 | HIGH | Wrong Default | `sandbox.autoAllowBashIfSandboxed` default `true` → `false` (v2.1.324; no auto-mode approval since v2.1.345) | COMPLETE (corrected) — NEW |
+| 4 | HIGH | Wrong Semantics | `/path` prefix is relative to the settings source, not project root; redirect targets checked separately from `Bash(...)` rules; `excludedCommands` entries without wildcard are exact matches; plan mode is not strictly read-only | COMPLETE (all four corrected; Quick Reference excludedCommands fixed) — NEW |
+| 5 | HIGH | Deprecated/Removed | `advisorModel` deprecated (off Jan 2027); `feedbackDrafts` removed Dec 7 2026; `keybindingFlavor` deprecated v2.1.261; `subagentStatusLine` removed v2.1.323; `disableArtifact` deprecated; `thinkingBudgetTokens` and `dynamicWorkflowSize` removed (no official backing — rule 10B) | COMPLETE (rows marked/removed; advisorModel dropped from Quick Reference) — NEW |
+| 6 | HIGH | Hierarchy | Merge exceptions wrong: `availableModels` merges across non-managed scopes; only `fallbackModel`/`modelPicker` replace whole; add `managedSourcesBehavior` | COMPLETE (bullet rewritten) — NEW |
+| 7 | HIGH | Missing Settings | Add 25 missing keys confirmed on settings-reference (`enableWorkflows`, `isolatePeerMachines`, `precomputeCompactionEnabled`, `terminalTitleFromRename`, `attributionProject`, `customHeadersHelper`, `worktree.location`, `sshHostCommands`, 13 managed-only keys, `sandbox.filesystem.ask`, `sandbox.credentials.preset`, `sandbox.allowNewRepositories`, `sandbox.ripgrep`) plus 7 Global Config keys | COMPLETE (all added) — NEW |
+| 8 | HIGH | Changelog-only Keys | `pluginRedirects`, `permissions.webFetchAllowRulesSkipAsk`, `sandbox.allowManagedExcludedCommandsOnly`, `lockedEffortLevel`, `sandbox.network.allowLocalPorts` not on official reference | COMPLETE (added, annotated "changelog only — shape unverified" per rule 8A) — NEW |
+| 9 | HIGH | Wrong Env Vars | ~10 env var rows had descriptions inferred from the name (`CLAUDE_CODE_AUTO_MODE_MODEL`, `_DISABLE_NESTED_SESSION_ID`, `_LOOP_KEEPALIVE`, `_SUBAGENT_MODEL_FORCE`, `_MODEL_CATALOG`, `_PROJECT_DIR_NAME`, `_ACCOUNT_UUID`); `MAX_SUBAGENTS_PER_SESSION` and `TASK_MAX_OUTPUT_LENGTH` removed | COMPLETE (corrected from official text) — NEW |
+| 10 | HIGH | Missing Env Vars | Add highest-priority missing env vars (Vertex 5.6 regions, `CLAUDE_CODE_WEB_SEARCH_MODEL`, `_ENABLE_DEPRECATED_ADVISOR`, prompt-cache TTL, WebFetch, Google Cloud provider, profile auth, OTEL additions) | COMPLETE (≈20 rows added) — NEW |
+| 11 | HIGH | Hook Count | Hooks redirect blurb "33" → 35 events (`PreSkillShellCommand`, `Interrupt` added) | COMPLETE (updated) — NEW |
+| 12 | MED | Model Config | `opus`/`sonnet` aliases now Opus 5.6 / Sonnet 5.6 (v2.1.354) | COMPLETE (alias rows updated) — NEW |
+| 13 | MED | Quick Reference | Remove deprecated `advisorModel`, ineffective `alwaysThinkingEnabled: false`, `effortLevel` (ignored on 5.5+, conflicts with env); add `$defaults` to `hard_deny`; JSON re-validated | COMPLETE (JSON parses) — NEW |
+| 14 | MED | Env Vars | ~100 remaining missing env vars (full text in run evidence) and ~30 remaining existing-row description fixes, incl. 7 report-only vars with no source (`INIT_PROMPT`, `CLAUDE_CODE_TEAM_NAME`, ...) | ON HOLD (too large for one unattended run; needs review against env-vars page text) — NEW |
+| 15 | MED | Descriptions | Section-4 description drift: `bypassPermissions` exception list, `auto` as default starting mode, MCP parameter rules, `awsPairs` type (array), `sigv4`, `allowedProviders` values, marketplace source types, effort-default text, status-line `prompt_cache` field names, `axScreenReader` scope (user or managed) | ON HOLD (not applied this run; confidence 0.85–0.95, needs review) — NEW |
+| 16 | LOW | Cross-file | `claude-cli-startup-flags.md` says `--remote` (official `--cloud`); CLAUDE.md hook count 33 → 35 | ON HOLD (outside settings report; CLAUDE.md not edited by an unattended run) — NEW |
+| 17 | LOW | Checklist | Added rules 5E (env var text provenance) and 3E (dead path rules) | COMPLETE (appended to checklist) — NEW |
+| 18 | LOW | Hyperlinks | All code.claude.com / platform.claude.com / schemastore links 200; local and anchor links OK; github.com, ietf, shields.io unverifiable from sandbox | INVALID (no broken links found) |
+
