@@ -1550,3 +1550,14 @@ Tracks updates to the AGENT COLLECTIONS table in `README.md`.
 | 3 | LOW      | Count | agency-agents agents: tree sum ~285 vs README claim/table 284          | INVALID (no change required; ±1 gap, confidence 0.75) |
 | 4 | LOW      | Count | VoltAgent agents: 172 files under categories/ matches table 172        | INVALID (no change required; confidence 0.8) |
 | 5 | LOW      | Sort  | Verify sort order (stars descending)                                   | COMPLETE (179k > 28k — order preserved) |
+
+---
+
+## [2027-01-01 08:31 AM PKT] Agent Collections Update
+
+| # | Priority | Type  | Action                                                                 | Status                                  |
+|---|----------|-------|------------------------------------------------------------------------|-----------------------------------------|
+| 1 | MED      | Star  | msitarzewski/agency-agents ★ could not be fetched (GitHub API 403)     | ON HOLD (session GitHub scope blocks repo; table left at 179k; confidence 0) |
+| 2 | MED      | Star  | VoltAgent/awesome-claude-code-subagents ★ could not be fetched (403)   | ON HOLD (session GitHub scope blocks repo; table left at 28k; confidence 0) |
+| 3 | MED      | Count | agency-agents / VoltAgent agent counts unverified                      | ON HOLD (table left at 284 / 172 (curated list)) |
+| 4 | LOW      | Sort  | Verify sort order (stars descending)                                   | COMPLETE (179k > 28k — order preserved, unchanged data) |
