@@ -51,14 +51,14 @@ Before using hooks, ensure you have **Python 3** installed on your system.
 **Installation Instructions:**
 - **Windows**: Download from [python.org](https://www.python.org/downloads/) or install via `winget install Python.Python.3`
 - **macOS**: Install via `brew install python3` (requires [Homebrew](https://brew.sh/))
-- **Linux**: Install via `sudo apt install python3` (Ubuntu/Debian) or `sudo yum install python3` (RHEL/CentOS)
+- **Linux**: Install via `sudo apt install python3` (Ubuntu/Debian) or `sudo yum install python3` (RHEL/CentOS) or `sudo zypper install python3` (SLES/openSUSE)
 
 ### Audio Players (Automatically Detected)
 
 The hook script automatically detects and uses the appropriate audio player for your platform:
 
 - **macOS**: Uses `afplay` (built-in, no installation needed)
-- **Linux**: Uses `paplay` from `pulseaudio-utils` - install via `sudo apt install pulseaudio-utils`
+- **Linux**: Uses `paplay` from `pulseaudio-utils` - install via `sudo apt install pulseaudio-utils`, or `sudo zypper install pulseaudio-utils` on SLES/openSUSE
 - **Windows**: Uses built-in `winsound` module (included with Python)
 
 ### Configuration Files
