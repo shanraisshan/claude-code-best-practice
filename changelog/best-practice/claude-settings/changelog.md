@@ -1360,3 +1360,49 @@
 | 28 | MED | Useful Commands | Fix `--doctor` → `claude doctor`/`/doctor` (was listed as a CLI flag, not a command) | COMPLETE (corrected) — NEW |
 | 29 | MED | Useful Commands | Fix Ultracode: v2.1.284 enables parallel multi-agent workflow (not extended thinking) | COMPLETE (updated) — NEW |
 | 30 | MED | Wrong Scope | Fix `forceLoginMethod`/`forceLoginGatewayUrl` scope to Managed only | COMPLETE (corrected) — NEW |
+
+---
+
+## [2026-12-15 10:40 AM PKT] Claude Code v2.1.347
+
+| # | Priority | Type | Action | Status |
+|---|----------|------|--------|--------|
+| 1 | HIGH | Version Metadata | Update badge v2.1.322 → v2.1.347; header counts "249+ settings / 403+ env vars" → "261 settings / 431+ env vars" | COMPLETE (badge and header updated) — NEW |
+| 2 | HIGH | Wrong Default | Fix `sandbox.autoAllowBashIfSandboxed` default: was `true`; official default is `false` (changed v2.1.324); since v2.1.345 no longer approves auto-mode commands | COMPLETE (corrected) — NEW |
+| 3 | HIGH | Deprecated Key | Mark `keybindingFlavor` as deprecated with no effect since v2.1.261 | COMPLETE (marked deprecated) — NEW |
+| 4 | HIGH | Deprecated Key | Mark `disableArtifact` as deprecated; use `enableArtifact` instead (`disableArtifact: false` is ignored) | COMPLETE (marked deprecated) — NEW |
+| 5 | HIGH | Wrong Model Alias | Fix `opus` alias: was "Opus 4.6 on Foundry"; official is Opus 5.5 on EVERY provider | COMPLETE (corrected) — NEW |
+| 6 | HIGH | Wrong Model Alias | Fix `sonnet` alias per-provider breakdown: Bedrock=4.5, Claude Platform AWS=4.6, Mantle=Sonnet 5, Agent Platform/Foundry/Google Cloud (Anthropic-managed)=5.5 | COMPLETE (corrected) — NEW |
+| 7 | HIGH | Security / Wrong Semantics | Fix path rules for `Write`, `NotebookEdit`, `Glob`, `MultiEdit`, `Grep`: accepted but NEVER matched in any rule type; warn to use `Edit(...)` or `Read(...)` instead | COMPLETE (corrected) — NEW |
+| 8 | HIGH | Wrong Fields | Fix `prompt_cache` status-line fields: `write_tokens`/`read_tokens`/`cache_creation_input_tokens` don't exist; correct fields are `warm`, `caching_observed`, `ttl`, `expires_at`, `requests`, `misses`, `hit_ratio`, `cache_write_tokens`, `miss_recache_tokens`, `last_miss_at`, `last_miss_cause`, `miss_causes`, `recache_tokens_if_cold` | COMPLETE (corrected) — NEW |
+| 9 | HIGH | Wrong Values | Fix `pr.kind`: was `"github"`/`"gitlab"`; correct is `"mr"` for GitLab MR, absent for GitHub | COMPLETE (corrected) — NEW |
+| 10 | HIGH | Wrong Semantics | Update hierarchy note (line 51): `managedSourcesBehavior: "merge"` (v2.1.242) allows managed sources to compose, so "sources do not merge across tiers" is now outdated | COMPLETE (corrected) — NEW |
+| 11 | HIGH | Missing Settings | Add `allowedAdminConsoleOrgUUIDs` (Managed, v2.1.336), `customHeadersHelper` (User/managed, v2.1.341), `enforceAnthropicSignIn` (Managed, v2.1.329), `gatewayInternalNetworks` (Managed, v2.1.268), `inferenceIdpOidc` (Managed, v2.1.347) to auth/provider section | COMPLETE (all added) — NEW |
+| 12 | HIGH | Missing Settings | Add `attributionProject` (Any file, v2.1.305) and `attributionProjectPolicy` (Managed, v2.1.305) to Attribution section | COMPLETE (added) — NEW |
+| 13 | HIGH | Missing Settings | Add `managedSourcesBehavior` (`"first-wins"`/`"merge"`, Managed, v2.1.242) to Hierarchy/General section | COMPLETE (added) — NEW |
+| 14 | HIGH | Missing Settings | Add `disableWindowsBashCommandSplit` (Managed, v2.1.335), `desktopMcpServersListScope` (Managed), `disableDirectMcpSkills` (Managed, v2.1.347) | COMPLETE (added) — NEW |
+| 15 | HIGH | Missing Settings | Add `disableDesktopLocalSessions`, `disableRemotePreviewScripts`, `sshHostAllowlist`, `sshHostCommands`, `isolatePeerMachines`, `worktree.location`, `enableWorkflows`, `precomputeCompactionEnabled`, `terminalTitleFromRename` (default `true`), `skipAutoPermissionPrompt` | COMPLETE (added) — NEW |
+| 16 | HIGH | Missing Settings | Add sandbox: `sandbox.allowNewRepositories` (User/managed, macOS, v2.1.346), `sandbox.credentials.preset` (`"standard"`/`"none"`, default `"standard"`, v2.1.341), `sandbox.ripgrep` ({command, args}, User/managed) | COMPLETE (added) — NEW |
+| 17 | HIGH | Missing Settings (provisional) | Add `permissions.webFetchAllowRulesSkipAsk` (Managed, v2.1.345, changelog-only) and `lockedEffortLevel` (Managed, v2.1.340, changelog-only) with provisional annotation | COMPLETE (added with provisional note) — NEW |
+| 18 | HIGH | Missing Settings | Add Global Config missing keys: `claudeInChromeDefaultEnabled`, `copyFullResponse` (default `false`), `copyOnSelect` (default `true`), `defaultToAgentsView` (default `false`), `leftArrowOpensAgents` (default `true`), `prStatusFooterEnabled` (default `true`) | COMPLETE (added) — NEW |
+| 19 | HIGH | Wrong Env Var | Fix `CLAUDE_CODE_AUTO_MODE_MODEL`: was "model for CI/headless runs"; correct: "model for auto-mode classifier requests" | COMPLETE (corrected) — NEW |
+| 20 | HIGH | Wrong Env Var | Fix `CLAUDE_CODE_AUTO_MODE_SERVER`: was "endpoint URL"; correct: set to `0` to stop server reviewing auto-mode actions | COMPLETE (corrected) — NEW |
+| 21 | HIGH | Wrong Env Var | Fix `CLAUDE_CODE_LOOP_KEEPALIVE`: was "keepalive interval in ms"; correct: set to `1` to run one extra `/loop` iteration | COMPLETE (corrected) — NEW |
+| 22 | HIGH | Wrong Env Var | Fix `CLAUDE_CODE_DISABLE_REFUSAL_FALLBACK`: was "surface refusals instead of retrying"; correct: turns off automatic model switch on safety flag (`switchModelsOnFlag`) | COMPLETE (corrected) — NEW |
+| 23 | HIGH | Wrong Env Var | Fix `CLAUDE_CODE_SUBAGENT_MODEL_FORCE`: was "takes model alias"; correct: boolean set to `1` to force one model across subagents; v2.1.257 | COMPLETE (corrected) — NEW |
+| 24 | HIGH | Wrong Env Var | Fix `CLAUDE_CODE_DISABLE_NESTED_SESSION_ID`: was described as opposite; correct: `1` makes `claude -p` inside a session reuse that session's ID and transcript | COMPLETE (corrected) — NEW |
+| 25 | HIGH | Wrong Env Var | Add v2.1.347 breaking change to `CLAUDE_CONFIG_DIR`: when set, `~/.claude` instructions (CLAUDE.md, memory) stop loading | COMPLETE (noted) — NEW |
+| 26 | HIGH | Hook Count | Update hook count: 33 → 34 events; new events added: `Interrupt`, `PreModelSwitch`, `PostModelSwitch`, `PreSkillShellCommand`, `PostToolUseFailure` (net +5; some prior events removed) | COMPLETE (updated) — NEW |
+| 27 | HIGH | Missing Env Vars | Add new env vars from v2.1.323–v2.1.347: `CLAUDE_CODE_DISABLE_MCP_TASKS` (v2.1.347), `CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS` (v2.1.347), `OTEL_LOG_SYSTEM_PROMPTS` (v2.1.346), `CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR` (v2.1.337), `CLAUDE_CODE_WEBFETCH_SILENCE_MS` (v2.1.333), `BASH_DEFAULT_BACKGROUND_TIMEOUT_MS` (v2.1.336), `CLAUDE_CODE_RETRY_WATCHDOG_MAX_SUBAGENT_MODEL_LIMIT_WAIT_MS` (v2.1.336), `CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG` (v2.1.339), `CLAUDE_CODE_GOOGLE_CREDENTIAL_HOSTS` (v2.1.341), `OTEL_RESOURCE_INCLUDE_HOST` (v2.1.326), `CLAUDE_CODE_DISABLE_SHELL_HEAD_START` (v2.1.346), plus ~88 more from Google Cloud provider, auth/identity, artifacts, removal safety, tools/fetch, MCP, telemetry groups | COMPLETE (all added) — NEW |
+| 28 | HIGH | Removed Env Vars | Mark `CLAUDE_CODE_AUTO_BACKGROUND_WORKER_CHECKIN_SECONDS` (removed v2.1.283, use `CLAUDE_CODE_WORKER_CHECKIN_SCHEDULE`) and `CLAUDE_SUBAGENT_BG_SHELL_MAX_MS` (removed v2.1.260) with REMOVED flag | COMPLETE (marked removed) — NEW |
+| 29 | HIGH | Wrong Type | Fix `sandbox.credentials.awsPairs`: was "object"; officially array of `{accessKeyIdVar, secretAccessKeyVar, sessionTokenVar?}` objects | COMPLETE (corrected) — NEW |
+| 30 | HIGH | Wrong Type | Fix `sandbox.credentials.sigv4`: was described as re-signing config; officially `{streaming, presigned, sigv4a}`, each `"deny"` (default) or `"passthrough"`, for request forms the proxy cannot re-sign | COMPLETE (corrected) — NEW |
+| 31 | MED | Wrong Description | Fix `sandbox.credentials.files[].maskDuplicates`: was "in other files and env vars"; official: masks verbatim copies only within the SAME file (and only when `extract`/`decode` is set) | COMPLETE (corrected) — NEW |
+| 32 | MED | Wrong Scope | Fix `effortLevel` ignored models list: also ignored for Sonnet 5.5, Haiku 5.5, Fable 5.2 (not just Opus 5.5 and later 5.x) | COMPLETE (corrected) — NEW |
+| 33 | MED | Wrong Version | Fix `modelSettings` version inconsistency: line ~677 says v2.1.243; correct is v2.1.251 | COMPLETE (corrected) — NEW |
+| 34 | MED | Missing Fields | Add `modelPricing` new fields: `cacheWrite5m`, `cacheWrite1h`, `longPrompt` (added v2.1.334) | COMPLETE (added) — NEW |
+| 35 | MED | Missing Source Links | Add `managed-settings` page (https://code.claude.com/docs/en/managed-settings) and `sandbox-reference` page (https://code.claude.com/docs/en/sandbox-reference) to Sources section | COMPLETE (added) — NEW |
+| 36 | LOW | Version Drift | Fix `syncClaudeAiPlugins` version: v2.1.275 → v2.1.273 | COMPLETE (corrected) — NEW |
+| 37 | LOW | Version Drift | Fix `promptCacheTtl`/`subagentPromptCacheTtl` version: v2.1.243 → v2.1.242 | COMPLETE (corrected) — NEW |
+| 38 | LOW | Version Drift | Fix `dialogExpiry` version: v2.1.246 → v2.1.224 | COMPLETE (corrected) — NEW |
+| 39 | LOW | Version Drift | Fix `wslInheritsWindowsSettings` version: v2.1.118 → v2.1.282 | COMPLETE (corrected) — NEW |
