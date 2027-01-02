@@ -1360,3 +1360,28 @@
 | 28 | MED | Useful Commands | Fix `--doctor` → `claude doctor`/`/doctor` (was listed as a CLI flag, not a command) | COMPLETE (corrected) — NEW |
 | 29 | MED | Useful Commands | Fix Ultracode: v2.1.284 enables parallel multi-agent workflow (not extended thinking) | COMPLETE (updated) — NEW |
 | 30 | MED | Wrong Scope | Fix `forceLoginMethod`/`forceLoginGatewayUrl` scope to Managed only | COMPLETE (corrected) — NEW |
+
+---
+
+## [2026-12-18 10:38 AM PKT] Claude Code v2.1.352
+
+| # | Priority | Type | Action | Status |
+|---|----------|------|--------|--------|
+| 1 | HIGH | Version Metadata | Update badge v2.1.322 → v2.1.352; header "249+ settings" → "264 settings"; Sources key count 249+ → 264 | COMPLETE (updated) — NEW |
+| 2 | HIGH | Wrong Default | `sandbox.autoAllowBashIfSandboxed` default `true` → `false` (changed v2.1.324; auto mode ignores it since v2.1.345); Quick Reference example updated | COMPLETE (corrected) — NEW |
+| 3 | HIGH | Wrong Permission Guidance | `Write(path)`/`NotebookEdit(path)`/`Glob(path)`/`Grep(path)` path rules match nothing in any rule type (not just allow); use `Edit(path)`/`Read(path)` | COMPLETE (table rows and note corrected) — NEW |
+| 4 | HIGH | Removed Settings | `subagentStatusLine` removed (v2.1.323), `feedbackDrafts` removed (Dec 7, 2026), `keybindingFlavor` deprecated (v2.1.261) | COMPLETE (marked removed/deprecated) — NEW |
+| 5 | HIGH | Missing Settings | Add `managedSourcesBehavior` (v2.1.242+) and fix hierarchy text that said managed sources never merge | COMPLETE (added, text fixed) — NEW |
+| 6 | HIGH | Missing Settings | Add `skipAutoPermissionPrompt`, `enableWorkflows`, `precomputeCompactionEnabled`, `isolatePeerMachines`, `attributionProject`, `customHeadersHelper`, `terminalTitleFromRename`, `sandbox.allowNewRepositories`, `sandbox.ripgrep`, `sandbox.credentials.preset` (official settings-reference) | COMPLETE (added) — NEW |
+| 7 | MED | Changelog-only Keys | Add `lockedEffortLevel`, `pluginRedirects`, `permissions.webFetchAllowRulesSkipAsk`, `sandbox.network.allowLocalPorts`, `sandbox.allowManagedExcludedCommandsOnly`, annotated as not yet on official docs (Rule 8A) | COMPLETE (added with annotation) — NEW |
+| 8 | MED | Changed Behavior | Fix `switchModelsOnFlag` (no default; `false` pauses to ask), `autoContinueAtUsageLimit` (default `true`, user/managed scope), `bashEditDiffEnabled` (records Bash file changes; not a diff preview) | COMPLETE (corrected) — NEW |
+| 9 | MED | Stale Annotation | `sandbox.ignoreViolations` is now on official settings-reference; removed "not on official page" caveat | COMPLETE (annotation removed) — NEW |
+| 10 | MED | Env Var | `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` default (docs "at least 20" vs v2.1.349 changelog 64/32); `MCP_CONNECTION_NONBLOCKING` semantics fixed | COMPLETE (noted both sources; semantics fixed) — NEW |
+| 11 | MED | Missing Settings | Remaining ~25 official managed/desktop keys (`allowedAdminConsoleOrgUUIDs`, `inferenceIdpOidc`, `gatewayInternalNetworks`, `sshHostAllowlist`, `desktopMcpServersListScope`, `disableDirectMcpSkills`, etc.) and 7 `~/.claude.json` global-config keys | ON HOLD (large batch; defer to a reviewed follow-up PR) — NEW |
+| 12 | MED | Wrong Fields | Status line `prompt_cache` field names wrong (official: `warm`, `ttl`, `hit_ratio`, `cache_write_tokens`, …); missing `rate_limits.spend_limit.*` | ON HOLD (needs careful table rewrite; human review) — NEW |
+| 13 | MED | Model Aliases | `sonnet`/`opus` per-provider mappings and effort table drift (Opus 5.5 on all providers; Sonnet 4.5 only on Bedrock) | ON HOLD (needs verification against model-config page; human review) — NEW |
+| 14 | MED | Hierarchy | Admin-source union key list (line ~53) incomplete; 14-row managed-precedence exceptions table missing; "variables ignored in project/local env" concept missing | ON HOLD (needs review) — NEW |
+| 15 | MED | Env Var Inverse Check | ~13 env vars in report not found on env-vars page or changelog (e.g., `CLAUDE_AFK_TIMEOUT_MS`, `CLAUDE_DISABLE_ADOPT`); ~100 official env vars missing from tables | ON HOLD (needs per-var verification) — NEW |
+| 16 | LOW | Cross-file | `claude-cli-startup-flags.md` line ~211 links broken anchor `#environment-variables` (should be `#environment-variables-via-env`) | ON HOLD (out of scope: different file) — NEW |
+| 17 | LOW | Cross-file | CLAUDE.md hook list names 30 events but says 33 (docs list 35: missing PostToolUseFailure, PreSkillShellCommand, Interrupt, PreModelSwitch, PostModelSwitch) | ON HOLD (instruction file; not edited by unattended run) — NEW |
+| 18 | LOW | Hyperlinks | `github.com/feiskyer/claude-code-settings` and `github.com/shanraisshan/claude-code-hooks` unverifiable (proxy 403); all other external links 200, local links and anchors OK | ON HOLD (verification blocked by proxy) — NEW |
