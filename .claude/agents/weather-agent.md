@@ -17,20 +17,20 @@ hooks:
       hooks:
         - type: command
           command: python3 ${CLAUDE_PROJECT_DIR}/.claude/hooks/scripts/hooks.py  --agent=voice-hook-agent
-          timeout: 5000
+          timeout: 5
           async: true
   PostToolUse:
     - matcher: ".*"
       hooks:
         - type: command
           command: python3 ${CLAUDE_PROJECT_DIR}/.claude/hooks/scripts/hooks.py  --agent=voice-hook-agent
-          timeout: 5000
+          timeout: 5
           async: true
   PostToolUseFailure:
     - hooks:
         - type: command
           command: python3 ${CLAUDE_PROJECT_DIR}/.claude/hooks/scripts/hooks.py  --agent=voice-hook-agent
-          timeout: 5000
+          timeout: 5
           async: true
 ---
 

@@ -6,36 +6,36 @@ Claude Code provides several hook events that run at different points in the wor
 
 | # | Hook | Description | Options |
 |:-:|------|-------------|---------|
-| 1 | `PreToolUse` | Runs before tool calls (can block them) | `async`, `timeout: 5000`, `tool_use_id` |
-| 2 | `PermissionRequest` | Runs when Claude Code requests permission from the user | `async`, `timeout: 5000`, `permission_suggestions` |
-| 3 | `PostToolUse` | Runs after tool calls complete successfully | `async`, `timeout: 5000`, `tool_response`, `tool_use_id` |
-| 4 | `PostToolUseFailure` | Runs after tool calls fail | `async`, `timeout: 5000`, `error`, `is_interrupt`, `tool_use_id` |
-| 5 | `UserPromptSubmit` | Runs when the user submits a prompt, before Claude processes it | `async`, `timeout: 5000`, `prompt` |
-| 6 | `Notification` | Runs when Claude Code sends notifications | `async`, `timeout: 5000`, `notification_type`, `message`, `title` |
-| 7 | `Stop` | Runs when Claude Code finishes responding | `async`, `timeout: 5000`, `stop_reason`, `last_assistant_message`, `stop_hook_active` |
-| 8 | `SubagentStart` | Runs when subagent tasks start | `async`, `timeout: 5000`, `agent_id`, `agent_type` |
-| 9 | `SubagentStop` | Runs when subagent tasks complete | `async`, `timeout: 5000`, `agent_id`, `agent_type`, `last_assistant_message`, `agent_transcript_path`, `stop_hook_active` |
-| 10 | `PreCompact` | Runs before Claude Code is about to run a compact operation | `async`, `timeout: 5000`, `once`, `compact_trigger` |
-| 11 | `PostCompact` | Runs after Claude Code completes a compact operation | `async`, `timeout: 5000`, `compact_trigger` |
-| 12 | `SessionStart` | Runs when Claude Code starts a new session or resumes an existing session | `async`, `timeout: 5000`, `once`, `agent_type`, `model`, `source` |
-| 13 | `SessionEnd` | Runs when Claude Code session ends | `async`, `timeout: 5000`, `once`, `reason` |
-| 14 | `Setup` | Runs when Claude Code runs the /setup command for project initialization | `async`, `timeout: 30000` |
-| 15 | `TeammateIdle` | Runs when a teammate agent becomes idle (experimental agent teams) | `async`, `timeout: 5000`, `teammate_name`, `team_name` |
-| 16 | `TaskCreated` | Runs when a task is being created via the TaskCreate tool (experimental agent teams) | `async`, `timeout: 5000`, `task_id`, `task_subject`, `task_description`, `teammate_name`, `team_name` |
-| 17 | `TaskCompleted` | Runs when a background task completes (experimental agent teams) | `async`, `timeout: 5000`, `task_id`, `task_subject`, `task_description`, `teammate_name`, `team_name` |
-| 18 | `ConfigChange` | Runs when a configuration file changes during a session | `async`, `timeout: 5000`, `file_path`, `config_source` |
-| 19 | `WorktreeCreate` | Runs when agent worktree isolation creates worktrees for custom VCS setup | `async`, `timeout: 5000`, `worktree_path`, `isolation_reason` |
-| 20 | `WorktreeRemove` | Runs when agent worktree isolation removes worktrees for custom VCS teardown | `async`, `timeout: 5000`, `worktree_path`, `removal_reason` |
-| 21 | `InstructionsLoaded` | Runs when CLAUDE.md or `.claude/rules/*.md` files are loaded into context | `async`, `timeout: 5000`, `file_path`, `memory_type`, `load_reason`, `globs`, `trigger_file_path`, `parent_file_path` |
-| 22 | `Elicitation` | Runs when an MCP server requests user input during a tool call | `async`, `timeout: 5000`, `server_name`, `tool_name`, `elicitation_schema` |
-| 23 | `ElicitationResult` | Runs after a user responds to an MCP elicitation, before the response is sent back to the server | `async`, `timeout: 5000`, `server_name`, `tool_name`, `user_response` |
-| 24 | `StopFailure` | Runs when the turn ends due to an API error (rate limit, auth failure, etc.) | `async`, `timeout: 5000`, `error_type`, `error_message`, `last_assistant_message` |
-| 25 | `CwdChanged` | Runs when the working directory changes during a session (reactive env management, e.g. direnv) | `async`, `timeout: 5000`, `old_cwd`, `new_cwd` |
-| 26 | `FileChanged` | Runs when watched files change during a session (reactive env management, e.g. direnv). **Requires `matcher` with pipe-separated basenames** (e.g. `.envrc\|.env`) to specify which files to watch | `async`, `timeout: 5000`, `file_path`, `changed_reason` |
-| 27 | `PermissionDenied` | Runs after auto mode classifier denies a tool call. Return `{retry: true}` to tell the model it can retry | `async`, `timeout: 5000`, `tool_name`, `tool_input`, `tool_use_id`, `reason` |
-| 28 | `UserPromptExpansion` | Runs when a user-typed slash command or MCP prompt expands into a prompt, before it reaches Claude (can block). **Supports `matcher` on `command_name`** (e.g. `deploy\|review`) | `async`, `timeout: 5000`, `expansion_type`, `command_name`, `command_args`, `command_source`, `prompt` |
-| 29 | `PostToolBatch` | Runs after a full batch of parallel tool calls resolves, before the next model call (can block). No matcher support | `async`, `timeout: 5000`, `tool_calls` (array of `tool_name`, `tool_input`, `result`, `succeeded`) |
-| 30 | `MessageDisplay` | Runs while an assistant message is displayed to the user. Display-only — **cannot block**; can rewrite on-screen text via `displayContent` without changing the transcript. No matcher support | `async`, `timeout: 5000`, `message`, `message_index` |
+| 1 | `PreToolUse` | Runs before tool calls (can block them) | `async`, `timeout: 5`, `tool_use_id` |
+| 2 | `PermissionRequest` | Runs when Claude Code requests permission from the user | `async`, `timeout: 5`, `permission_suggestions` |
+| 3 | `PostToolUse` | Runs after tool calls complete successfully | `async`, `timeout: 5`, `tool_response`, `tool_use_id` |
+| 4 | `PostToolUseFailure` | Runs after tool calls fail | `async`, `timeout: 5`, `error`, `is_interrupt`, `tool_use_id` |
+| 5 | `UserPromptSubmit` | Runs when the user submits a prompt, before Claude processes it | `async`, `timeout: 5`, `prompt` |
+| 6 | `Notification` | Runs when Claude Code sends notifications | `async`, `timeout: 5`, `notification_type`, `message`, `title` |
+| 7 | `Stop` | Runs when Claude Code finishes responding | `async`, `timeout: 5`, `stop_reason`, `last_assistant_message`, `stop_hook_active` |
+| 8 | `SubagentStart` | Runs when subagent tasks start | `async`, `timeout: 5`, `agent_id`, `agent_type` |
+| 9 | `SubagentStop` | Runs when subagent tasks complete | `async`, `timeout: 5`, `agent_id`, `agent_type`, `last_assistant_message`, `agent_transcript_path`, `stop_hook_active` |
+| 10 | `PreCompact` | Runs before Claude Code is about to run a compact operation | `async`, `timeout: 5`, `compact_trigger` |
+| 11 | `PostCompact` | Runs after Claude Code completes a compact operation | `async`, `timeout: 5`, `compact_trigger` |
+| 12 | `SessionStart` | Runs when Claude Code starts a new session or resumes an existing session | `async`, `timeout: 5`, `agent_type`, `model`, `source` |
+| 13 | `SessionEnd` | Runs when Claude Code session ends | `async`, `timeout: 5`, `reason` |
+| 14 | `Setup` | Runs when Claude Code runs the /setup command for project initialization | `async`, `timeout: 30` |
+| 15 | `TeammateIdle` | Runs when a teammate agent becomes idle (experimental agent teams) | `async`, `timeout: 5`, `teammate_name`, `team_name` |
+| 16 | `TaskCreated` | Runs when a task is being created via the TaskCreate tool (experimental agent teams) | `async`, `timeout: 5`, `task_id`, `task_subject`, `task_description`, `teammate_name`, `team_name` |
+| 17 | `TaskCompleted` | Runs when a background task completes (experimental agent teams) | `async`, `timeout: 5`, `task_id`, `task_subject`, `task_description`, `teammate_name`, `team_name` |
+| 18 | `ConfigChange` | Runs when a configuration file changes during a session | `async`, `timeout: 5`, `file_path`, `config_source` |
+| 19 | `WorktreeCreate` | Runs when agent worktree isolation creates worktrees for custom VCS setup | `async`, `timeout: 5`, `worktree_path`, `isolation_reason` |
+| 20 | `WorktreeRemove` | Runs when agent worktree isolation removes worktrees for custom VCS teardown | `async`, `timeout: 5`, `worktree_path`, `removal_reason` |
+| 21 | `InstructionsLoaded` | Runs when CLAUDE.md or `.claude/rules/*.md` files are loaded into context | `async`, `timeout: 5`, `file_path`, `memory_type`, `load_reason`, `globs`, `trigger_file_path`, `parent_file_path` |
+| 22 | `Elicitation` | Runs when an MCP server requests user input during a tool call | `async`, `timeout: 5`, `server_name`, `tool_name`, `elicitation_schema` |
+| 23 | `ElicitationResult` | Runs after a user responds to an MCP elicitation, before the response is sent back to the server | `async`, `timeout: 5`, `server_name`, `tool_name`, `user_response` |
+| 24 | `StopFailure` | Runs when the turn ends due to an API error (rate limit, auth failure, etc.) | `async`, `timeout: 5`, `error_type`, `error_message`, `last_assistant_message` |
+| 25 | `CwdChanged` | Runs when the working directory changes during a session (reactive env management, e.g. direnv) | `async`, `timeout: 5`, `old_cwd`, `new_cwd` |
+| 26 | `FileChanged` | Runs when watched files change during a session (reactive env management, e.g. direnv). **Requires `matcher` with pipe-separated basenames** (e.g. `.envrc\|.env`) to specify which files to watch | `async`, `timeout: 5`, `file_path`, `changed_reason` |
+| 27 | `PermissionDenied` | Runs after auto mode classifier denies a tool call. Return `{retry: true}` to tell the model it can retry | `async`, `timeout: 5`, `tool_name`, `tool_input`, `tool_use_id`, `reason` |
+| 28 | `UserPromptExpansion` | Runs when a user-typed slash command or MCP prompt expands into a prompt, before it reaches Claude (can block). **Supports `matcher` on `command_name`** (e.g. `deploy\|review`) | `async`, `timeout: 5`, `expansion_type`, `command_name`, `command_args`, `command_source`, `prompt` |
+| 29 | `PostToolBatch` | Runs after a full batch of parallel tool calls resolves, before the next model call (can block). No matcher support | `async`, `timeout: 5`, `tool_calls` (array of `tool_name`, `tool_input`, `result`, `succeeded`) |
+| 30 | `MessageDisplay` | Runs while an assistant message is displayed to the user. Display-only — **cannot block**; can rewrite on-screen text via `displayContent` without changing the transcript. No matcher support | `async`, `timeout: 5`, `message`, `message_index` |
 
 > **Note:** Hooks 15-17 (`TeammateIdle`, `TaskCreated`, and `TaskCompleted`) require the experimental agent teams feature. Set `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1` when launching Claude Code to enable them.
 
@@ -212,41 +212,47 @@ name: my-agent
 description: Description of what this agent does
 hooks:
   PreToolUse:
-    - type: command
-      command: python3 ${CLAUDE_PROJECT_DIR}/.claude/hooks/scripts/hooks.py --agent=my-agent
-      timeout: 5000
-      async: true
-      statusMessage: PreToolUse
+    - hooks:
+        - type: command
+          command: python3 ${CLAUDE_PROJECT_DIR}/.claude/hooks/scripts/hooks.py --agent=my-agent
+          timeout: 5
+          async: true
+          statusMessage: PreToolUse
   PostToolUse:
-    - type: command
-      command: python3 ${CLAUDE_PROJECT_DIR}/.claude/hooks/scripts/hooks.py --agent=my-agent
-      timeout: 5000
-      async: true
-      statusMessage: PostToolUse
+    - hooks:
+        - type: command
+          command: python3 ${CLAUDE_PROJECT_DIR}/.claude/hooks/scripts/hooks.py --agent=my-agent
+          timeout: 5
+          async: true
+          statusMessage: PostToolUse
   PermissionRequest:
-    - type: command
-      command: python3 ${CLAUDE_PROJECT_DIR}/.claude/hooks/scripts/hooks.py --agent=my-agent
-      timeout: 5000
-      async: true
-      statusMessage: PermissionRequest
+    - hooks:
+        - type: command
+          command: python3 ${CLAUDE_PROJECT_DIR}/.claude/hooks/scripts/hooks.py --agent=my-agent
+          timeout: 5
+          async: true
+          statusMessage: PermissionRequest
   PostToolUseFailure:
-    - type: command
-      command: python3 ${CLAUDE_PROJECT_DIR}/.claude/hooks/scripts/hooks.py --agent=my-agent
-      timeout: 5000
-      async: true
-      statusMessage: PostToolUseFailure
+    - hooks:
+        - type: command
+          command: python3 ${CLAUDE_PROJECT_DIR}/.claude/hooks/scripts/hooks.py --agent=my-agent
+          timeout: 5
+          async: true
+          statusMessage: PostToolUseFailure
   Stop:
-    - type: command
-      command: python3 ${CLAUDE_PROJECT_DIR}/.claude/hooks/scripts/hooks.py --agent=my-agent
-      timeout: 5000
-      async: true
-      statusMessage: Stop
+    - hooks:
+        - type: command
+          command: python3 ${CLAUDE_PROJECT_DIR}/.claude/hooks/scripts/hooks.py --agent=my-agent
+          timeout: 5
+          async: true
+          statusMessage: Stop
   SubagentStop:
-    - type: command
-      command: python3 ${CLAUDE_PROJECT_DIR}/.claude/hooks/scripts/hooks.py --agent=my-agent
-      timeout: 5000
-      async: true
-      statusMessage: SubagentStop
+    - hooks:
+        - type: command
+          command: python3 ${CLAUDE_PROJECT_DIR}/.claude/hooks/scripts/hooks.py --agent=my-agent
+          timeout: 5
+          async: true
+          statusMessage: SubagentStop
 ---
 
 Your agent instructions here...
@@ -260,26 +266,27 @@ Your agent instructions here...
    - `agent_stop/agent_stop.wav`
    - `agent_subagentstop/agent_subagentstop.wav`
 
-### Example: Weather Fetcher Agent
+> **Note:** Agent frontmatter hooks use the same nested format as `settings.json`: each event holds a list of matcher groups, and each group holds its own `hooks` list. Add `matcher` to a group to filter by tool name.
 
-See `.claude/agents/claude-code-hook-agent.md` for a complete example of an agent with hooks configured.
+### Example: Weather Agent
+
+See [`.claude/agents/weather-agent.md`](../agents/weather-agent.md) for a complete example of an agent with hooks configured.
 
 ### Hook Option: `once: true`
 
-The `once: true` option ensures a hook only runs once per session:
+The `once: true` option removes a hook after its first successful run. A run that fails, blocks, or times out leaves the hook in place.
 
-```json
-{
-  "type": "command",
-  "command": "python3 .claude/hooks/scripts/hooks.py",
-  "timeout": 5000,
-  "once": true
-}
+```yaml
+# In skill frontmatter only
+hooks:
+  SessionStart:
+    - hooks:
+        - type: command
+          command: python3 ${CLAUDE_PROJECT_DIR}/.claude/hooks/scripts/hooks.py
+          once: true
 ```
 
-This is useful for hooks like `SessionStart`, `SessionEnd`, and `PreCompact` that should only trigger once.
-
-> **Note:** The `once` option is for **skills only, not agents**. It works in settings-based hooks and skill frontmatter, but is not supported in agent frontmatter hooks.
+> **Note:** `once` is only honored in **skill frontmatter**. Claude Code ignores it in settings files and agent frontmatter, so this project's `settings.json` does not use it. See the [official hooks reference](https://code.claude.com/docs/en/hooks#common-fields).
 
 ### Hook Option: `async: true`
 
@@ -289,7 +296,7 @@ Hooks can run in the background without blocking Claude Code's execution by addi
 {
   "type": "command",
   "command": "python3 .claude/hooks/scripts/hooks.py",
-  "timeout": 5000,
+  "timeout": 5,
   "async": true
 }
 ```
@@ -299,7 +306,9 @@ Hooks can run in the background without blocking Claude Code's execution by addi
 - Notifications and sound effects
 - Any side-effect that shouldn't slow down Claude Code
 
-This project uses `async: true` for all hooks since sound notifications are side-effects that don't need to block execution. The `timeout` specifies how long the async hook can run before being terminated.
+This project uses `async: true` for all hooks since sound notifications are side-effects that don't need to block execution.
+
+> **Note:** `timeout` is in **seconds**, not milliseconds (default: 600s for command hooks). Once an async hook is running in the background, Claude Code does not enforce `timeout` on it; it is still enforced for `asyncRewake` hooks and synchronous hooks.
 
 ### Hook Option: `asyncRewake` (since v2.1.72, undocumented)
 
@@ -323,7 +332,7 @@ The `statusMessage` field sets a custom spinner message displayed to the user wh
 {
   "type": "command",
   "command": "python3 .claude/hooks/scripts/hooks.py",
-  "timeout": 5000,
+  "timeout": 5,
   "async": true,
   "statusMessage": "PreToolUse"
 }
@@ -369,7 +378,7 @@ Runs a shell command. Receives JSON input via stdin, communicates results throug
 {
   "type": "command",
   "command": "python3 .claude/hooks/scripts/hooks.py",
-  "timeout": 5000,
+  "timeout": 5,
   "async": true
 }
 ```
