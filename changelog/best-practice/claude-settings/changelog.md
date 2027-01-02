@@ -1360,3 +1360,33 @@
 | 28 | MED | Useful Commands | Fix `--doctor` → `claude doctor`/`/doctor` (was listed as a CLI flag, not a command) | COMPLETE (corrected) — NEW |
 | 29 | MED | Useful Commands | Fix Ultracode: v2.1.284 enables parallel multi-agent workflow (not extended thinking) | COMPLETE (updated) — NEW |
 | 30 | MED | Wrong Scope | Fix `forceLoginMethod`/`forceLoginGatewayUrl` scope to Managed only | COMPLETE (corrected) — NEW |
+
+---
+
+## [2026-12-03 10:51 AM PKT] Claude Code v2.1.335
+
+| # | Priority | Type | Action | Status |
+|---|----------|------|--------|--------|
+| 1 | HIGH | Version Metadata | Update badge v2.1.322 → v2.1.335; header "249+ settings / 403+ env vars" → "254+ settings / 432+ env vars" | COMPLETE (updated) — NEW |
+| 2 | HIGH | Security Default | Fix `sandbox.autoAllowBashIfSandboxed` default: `true` → `false` (changed in v2.1.324). Security-critical — old default would auto-approve bash in sandboxed environments | COMPLETE (default fixed, note added) — NEW |
+| 3 | HIGH | Stale Annotation | Remove "in JSON schema, not on official settings page" from `sandbox.ignoreViolations` — now on official settings-reference page | COMPLETE (annotation removed) — NEW |
+| 4 | HIGH | Missing Settings | Add 9 new Managed-only keys to Managed-only policy keys table: `managedSourcesBehavior`, `enforceAnthropicSignIn`, `gatewayInternalNetworks`, `attributionProjectPolicy`, `disableWindowsBashCommandSplit`, `disableDesktopLocalSessions`, `disableRemotePreviewScripts`, `sshHostAllowlist` | COMPLETE (all 9 added) — NEW |
+| 5 | HIGH | Missing Settings | Expand admin-source union keys list with 12 additional keys: `allowManagedMcpServersOnly`, `deniedMcpServers`, `disableClaudeAiConnectors`, `disableDirectMcpSkills`, `sandbox.ripgrep`, `sandbox.filesystem.disabled`, `sandbox.network.strictAllowlist`, `useAutoModeDuringPlan`, `syncClaudeAiSkills`, `syncClaudeAiPlugins`, `enableArtifact`, `maxEffortLevel`; added HKCU registry exclusion note | COMPLETE (expanded) — NEW |
+| 6 | HIGH | Missing Settings | Add `skipAutoPermissionPrompt` (boolean) to Permission Keys table | COMPLETE (added) — NEW |
+| 7 | HIGH | Missing Settings | Add `terminalTitleFromRename` (boolean) to Display Settings table | COMPLETE (added) — NEW |
+| 8 | HIGH | Missing Settings | Add `sandbox.ripgrep` (string, managed only) to Sandbox Settings table (v2.1.323+) | COMPLETE (added) — NEW |
+| 9 | HIGH | Missing Settings | Add `worktree.location` (string) to Worktree Settings table (v2.1.325+) | COMPLETE (added) — NEW |
+| 10 | HIGH | Missing Settings | Add `disableDirectMcpSkills` (boolean, managed only) to MCP Settings table | COMPLETE (added) — NEW |
+| 11 | HIGH | Missing Settings | Add `attributionProject` (string, user/managed, v2.1.331+) to General Settings | COMPLETE (added) — NEW |
+| 12 | HIGH | Missing Settings | Add `sshHostCommands`, `isolatePeerMachines`, `enableWorkflows` to Workspace & Teams section | COMPLETE (added) — NEW |
+| 13 | HIGH | Deprecated Setting | Mark `keybindingFlavor` as "Deprecated since v2.1.261 — no effect" | COMPLETE (deprecation note added) — NEW |
+| 14 | HIGH | Model Aliases | Fix `opus` alias: now resolves to Opus 5.5 on Foundry (v2.1.335) | COMPLETE (description updated) — NEW |
+| 15 | HIGH | Model Aliases | Fix `sonnet` alias: now resolves to Sonnet 5.5 on Agent Platform and Foundry (v2.1.335) | COMPLETE (description updated) — NEW |
+| 16 | HIGH | Effort Table | Fix XHigh row: "Fable 5.1" → "Fable 5.2" | COMPLETE (corrected) — NEW |
+| 17 | HIGH | Effort Table | Fix Max row: add Haiku 5.5 to supported models list | COMPLETE (added) — NEW |
+| 18 | HIGH | Wrong Description | Fix `modelPricing`: add `cacheWrite5m`, `cacheWrite1h`, `longPrompt` new fields (v2.1.334) | COMPLETE (description updated) — NEW |
+| 19 | HIGH | Wrong Version | Fix `/effort` per-model date in How to Use note: "v2.1.243" → "v2.1.251" | COMPLETE (corrected) — NEW |
+| 20 | HIGH | Hook Events | Update Hooks redirect: "33 hook events" → "35+ hook events" (PreSkillShellCommand v2.1.332, Interrupt v2.1.335) | COMPLETE (updated) — NEW |
+| 21 | MED | Missing Settings | Add 6 missing Global Config keys to `~/.claude.json` table: `claudeInChromeDefaultEnabled`, `copyFullResponse`, `copyOnSelect`, `defaultToAgentsView`, `leftArrowOpensAgents`, `prStatusFooterEnabled` | COMPLETE (all 6 added) — NEW |
+| 22 | MED | Sources | Update Sources count "249+ keys" → "254+ keys"; add managed-settings reference link | COMPLETE (updated) — NEW |
+| 23 | LOW | Env Vars | Env var count discrepancy noted: report says 403+ but official page shows 432+. ~29 net new env vars from v2.1.323–v2.1.335 not yet added to report | ON HOLD (specific new env var list from v2.1.323–335 needs re-verification against official docs before adding) |
