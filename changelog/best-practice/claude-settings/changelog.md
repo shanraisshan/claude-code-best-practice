@@ -1360,3 +1360,26 @@
 | 28 | MED | Useful Commands | Fix `--doctor` → `claude doctor`/`/doctor` (was listed as a CLI flag, not a command) | COMPLETE (corrected) — NEW |
 | 29 | MED | Useful Commands | Fix Ultracode: v2.1.284 enables parallel multi-agent workflow (not extended thinking) | COMPLETE (updated) — NEW |
 | 30 | MED | Wrong Scope | Fix `forceLoginMethod`/`forceLoginGatewayUrl` scope to Managed only | COMPLETE (corrected) — NEW |
+
+---
+
+## [2026-12-25 10:36 AM PKT] Claude Code v2.1.358
+
+| # | Priority | Type | Action | Status |
+|---|----------|------|--------|--------|
+| 1 | HIGH | Wrong Guidance | `Write(path)`/`NotebookEdit(path)`/`Glob(path)` never match in deny/ask/allow — rewrote syntax rows and note | COMPLETE (rows and note corrected per permissions docs)  — NEW |
+| 2 | HIGH | Wrong Default | `sandbox.autoAllowBashIfSandboxed` default `true` → `false` (v2.1.325), auto mode ignores it (v2.1.345) | COMPLETE (default and note updated) — NEW |
+| 3 | HIGH | Removed Setting | `subagentStatusLine` removed in v2.1.323 | COMPLETE (row marked removed) — NEW |
+| 4 | HIGH | Inverted Env Vars | `OTEL_METRICS_INCLUDE_ACCOUNT_UUID/SESSION_ID/RESOURCE_ATTRIBUTES` are on by default; set `false` to exclude | COMPLETE (3 rows corrected) — NEW |
+| 5 | HIGH | Model Aliases | `sonnet`/`opus` now resolve to Sonnet 5.6 / Opus 5.6 (v2.1.354) | COMPLETE (alias rows updated) — NEW |
+| 6 | HIGH | New Settings | Add `sandbox.filesystem.ask`, `sandbox.allowNewRepositories`, `sandbox.ripgrep`, `sandbox.credentials.preset`, `enforceAnthropicSignIn`, `allowedAdminConsoleOrgUUIDs`, `disableDirectMcpSkills`, `allowNestedModelAccessUnderForceLogin`, `customHeadersHelper`, `isolatePeerMachines`, `enableWorkflows`, `showNotificationPreviews` | COMPLETE (12 rows added; changelog-only keys annotated as unverified, not invented) — NEW |
+| 7 | HIGH | Missing Env Vars | Add `CLAUDE_CODE_WEB_SEARCH_MODEL`, `CLAUDE_CODE_DIM_BEHIND_DIALOGS`, `CLAUDE_CODE_SHOW_HIDDEN_CHARACTERS`, `CLAUDE_CODE_IMAGE_THUMBNAILS`, `CLAUDE_CODE_ENABLE_DEPRECATED_ADVISOR`, `CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP`, `VERTEX_REGION_CLAUDE_5_6_OPUS/SONNET`, plus changelog-only `CLAUDE_CODE_HORIZONTAL_SCROLL`, `OTEL_LOG_TOOL_NAMES` | COMPLETE (9 added) — NEW |
+| 8 | MED | Wrong Env Vars | Fix `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` (64/32), `CLAUDE_CODE_DISABLE_NESTED_SESSION_ID`, `CLAUDE_CODE_DISABLE_FILE_MENTIONS`; mark `CLAUDE_CODE_MAX_SUBAGENTS_PER_SESSION` and `TASK_MAX_OUTPUT_LENGTH` removed | COMPLETE (5 rows corrected) — NEW |
+| 9 | MED | Quick Reference | Sandbox `excludedCommands` need `"git *"` wildcard form; autoMode `environment`/`hard_deny` need `"$defaults"`; drop deprecated `advisorModel` | COMPLETE (example fixed, JSON re-validated) — NEW |
+| 10 | MED | Changed Behavior | `allowClaudeInChromeWithManagedMcp` meaning corrected; `advisorModel`, `keybindingFlavor` marked deprecated | COMPLETE (rows updated) — NEW |
+| 11 | MED | Version Metadata | Header counts 249+/403+ → 265+/455+ | COMPLETE (updated) — NEW |
+| 12 | MED | Changed Behavior | ~25 setting descriptions drifted (`availableModels` merge, `autoContinueAtUsageLimit` default, `workflowSizeGuideline` Pro default, `attribution: false`, `policyHelper.timeoutMs`, sandbox credentials sub-keys, `pluginConfigs`, statusline `prompt_cache`/`pr.*` fields, etc.) | ON HOLD (reported by research agent at 0.85–0.95 confidence; needs a dedicated pass with a full settings-reference fetch — agent fetch was truncated) — NEW |
+| 13 | MED | Env Var Completeness | ~100 further official env vars missing (Google Cloud models, workload identity, MCP discovery, artifacts, AX) and ~14 rows with no official source; ~25 existing rows with wrong semantics (`CLAUDE_CODE_AUTO_MODE_MODEL`, `MCP_DISCOVERY_CACHE`, `CLAUDE_CODE_LOOP_KEEPALIVE`, ...) | ON HOLD (needs dedicated env-vars pass; see rule 5E) — NEW |
+| 14 | MED | Settings Hierarchy | Document `managedSourcesBehavior`, full stricter-value exceptions list, and missing older keys (`precomputeCompactionEnabled`, `attributionProject`, desktop managed keys, `~/.claude.json` keys) | ON HOLD (large rewrite; deferred to dedicated run) — NEW |
+| 15 | LOW | Cross-File | CLAUDE.md says 33 hook events but names 30; official docs list 35 (adds `PreSkillShellCommand`, `Interrupt`, `PostToolUseFailure`, `PreModelSwitch`, `PostModelSwitch`) | INVALID (outside this workflow's scope — hooks are maintained in claude-code-hooks; CLAUDE.md is not edited by this unattended run) — NEW |
+| 16 | LOW | Sources | GitHub links (hooks repo, feiskyer repo, CHANGELOG) and RFC 9728 returned 403/blocked via sandbox proxy | INVALID (proxy restriction, not dead links; all code.claude.com links and schema URL return 200) — NEW |
