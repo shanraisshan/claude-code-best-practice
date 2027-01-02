@@ -1360,3 +1360,34 @@
 | 28 | MED | Useful Commands | Fix `--doctor` → `claude doctor`/`/doctor` (was listed as a CLI flag, not a command) | COMPLETE (corrected) — NEW |
 | 29 | MED | Useful Commands | Fix Ultracode: v2.1.284 enables parallel multi-agent workflow (not extended thinking) | COMPLETE (updated) — NEW |
 | 30 | MED | Wrong Scope | Fix `forceLoginMethod`/`forceLoginGatewayUrl` scope to Managed only | COMPLETE (corrected) — NEW |
+
+---
+
+## [2026-12-29 10:36 AM PKT] Claude Code v2.1.358
+
+| # | Priority | Type | Action | Status |
+|---|----------|------|--------|--------|
+| 1 | HIGH | Wrong Permission Syntax | `Write(path)`/`NotebookEdit(path)`/`Glob(path)`/`Grep(path)` never match in ANY rule list (deny/ask too), not just allow; use `Edit(path)`/`Read(path)` | COMPLETE (table rows + note rewritten per permissions docs) — NEW |
+| 2 | HIGH | Changed Default | `sandbox.autoAllowBashIfSandboxed` default is `false` (flipped v2.1.324; no auto-approve in auto mode v2.1.345) | COMPLETE (default + description updated) — NEW |
+| 3 | HIGH | Wrong Example | `sandbox.excludedCommands` entries without wildcard are exact matches; examples fixed to `git *`, `docker *`, `gh *` | COMPLETE (table + 2 JSON examples) — NEW |
+| 4 | HIGH | Removed Settings | `feedbackDrafts` (removed 2026-12-07), `subagentStatusLine` (removed v2.1.323) marked removed; `keybindingFlavor` marked deprecated (no effect since v2.1.261) | COMPLETE (annotated, rows retained) — NEW |
+| 5 | HIGH | Deprecated Setting | `advisorModel` deprecated (off Jan 2027); removed from Quick Reference; added `CLAUDE_CODE_ENABLE_DEPRECATED_ADVISOR` | COMPLETE — NEW |
+| 6 | HIGH | Model Aliases | `opus`/`sonnet` now resolve to Opus 5.6 / Sonnet 5.6 (v2.1.354); `[1m]` aliases no longer needed | COMPLETE (alias table updated) — NEW |
+| 7 | HIGH | New Settings | Add 18 missing keys: `managedSourcesBehavior`, `enforceAnthropicSignIn`, `allowedAdminConsoleOrgUUIDs`, `allowNestedModelAccessUnderForceLogin`, `gatewayInternalNetworks`, `inferenceIdpOidc`, `attributionProjectPolicy`, `disableDirectMcpSkills`, `disableWindowsBashCommandSplit`, `desktopMcpServersListScope`, `disableDesktopLocalSessions`, `disableRemotePreviewScripts`, `allowMobileSimulatorToolsOutsideSandbox`, `sshHostAllowlist`, `precomputeCompactionEnabled`, `terminalTitleFromRename`, `attributionProject`, `customHeadersHelper` | COMPLETE (rows added to General Settings) — NEW |
+| 8 | HIGH | New Sandbox Settings | Add `sandbox.filesystem.ask` (v2.1.354), `sandbox.credentials.preset` (v2.1.341), `sandbox.allowNewRepositories` (v2.1.346), `sandbox.ripgrep`, `sandbox.network.allowLocalPorts` (changelog-only, annotated) | COMPLETE — NEW |
+| 9 | MED | New Plugin Setting | `pluginRedirects` (managed, v2.1.352) — changelog-only, type unverified | COMPLETE (added with changelog-only annotation, Rule 8A) — NEW |
+| 10 | MED | Stale Annotation | `sandbox.ignoreViolations` no longer 'not on official settings page' | COMPLETE (annotation removed, semantics documented) — NEW |
+| 11 | HIGH | Wrong Env Var Descriptions | `CLAUDE_CODE_RETRY_WATCHDOG` (inverted), `MAX_STRUCTURED_OUTPUT_RETRIES` (default 5), `CLAUDE_CODE_MAX_SUBAGENTS_PER_SESSION` and `TASK_MAX_OUTPUT_LENGTH` (removed no-ops) | COMPLETE (4 rows rewritten from official env-vars page) — NEW |
+| 12 | MED | Missing Env Vars | Add `VERTEX_REGION_CLAUDE_5_6_OPUS/_SONNET`, `CLAUDE_CODE_WEB_SEARCH_MODEL`, `CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP`, `CLAUDE_CODE_ENABLE_DEPRECATED_ADVISOR` | COMPLETE (5 rows added) — NEW |
+| 13 | MED | Env Var Descriptions (bulk) | ~35 further env var rows have inferred/wrong descriptions (e.g. `CLAUDE_CODE_MODEL_CATALOG`, `CLAUDE_CODE_AUTO_MODE_MODEL`, `CLAUDE_CODE_LOOP_KEEPALIVE`, OTEL_METRICS_INCLUDE_*) — see agent report section 13b/13c | ON HOLD (needs a dedicated pass; rewrite each from the official env-vars row)  — NEW |
+| 14 | MED | Missing Env Vars (bulk) | ~100 official env vars still missing from the report (agent report 13a) | ON HOLD (large batch; needs human-reviewed pass and ownership split with claude-cli-startup-flags.md) — NEW |
+| 15 | MED | Ownership Boundary | `CLAUDE_CODE_PROJECT_DIR_NAME` ignored in settings `env` — belongs in claude-cli-startup-flags.md; ~15 launch-only vars to add there | ON HOLD (cross-file move deferred to human review) — NEW |
+| 16 | MED | Changed Behavior (batch) | ~25 description corrections: `policyHelper.timeoutMs`, `switchModelsOnFlag`, `syncClaudeAiSkills/Plugins` (on by default), `autoContinueAtUsageLimit` (default true), `allowClaudeInChromeWithManagedMcp`, `managedMcpServers`, `pluginConfigs`, `sandbox.credentials.awsPairs` (array), `sigv4`, list-merge exceptions, etc. | ON HOLD (not yet applied; agent report section 4) — NEW |
+| 17 | MED | Missing Settings (remaining) | Remaining missing keys: `enableWorkflows`, `isolatePeerMachines`, `sshHostCommands`, `worktree.location`, 7 `~/.claude.json` keys, `permissions.webFetchAllowRulesSkipAsk`, `sandbox.allowManagedExcludedCommandsOnly`, `lockedEffortLevel` (changelog-only) | ON HOLD (deferred) — NEW |
+| 18 | MED | Permission Syntax (batch) | MCP `mcp__server__tool(param:value)` deny/ask (v2.1.352), `/` prefix semantics, redirect-target semantics, `Edit(*)` working-dir scope (v2.1.317), `WebFetch(domain:*)` sandbox interaction | ON HOLD (deferred) — NEW |
+| 19 | MED | Model Config (batch) | Effort-level text for 5.6 models (medium default, `xhigh`/`max` support, `effortLevel` ignore list); v2.1.243 vs v2.1.251 | ON HOLD (deferred) — NEW |
+| 20 | MED | Status Line | `prompt_cache.*` field names wrong; missing `rate_limits.spend_limit.*`; `vim.mode`, `pr.review_state`, `pr.kind` values | ON HOLD (deferred) — NEW |
+| 21 | MED | Hierarchy | `managedSourcesBehavior: merge` exception to 'sources do not merge'; cross-source-keys list incomplete; `--model` overrides managed `model` | ON HOLD (deferred) — NEW |
+| 22 | LOW | Suspect Keys | `thinkingBudgetTokens`, `dynamicWorkflowSize` have no official/changelog/schema backing (Rule 10B) | ON HOLD (needs removal decision by human) — NEW |
+| 23 | LOW | Cross-File | CLAUDE.md hook-event list says 33 (lists 30); official hooks page lists 34-35 (hooks excluded from this workflow); claude-cli-startup-flags.md L207 wording | ON HOLD (outside this report's scope) — NEW |
+| 24 | LOW | Header Count | Env var count in header (403+) does not match actual row count (~371+) | ON HOLD (recount after bulk env pass) — NEW |
