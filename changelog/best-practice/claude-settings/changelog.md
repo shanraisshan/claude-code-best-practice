@@ -1360,3 +1360,32 @@
 | 28 | MED | Useful Commands | Fix `--doctor` → `claude doctor`/`/doctor` (was listed as a CLI flag, not a command) | COMPLETE (corrected) — NEW |
 | 29 | MED | Useful Commands | Fix Ultracode: v2.1.284 enables parallel multi-agent workflow (not extended thinking) | COMPLETE (updated) — NEW |
 | 30 | MED | Wrong Scope | Fix `forceLoginMethod`/`forceLoginGatewayUrl` scope to Managed only | COMPLETE (corrected) — NEW |
+
+---
+
+## [2026-12-02 10:46 AM PKT] Claude Code v2.1.334
+
+| # | Priority | Type | Action | Status |
+|---|----------|------|--------|--------|
+| 1 | HIGH | Version Metadata | Update badge v2.1.322 → v2.1.334; header "249+ settings / 403+ env vars" → "253+ settings / 431+ env vars" | COMPLETE (all updated) — NEW |
+| 2 | HIGH | Wrong Default | Fix `sandbox.autoAllowBashIfSandboxed` default: was `true`; changed to `false` in v2.1.324 | COMPLETE (corrected) — NEW |
+| 3 | HIGH | Wrong Description | Fix `Write(path)` / `NotebookEdit(path)` / `Glob(path)` / `Grep(path)` permissions note: path-pattern rules not evaluated for these tools in allow/deny/ask — only `Edit()` and `Read()` support path patterns | COMPLETE (security note updated) — NEW |
+| 4 | HIGH | Wrong Description | Fix model alias `sonnet`: now resolves to Sonnet 5.5 on Anthropic API, Agent Platform, and Foundry as of v2.1.332 | COMPLETE (corrected) — NEW |
+| 5 | HIGH | Wrong Description | Fix model alias `opus`: now resolves to Opus 5.5 on all providers as of v2.1.332 | COMPLETE (corrected) — NEW |
+| 6 | HIGH | Removed Setting | Mark `subagentStatusLine` as REMOVED in v2.1.323 | COMPLETE (marked as removed) — NEW |
+| 7 | HIGH | Missing Settings | Add `enforceAnthropicSignIn` (Managed only, boolean, v2.1.329+) to Authentication Helpers | COMPLETE (added) — NEW |
+| 8 | HIGH | Missing Settings | Add `gatewayInternalNetworks` (Managed only, array of CIDRs, v2.1.268+) to Authentication Helpers | COMPLETE (added) — NEW |
+| 9 | HIGH | Missing Settings | Add `attributionProject` (Any file, string, v2.1.327+) to Attribution Settings | COMPLETE (added) — NEW |
+| 10 | HIGH | Missing Settings | Add `enableWorkflows` (Any file, boolean) to General Settings | COMPLETE (added) — NEW |
+| 11 | HIGH | Missing Settings | Add `worktree.location` (User only, Desktop SSH only) to Worktree Settings | COMPLETE (added) — NEW |
+| 12 | HIGH | Missing Settings | Add `skipAutoPermissionPrompt` (User or managed, boolean) to Permission Keys | COMPLETE (added) — NEW |
+| 13 | HIGH | Missing Settings | Add `disableDirectMcpSkills` (Managed only, boolean, v2.1.331+) to MCP Settings | COMPLETE (added) — NEW |
+| 14 | HIGH | Missing Settings | Add `terminalTitleFromRename` (boolean, default `true`) to Display Settings | COMPLETE (added) — NEW |
+| 15 | HIGH | Missing Settings | Add 6 missing Global Config (~/.claude.json) keys: `claudeInChromeDefaultEnabled`, `copyFullResponse` (default `false`), `copyOnSelect` (default `true`), `defaultToAgentsView` (default `false`), `leftArrowOpensAgents` (default `true`), `prStatusFooterEnabled` (default `true`) | COMPLETE (all 6 added) — NEW |
+| 16 | HIGH | Wrong Default | Fix `autoContinueAtUsageLimit` default: was `-`; officially `true` | COMPLETE (corrected) — NEW |
+| 17 | HIGH | Deprecated Setting | Mark `keybindingFlavor` as DEPRECATED since v2.1.261 — has no effect | COMPLETE (marked as deprecated) — NEW |
+| 18 | HIGH | Missing Env Vars | Add 18 new env vars from v2.1.323–v2.1.334: `CLAUDE_CODE_AUTOMOUNT_ROOTS`, `CLAUDE_CODE_DISABLE_1M_CONTEXT` (note added), `CLAUDE_CODE_DISABLE_AGENT_PROGRESS_SUMMARIES`, `CLAUDE_CODE_RESUME_HINT_COMMAND`, `CLAUDE_CODE_EXPERIMENTAL_CODE_MODE`, `OTEL_RESOURCE_INCLUDE_HOST`, `CLAUDE_CODE_GATEWAY_HINT_HEADERS`, `CLAUDE_CODE_DISABLE_PROXY_SCHEME_REPAIR`, `CLAUDE_CODE_DISABLE_SHELL_HEAD_START`, `CLAUDE_CODE_FULL_SIGN_IN_LINK`, `CLAUDE_CODE_DISABLE_RESPONSE_COMPRESSION`, `CLAUDE_CODE_DISABLE_SHIP`, `VERTEX_REGION_CLAUDE_5_5_SONNET` (version noted), `CLAUDE_CODE_DISABLE_DEFERRED_TOOL_RESUME`, `CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS` (version noted), `CLAUDE_CODE_DISABLE_POWERSHELL_PARSER_OVERLAP`, `CLAUDE_CODE_STOP_HOOK_BLOCK_CAP` (version noted), `CLAUDE_CODE_DISABLE_REPLAYED_THINKING_PROBE` | COMPLETE (all added) — NEW |
+| 19 | HIGH | Wrong Default | Fix `CLAUDE_CODE_IDLE_COMPACT_MIN_TOKENS` default: was `0`; officially `200000` | COMPLETE (corrected) — NEW |
+| 20 | MED | Wrong Description | Fix `CLAUDE_CODE_AUTO_MODE_MODEL`: not "headless/CI model override" — it's the auto-mode classifier model | COMPLETE (corrected) — NEW |
+| 21 | MED | Wrong Description | Fix `CLAUDE_CODE_AUTO_MODE_SERVER`: not "endpoint URL for CI"; `0` = use local classifier (v2.1.319) | COMPLETE (corrected) — NEW |
+| 22 | MED | Quick Reference | Add `autoAllowBashIfSandboxed: true` to sandbox block in Quick Reference to reflect opt-in behavior | COMPLETE (added) — NEW |
