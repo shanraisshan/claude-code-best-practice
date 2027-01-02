@@ -267,7 +267,7 @@ def log_hook_data(hook_data):
 
         log_path = logs_dir / "hooks-log.jsonl"
         with open(log_path, "a", encoding="utf-8") as log_file:
-            log_file.write(json.dumps(log_entry, ensure_ascii=False, indent=2) + "\n")
+            log_file.write(json.dumps(log_entry, ensure_ascii=False) + "\n")
     except Exception as e:
         print(f"Failed to log hook_data: {e}", file=sys.stderr)
 
