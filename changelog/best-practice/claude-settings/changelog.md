@@ -1360,3 +1360,28 @@
 | 28 | MED | Useful Commands | Fix `--doctor` → `claude doctor`/`/doctor` (was listed as a CLI flag, not a command) | COMPLETE (corrected) — NEW |
 | 29 | MED | Useful Commands | Fix Ultracode: v2.1.284 enables parallel multi-agent workflow (not extended thinking) | COMPLETE (updated) — NEW |
 | 30 | MED | Wrong Scope | Fix `forceLoginMethod`/`forceLoginGatewayUrl` scope to Managed only | COMPLETE (corrected) — NEW |
+
+---
+
+## [2026-12-31 10:38 AM PKT] Claude Code v2.1.358
+
+| # | Priority | Type | Action | Status |
+|---|----------|------|--------|--------|
+| 1 | HIGH | Security / Permission Syntax | `Write(path)`, `NotebookEdit(path)`, `Glob(path)`, `Grep(path)` rules never match in allow, ask **or deny** lists (report claimed deny/ask work). Rewrote both table rows and the note; use `Edit(path)`/`Read(path)` | COMPLETE (confirmed on official permissions page; deny/ask claim from v2.1.210 note was wrong) — NEW |
+| 2 | HIGH | Permission Syntax | Add MCP parameter rules `mcp__server__tool(param:value)` (deny/ask only, v2.1.352+) | COMPLETE (row added, confirmed on official permissions page) — NEW |
+| 3 | HIGH | Changed Default | `sandbox.autoAllowBashIfSandboxed` default `true` → `false` (v2.1.324/325) | COMPLETE (default and description fixed) — NEW |
+| 4 | HIGH | Model Config | `opus`/`sonnet` aliases now Opus 5.6 / Sonnet 5.6 (v2.1.354); `[1m]` aliases no effect on native-1M models | COMPLETE (alias table updated) — NEW |
+| 5 | HIGH | New Settings | Add `sandbox.credentials.preset`, `sandbox.allowNewRepositories`, `sandbox.filesystem.ask`, `sandbox.ripgrep`, `managedSourcesBehavior`; annotate changelog-only `sandbox.network.allowLocalPorts` | COMPLETE (rows added; allowLocalPorts annotated type-unverified per Rule 8A) — NEW |
+| 6 | HIGH | Wrong Descriptions | Fix `policyHelper` timeout, `switchModelsOnFlag`, `autoContinueAtUsageLimit` default, `allowClaudeInChromeWithManagedMcp`, `allowedProviders` values, `availableModelsMatch`/`deniedModels` matching, `awsPairs`, `sigv4`, `maskDuplicates`, `excludedCommands` exact-match | COMPLETE (descriptions corrected) — NEW |
+| 7 | HIGH | Deprecated/Removed | `subagentStatusLine` (removed v2.1.323), `feedbackDrafts` (removed Dec 7 2026), `keybindingFlavor` (no effect), `advisorModel` (deprecated, off Jan 2027) | COMPLETE (marked removed/deprecated; rows kept for lookup) — NEW |
+| 8 | MED | Annotation | `sandbox.ignoreViolations` is now on the official settings page — dropped "unverified" annotation | COMPLETE (annotation updated; closes long-running suspect key) — RESOLVED |
+| 9 | MED | New Global Config | Add `copyFullResponse`, `copyOnSelect`, `defaultToAgentsView`, `prStatusFooterEnabled`, `showNotificationPreviews`, `claudeInChromeDefaultEnabled` to `~/.claude.json` table | COMPLETE (rows added; `leftArrowOpensAgents` not added — single-source claim) — NEW |
+| 10 | MED | Env Variables | Add 12 new env vars (v2.1.285–354) and fix `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` default (20 → 64, refuses rather than queues) | COMPLETE (added/fixed; remaining ~107 missing vars deferred, see #14) — NEW |
+| 11 | MED | Example | Quick Reference: remove deprecated `advisorModel`, remove `effortLevel` that conflicted with `CLAUDE_CODE_EFFORT_LEVEL`, use wildcard `excludedCommands` | COMPLETE (example updated, all JSON blocks parse) — NEW |
+| 12 | MED | Counts | Update version/count claims (265 settings, 455 env vars, v2.1.358) | COMPLETE (header and sources line updated) — NEW |
+| 13 | MED | New Settings (managed/desktop) | ~20 further managed/desktop-only keys (`inferenceIdpOidc`, `customHeadersHelper`, `enforceAnthropicSignIn`, `gatewayInternalNetworks`, `sshHostAllowlist`, etc.) | ✋ ON HOLD (unattended run; types/defaults not read from the 500K-char settings reference, only index rows — needs a human pass against the full reference) — NEW |
+| 14 | MED | Env Variables | ~107 remaining official env vars missing and ~35 description value-type errors (e.g. `CLAUDE_CODE_AUTO_MODE_SERVER` is a toggle, not a URL) | ✋ ON HOLD (agent descriptions truncated to ~300 chars; bulk rewrite risks inaccuracies — apply per category in a follow-up) — NEW |
+| 15 | MED | Hierarchy / Display | Hierarchy cross-source list incomplete; `managedSourcesBehavior: "merge"` caveat; status-line `prompt_cache.*` field names wrong; `pr.kind`, `review_state` values; model effort defaults inconsistent (L641 vs L679) | ✋ ON HOLD (needs full statusline/model-config page read; not fetched this run) — NEW |
+| 16 | LOW | Cross-file | CLAUDE.md hooks list names 30 of 33/35 events; `claude-cli-startup-flags.md` duplicates 8 vars | ✋ ON HOLD (out of scope: hooks excluded from this workflow; CLAUDE.md not edited by an unattended routine) — NEW |
+| 17 | LOW | Unverified keys | Remove/annotate `thinkingBudgetTokens`, `dynamicWorkflowSize`, `MCP(server:tool)` (absent from docs, schema, changelog) | ✋ ON HOLD (report already annotates them "unverified"; removal deferred to human review per Rule 10B) — NEW |
+| 18 | LOW | Reversal | Prior entries marked `axScreenReader` scope (2026-10-13) and `CLAUDE_CODE_SUBAGENT_MODEL` version (2.1.238 vs 2.1.251) COMPLETE; research agent says docs now differ | ✋ ON HOLD (single-agent claim, not independently verified) — NEW |
