@@ -1360,3 +1360,28 @@
 | 28 | MED | Useful Commands | Fix `--doctor` → `claude doctor`/`/doctor` (was listed as a CLI flag, not a command) | COMPLETE (corrected) — NEW |
 | 29 | MED | Useful Commands | Fix Ultracode: v2.1.284 enables parallel multi-agent workflow (not extended thinking) | COMPLETE (updated) — NEW |
 | 30 | MED | Wrong Scope | Fix `forceLoginMethod`/`forceLoginGatewayUrl` scope to Managed only | COMPLETE (corrected) — NEW |
+
+---
+
+## [2026-12-20 10:36 AM PKT] Claude Code v2.1.353
+
+| # | Priority | Type | Action | Status |
+|---|----------|------|--------|--------|
+| 1 | HIGH | Version Metadata | Update version badge v2.1.322 → v2.1.353; header counts to "264+ settings / 370+ documented env vars" (official settings-reference lists 264 keys; report has 371 env rows); Sources count "249+" → "264+" | COMPLETE (badge, header and Sources updated) — NEW |
+| 2 | HIGH | Wrong Permission Semantics | Fix `xargs` note: v2.1.347 breaking change — `xargs` is no longer stripped before rule matching, so `Bash(rm *)`/`Bash(sed *)` do not cover `xargs` invocations | COMPLETE (note corrected) — NEW |
+| 3 | HIGH | Removed Setting | `subagentStatusLine` removed in v2.1.323 (changelog; absent from official reference); `feedbackDrafts` removed Dec 7, 2026 (official reference) | COMPLETE (both rows marked removed) — NEW |
+| 4 | HIGH | Deprecated Setting | `disableArtifact` (deprecated, use `enableArtifact`), `keybindingFlavor` (deprecated, no effect), `advisorModel` (deprecated, off January 2027) | COMPLETE (rows annotated deprecated) — NEW |
+| 5 | HIGH | Missing Settings | Add 9 General settings confirmed on official reference: `customHeadersHelper`, `inferenceIdpOidc`, `enforceAnthropicSignIn`, `enableWorkflows`, `isolatePeerMachines`, `precomputeCompactionEnabled`, `terminalTitleFromRename`, `managedSourcesBehavior`, `sshHostCommands` | COMPLETE (all 9 added to General Settings) — NEW |
+| 6 | HIGH | Missing Settings | Add `sandbox.credentials.preset` (v2.1.341) and `sandbox.allowNewRepositories` (v2.1.346) to Sandbox table | COMPLETE (both added) — NEW |
+| 7 | HIGH | Missing Settings | Add `disableDirectMcpSkills` (MCP, managed, v2.1.347) and `showNotificationPreviews` (Global config, v2.1.348) | COMPLETE (both added) — NEW |
+| 8 | HIGH | Wrong Description | `bashOutputMaxChars` default was `-`; official: unset → 30,000 chars inline, clamped 4000–128000 | COMPLETE (default corrected) — NEW |
+| 9 | HIGH | Wrong Description | `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` default 20 → 64 (32 on ≤4 GB RAM) as of v2.1.349 | COMPLETE (corrected) — NEW |
+| 10 | HIGH | Model Aliases | Fix `sonnet`/`opus` provider mapping (Sonnet 5.5 on Google Cloud/Agent Platform/Foundry, Sonnet 5 on Mantle, 4.6 on Claude Platform on AWS; Opus 5.5 on all providers incl. Foundry) | COMPLETE (aliases corrected) — NEW |
+| 11 | MED | Changelog-only Keys | `sandbox.allowManagedExcludedCommandsOnly` (v2.1.345) and `pluginRedirects` (v2.1.352) not on official reference page | COMPLETE (added, annotated changelog-only per Rule 8A) — NEW |
+| 12 | MED | Quick Reference | Remove deprecated `advisorModel`; replace ignored user-level `effortLevel` with `modelSettings` per-model entry; JSON re-validated | COMPLETE (example fixed, JSON parses) — NEW |
+| 13 | MED | Missing Settings | Remaining official keys absent from report: `lockedEffortLevel`, `allowedAdminConsoleOrgUUIDs`, `disableWindowsBashCommandSplit`, `allowNestedModelAccessUnderForceLogin`, `attributionProject(Policy)`, `gatewayInternalNetworks`, `sandbox.ripgrep`, `worktree.location`, several Global config keys (`copyOnSelect`, `copyFullResponse`, etc.) | ON HOLD (needs per-key type/default extraction from official reference; deferred to next run) — NEW |
+| 14 | MED | Env Var Completeness | ~110 vars on official env-vars page missing from report (incl. v2.1.323–353 additions such as `CLAUDE_CODE_WEB_SEARCH_MODEL`, `OTEL_LOG_TOOL_NAMES`, `CLAUDE_CODE_IMAGE_THUMBNAILS`); 35 report vars not in official tables | ON HOLD (large batch; deferred, 1 run) — NEW |
+| 15 | MED | Ownership Boundary | `claude-cli-startup-flags.md` line 207 says its vars cannot be set via `settings.json`, but 7 of its rows are also in this report (Rule 5B) | ON HOLD (needs decision on which file owns them) — NEW |
+| 16 | LOW | Hierarchy Details | Add per-key env-var precedence, managed-exceptions table, `managedSourcesBehavior` composition note, v2.1.353 user-over-project wins for `disableAllHooks`/`disableSkillShellExecution` | ON HOLD (deferred) — NEW |
+| 17 | LOW | CLAUDE.md Sync | CLAUDE.md hook list says "33 events" but names 29; official hooks page lists 35 (adds PostToolUseFailure, Interrupt, PreSkillShellCommand, PreModelSwitch, PostModelSwitch) | ON HOLD (CLAUDE.md edits out of scope for this unattended run; hooks owned by claude-code-hooks repo) — NEW |
+| 18 | LOW | Hyperlinks | GitHub links (CHANGELOG, feiskyer, claude-code-hooks) return 403 through the run proxy; all code.claude.com/schemastore links return 200; local/anchor links OK | INVALID (proxy restriction, not broken links) — NEW |
