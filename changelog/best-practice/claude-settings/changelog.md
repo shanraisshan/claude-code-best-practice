@@ -1360,3 +1360,24 @@
 | 28 | MED | Useful Commands | Fix `--doctor` → `claude doctor`/`/doctor` (was listed as a CLI flag, not a command) | COMPLETE (corrected) — NEW |
 | 29 | MED | Useful Commands | Fix Ultracode: v2.1.284 enables parallel multi-agent workflow (not extended thinking) | COMPLETE (updated) — NEW |
 | 30 | MED | Wrong Scope | Fix `forceLoginMethod`/`forceLoginGatewayUrl` scope to Managed only | COMPLETE (corrected) — NEW |
+
+---
+
+## [2026-12-01 10:50 AM PKT] Claude Code v2.1.333
+
+| # | Priority | Type | Action | Status |
+|---|----------|------|--------|--------|
+| 1 | HIGH | Missing Settings | Add `enforceAnthropicSignIn` (boolean, Managed only, v2.1.329+) to Managed Policy Keys table | ✅ COMPLETE (added to managed policy keys table) — NEW |
+| 2 | HIGH | Wrong Default | Fix `sandbox.autoAllowBashIfSandboxed` default: `true` → `false` (changed in v2.1.325); update description to note pre-v2.1.325 behavior | ✅ COMPLETE (default corrected, description updated) — NEW |
+| 3 | HIGH | Wrong Description | Fix `advisorModel`: Fable is now a valid value; remove stale "v2.1.210+: Setting 'fable' no longer attaches an advisor" caveat | ✅ COMPLETE (description corrected) — NEW |
+| 4 | HIGH | Wrong Description | Fix `sonnet` model alias: add Sonnet 5.5 on Agent Platform, Foundry, and Anthropic-managed Google Cloud (v2.1.332); fix Sonnet 4.6 on Platform on AWS note | ✅ COMPLETE (alias table updated) — NEW |
+| 5 | HIGH | Wrong Description | Fix `opus` model alias: Opus 5.5 on all providers including Foundry as of v2.1.332 | ✅ COMPLETE (alias table updated) — NEW |
+| 6 | HIGH | Missing Settings | Add `attributionProject` (string, v2.1.327) billing group key to Attribution section | ✅ COMPLETE (added to attribution section) — NEW |
+| 7 | HIGH | Stale Annotation | Remove `sandbox.ignoreViolations` "(in JSON schema, not on official settings page)" caveat — now officially documented | ✅ COMPLETE (annotation removed) — NEW |
+| 8 | HIGH | Wrong Description | Fix `extraKnownMarketplaces`: document auto-update default change (v2.1.331) — managed-settings marketplaces auto-update by default | ✅ COMPLETE (description updated) — NEW |
+| 9 | HIGH | Missing Env Vars | Add 16 new env vars from v2.1.323–v2.1.333: `CLAUDE_CODE_DISABLE_AGENT_PROGRESS_SUMMARIES`, `CLAUDE_CODE_RESUME_HINT_COMMAND`, `CLAUDE_CODE_AUTOMOUNT_ROOTS`, `OTEL_RESOURCE_INCLUDE_HOST`, `CLAUDE_CODE_DISABLE_PROXY_SCHEME_REPAIR`, `CLAUDE_CODE_DISABLE_SHELL_HEAD_START`, `CLAUDE_CODE_DISABLE_DEFERRED_TOOL_RESUME`, `CLAUDE_RUNNER_SESSION_UUID`, `CLAUDE_CODE_REMOTE_SESSION_UUID`, `CLAUDE_CODE_FULL_SIGN_IN_LINK`, `CLAUDE_CODE_DISABLE_RESPONSE_COMPRESSION`, `CLAUDE_CODE_DISABLE_SHIP`, `CLAUDE_GATEWAY_IDP_CONNECT_BY_HOSTNAME`, `CLOUD_ML_REGION`, `GCE_METADATA_HOST`, `CLAUDE_CODE_DISABLE_POWERSHELL_PARSER_OVERLAP` | ✅ COMPLETE (all 16 added) — NEW |
+| 10 | HIGH | Deprecated Setting | Mark `disableArtifact` as deprecated in Display Settings table | ✅ COMPLETE (marked deprecated) — NEW |
+| 11 | MED | Deprecated Setting | Mark `keybindingFlavor` as deprecated since v2.1.261 | ✅ COMPLETE (marked deprecated) — NEW |
+| 12 | MED | Removed Setting | Mark `subagentStatusLine` as removed in v2.1.323 | ✅ COMPLETE (marked removed) — NEW |
+| 13 | MED | Version Note | Add `(v2.1.332)` to `disableAutoMode` row | ✅ COMPLETE (version note added) — NEW |
+| 14 | LOW | Header Counts | Update header from "249+ settings and 403+ env vars" to "251+ settings and 419+ env vars" | ✅ COMPLETE (header updated) — NEW |
