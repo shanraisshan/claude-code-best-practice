@@ -1360,3 +1360,31 @@
 | 28 | MED | Useful Commands | Fix `--doctor` → `claude doctor`/`/doctor` (was listed as a CLI flag, not a command) | COMPLETE (corrected) — NEW |
 | 29 | MED | Useful Commands | Fix Ultracode: v2.1.284 enables parallel multi-agent workflow (not extended thinking) | COMPLETE (updated) — NEW |
 | 30 | MED | Wrong Scope | Fix `forceLoginMethod`/`forceLoginGatewayUrl` scope to Managed only | COMPLETE (corrected) — NEW |
+
+---
+
+## [2027-01-01 10:36 AM PKT] Claude Code v2.1.358
+
+| # | Priority | Type | Action | Status |
+|---|----------|------|--------|--------|
+| 1 | HIGH | Version Metadata | Update version v2.1.322 → v2.1.358; header counts to 265+ settings / 455+ env vars (official index: 265 rows, env-vars: 455; report table currently holds ~371 env rows) | COMPLETE (header and badge updated; env table still ~84 rows short — see #18) — NEW |
+| 2 | HIGH | Security Fix | `Write(path)`/`NotebookEdit(path)`/`Glob(path)`/`Grep(path)` rules never match in ANY list (allow/ask/deny), not only allow. Report claimed deny/ask still work. Confirmed on official permissions page | COMPLETE (rows and note rewritten; use `Edit(path)`/`Read(path)`) — NEW |
+| 3 | HIGH | Wrong Default | `sandbox.autoAllowBashIfSandboxed` default is `false` (changed v2.1.324; no longer approves in auto mode from v2.1.345). Two agents agree | COMPLETE (default and note corrected) — NEW |
+| 4 | HIGH | Model Update | `opus`/`sonnet` aliases now Opus 5.6 / Sonnet 5.6 (v2.1.354); added Sonnet 5.6 thinking breaking-change note; `[1m]` aliases no-op on native-1M models. Two agents agree | COMPLETE (alias rows updated) — NEW |
+| 5 | HIGH | Deprecated Setting | `advisorModel` deprecated, turns off Jan 2027; add `CLAUDE_CODE_ENABLE_DEPRECATED_ADVISOR` env var; remove `advisorModel` from Quick Reference. Confirmed on settings-reference and env-vars pages | COMPLETE (deprecation noted, env var added, example fixed) — NEW |
+| 6 | HIGH | Removed Setting | `feedbackDrafts` removed Dec 7, 2026. Confirmed on settings-reference index | COMPLETE (row marked removed) — NEW |
+| 7 | HIGH | Deprecated Setting | `keybindingFlavor` deprecated, no effect (v2.1.261); `disableArtifact` deprecated in favour of `enableArtifact: false`. Confirmed on settings-reference index | COMPLETE (both rows updated) — NEW |
+| 8 | HIGH | Missing Settings | Add `sandbox.allowNewRepositories` (v2.1.346), `sandbox.filesystem.ask` (v2.1.354), `sandbox.credentials.preset` (v2.1.341). Confirmed on settings-reference index | COMPLETE (3 rows added to Sandbox table) — NEW |
+| 9 | HIGH | Wrong Example | Quick Reference allowed `WebFetch(domain:*)`, which also opens sandbox network to any host not refused by sandbox settings; changed to bare `WebFetch`. Confirmed on official permissions page | COMPLETE (example fixed; Quick Reference JSON re-validated) — NEW |
+| 10 | MED | Env Var | `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` default 64 (32 at ≤4 GB), excess spawns refused not queued (v2.1.349). Confirmed on env-vars page | COMPLETE (row updated) — NEW |
+| 11 | MED | Changed Behavior | `autoContinueAtUsageLimit` scope user or managed (index). Agent also reports default `true`; not visible on index page | COMPLETE (scope added; default left unstated pending official confirmation) — NEW |
+| 12 | MED | Unverified Keys | `thinkingBudgetTokens` and `dynamicWorkflowSize` absent from settings-reference index, JSON schema and changelog (ON HOLD well past 5 runs, Rule 10B) | COMPLETE (both rows removed per Rule 10B) — RECURRING (first seen: 2026-07-31 / 2026-08-02) |
+| 13 | MED | Removed Setting | `subagentStatusLine` removed in v2.1.323 (changelog); absent from index | COMPLETE (row removed) — NEW |
+| 14 | MED | Stale Annotation | `sandbox.ignoreViolations` is now on the official settings page; dropped 'not on official page' caveat | COMPLETE (annotation removed) — RESOLVED |
+| 15 | MED | Changed Behavior | `excludedCommands` examples (`["git","docker"]`) reportedly exact-match only; needs `"docker *"` form. Not confirmed on an official page this run | ON HOLD (single-agent claim; sandbox page not fetched in full — verify next run) |
+| 16 | MED | Missing Settings | `pluginRedirects` (managed, v2.1.352) and `sandbox.network.allowLocalPorts` (v2.1.352) are changelog-only — absent from settings-reference index (index has `allowLocalBinding`). Rule 8A: not added as documented keys | ON HOLD (changelog-only; add once on official index) |
+| 17 | MED | Missing Settings | ~25 further official index keys absent from report (e.g. `managedSourcesBehavior`, `sandbox.ripgrep`, `customHeadersHelper`, `enforceAnthropicSignIn`, `inferenceIdpOidc`, `gatewayInternalNetworks`, `attributionProject(Policy)`, `worktree.location`, 7 `~/.claude.json` keys) plus many wrong Global/Display/Status-line/MCP/plugin descriptions reported by the dedicated agent | ON HOLD (report volume exceeds unattended single-run scope; agent findings retained in PR body for follow-up) |
+| 18 | MED | Env Vars | ~119 official env vars missing and ~40 env descriptions wrong/inverted (e.g. `CLAUDE_CODE_AUTO_MODE_MODEL`, `MCP_CONNECTION_NONBLOCKING`, `CLAUDE_CODE_DISABLE_NESTED_SESSION_ID`); 6 report vars have no official trace; `CLAUDE_CODE_PROJECT_DIR_NAME` violates Rule 5B ownership. Env-vars page could only be partially re-verified this run | ON HOLD (needs full env-vars page read; next run should fix descriptions before adding) |
+| 19 | MED | Hierarchy | Managed tier: `managedSourcesBehavior: "merge"`, extended all-admin-source key list, login keys precedence, 14-row stricter-value-wins exceptions table | ON HOLD (single-agent finding; verify against settings page next run) |
+| 20 | LOW | Hyperlinks | Phase 2.7: all code.claude.com/platform.claude.com/schemastore links 200; local links and 13 anchors OK. GitHub (3) returned 403 and RFC 9728 was proxy-blocked from this environment — unverified, not broken | COMPLETE (no broken links found) |
+| 21 | LOW | Hooks Count | Official hooks page lists 35 events (report says 33; CLAUDE.md lists 30). Hooks are owned by claude-code-hooks repo | ON HOLD (out of scope for this workflow; CLAUDE.md sync noted under Rule 7A) |
