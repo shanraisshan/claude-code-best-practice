@@ -27,9 +27,7 @@ name: weather-agent
 description: Use this agent PROACTIVELY when you need to fetch weather data for
   Dubai, UAE. This agent fetches real-time temperature from Open-Meteo
   using its preloaded weather-fetcher skill.
-allowedTools:
-  - "Read"
-  - "Skill"
+tools: Read, Skill, WebFetch
 model: sonnet
 color: green
 maxTurns: 5
