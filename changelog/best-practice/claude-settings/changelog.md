@@ -1360,3 +1360,32 @@
 | 28 | MED | Useful Commands | Fix `--doctor` → `claude doctor`/`/doctor` (was listed as a CLI flag, not a command) | COMPLETE (corrected) — NEW |
 | 29 | MED | Useful Commands | Fix Ultracode: v2.1.284 enables parallel multi-agent workflow (not extended thinking) | COMPLETE (updated) — NEW |
 | 30 | MED | Wrong Scope | Fix `forceLoginMethod`/`forceLoginGatewayUrl` scope to Managed only | COMPLETE (corrected) — NEW |
+
+---
+
+## [2026-12-05 10:42 AM PKT] Claude Code v2.1.337
+
+| # | Priority | Type | Action | Status |
+|---|----------|------|--------|--------|
+| 1 | HIGH | Security Default | Fix `sandbox.autoAllowBashIfSandboxed` default: was `true`, officially `false` since v2.1.324. Security-relevant — bash now prompts even inside the sandbox unless explicitly opted in | COMPLETE (corrected to false) — NEW |
+| 2 | HIGH | Wrong Semantics | Fix Write/Glob/Grep permission rule claim: report said these "continue to work as expected" in deny/ask rules; officially Claude Code never matches Write/NotebookEdit/Glob against any rule type (allow, deny, or ask) — use Edit/Read instead | COMPLETE (corrected) — NEW |
+| 3 | HIGH | Missing Settings | Add `allowedAdminConsoleOrgUUIDs` (Managed, v2.1.336) and `disableWindowsBashCommandSplit` (Managed, v2.1.335) to Managed-only policy table | COMPLETE (added) — NEW |
+| 4 | HIGH | Missing Settings | Add `managedSourcesBehavior` to Managed-only policy table (string, "first-wins"/"merge", v2.1.337+) | COMPLETE (added) — NEW |
+| 5 | HIGH | Wrong Description | Fix Settings Hierarchy line: "Only one managed source wins... sources do not merge across tiers" is outdated — `managedSourcesBehavior: "merge"` now composes every admin source | COMPLETE (updated) — NEW |
+| 6 | HIGH | Missing Settings | Add missing managed-only settings: `enforceAnthropicSignIn`, `gatewayInternalNetworks`, `attributionProjectPolicy`, `disableDesktopLocalSessions`, `disableRemotePreviewScripts`, `disableDirectMcpSkills`, `sshHostAllowlist` | COMPLETE (added) — NEW |
+| 7 | HIGH | Missing Settings | Add missing general settings: `attributionProject`, `isolatePeerMachines`, `enableWorkflows`, `skipAutoPermissionPrompt`, `terminalTitleFromRename`, `sshHostCommands` | COMPLETE (added) — NEW |
+| 8 | HIGH | Missing Settings | Add `sandbox.ripgrep` (user or managed, object {command, args?}) to Sandbox section | COMPLETE (added) — NEW |
+| 9 | HIGH | Wrong Description | Fix `policyHelper.timeoutMs`: was "omit or 0 for no timeout"; officially minimum 1000, default 10000; `0` invalid; path must be absolute and normalized; Windows must end in .exe | COMPLETE (corrected) — NEW |
+| 10 | HIGH | Version Metadata | Update badge v2.1.322 → v2.1.337; header "249+ settings / 403+ env vars" → "255+ settings / 432+ env vars" | COMPLETE (updated) — NEW |
+| 11 | HIGH | Model Aliases | Fix model alias table: sonnet now Sonnet 5.5 on Agent Platform/Foundry/Google Cloud (v2.1.332+); opus now Opus 5.5 everywhere including Foundry (v2.1.332+) | COMPLETE (corrected) — NEW |
+| 12 | HIGH | Missing Env Vars | Add 12 new env vars: `CLAUDE_CODE_AUTOMOUNT_ROOTS` (v2.1.323), `CLAUDE_CODE_DISABLE_PROXY_SCHEME_REPAIR` (v2.1.327), `CLAUDE_CODE_DISABLE_SHELL_HEAD_START` (v2.1.327), `CLAUDE_CODE_DISABLE_DEFERRED_TOOL_RESUME` (v2.1.328), `CLAUDE_CODE_FULL_SIGN_IN_LINK` (v2.1.330), `CLAUDE_CODE_DISABLE_RESPONSE_COMPRESSION` (v2.1.331), `CLAUDE_GATEWAY_IDP_CONNECT_BY_HOSTNAME` (v2.1.331), `CLAUDE_CODE_DISABLE_REPLAYED_THINKING_PROBE` (v2.1.334), `CLAUDE_CODE_RETRY_WATCHDOG_MAX_SUBAGENT_MODEL_LIMIT_WAIT_MS` (v2.1.336), `BASH_DEFAULT_BACKGROUND_TIMEOUT_MS` (v2.1.336), `CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR` (v2.1.337), `CLAUDE_CODE_DISABLE_POWERSHELL_PARSER_OVERLAP` (v2.1.333) | COMPLETE (all 12 added) — NEW |
+| 13 | HIGH | Missing MCP Setting | Add `disableDirectMcpSkills` to MCP section; update `allowedMcpServers` note (v2.1.337 exception for Artifacts server); update `deniedMcpServers` notes (v2.1.328 pre-init blocking, v2.1.330 org-level override) | COMPLETE (updated) — NEW |
+| 14 | HIGH | Sandbox Accuracy | Fix `sandbox.credentials.awsPairs` type: was "object", officially "array of {accessKeyIdVar, secretAccessKeyVar, sessionTokenVar?}"; fix `sandbox.credentials.sigv4` to include required fields (region, service) | COMPLETE (corrected) — NEW |
+| 15 | HIGH | Missing Setting | Fix `sandbox.ignoreViolations`: remove "not on official settings page — unverified" note — now officially documented | COMPLETE (annotation removed) — NEW |
+| 16 | MED | Hierarchy Update | Add Enterprise Admin Console delivery channel (v2.1.330+) to Managed settings delivery methods | COMPLETE (added) — NEW |
+| 17 | MED | Wrong Defaults | Fix `autoContinueAtUsageLimit` default: was "-", officially `true` | COMPLETE (corrected) — NEW |
+| 18 | MED | Missing Global Config | Add 6 missing Global Config (~/.claude.json) keys: `claudeInChromeDefaultEnabled`, `copyFullResponse` (default false), `copyOnSelect` (default true), `defaultToAgentsView` (default false), `leftArrowOpensAgents` (default true), `prStatusFooterEnabled` (default true) | COMPLETE (added) — NEW |
+| 19 | MED | Wrong Scope | Fix `allowClaudeInChromeWithManagedMcp` Scope column: was "false", should be "Managed (device sources only)" | COMPLETE (corrected) — NEW |
+| 20 | MED | Model Effort | Update effort level table: add explicit note that Opus 5.5, Sonnet 5.5, Haiku 5.5 all support xhigh | COMPLETE (updated) — NEW |
+| 21 | MED | Deprecated Settings | Mark `keybindingFlavor` as deprecated (since v2.1.261, no effect); mark `CLAUDE_CODE_ENABLE_AUTO_MODE` as no-op (since v2.1.207) | COMPLETE (marked deprecated/no-op) — NEW |
+| 22 | MED | Unverified Settings | `thinkingBudgetTokens`, `dynamicWorkflowSize`, `skippedMarketplaces`, `skippedPlugins`, `subagentStatusLine` — keep existing unverified annotations | ON HOLD (keeping with unverified annotation — removal needs user decision) |
