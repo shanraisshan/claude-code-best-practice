@@ -1360,3 +1360,34 @@
 | 28 | MED | Useful Commands | Fix `--doctor` → `claude doctor`/`/doctor` (was listed as a CLI flag, not a command) | COMPLETE (corrected) — NEW |
 | 29 | MED | Useful Commands | Fix Ultracode: v2.1.284 enables parallel multi-agent workflow (not extended thinking) | COMPLETE (updated) — NEW |
 | 30 | MED | Wrong Scope | Fix `forceLoginMethod`/`forceLoginGatewayUrl` scope to Managed only | COMPLETE (corrected) — NEW |
+
+---
+
+## [2026-12-26 10:38 AM PKT] Claude Code v2.1.358
+
+| # | Priority | Type | Action | Status |
+|---|----------|------|--------|--------|
+| 1 | HIGH | Version Metadata | Update badge v2.1.322 → v2.1.358; header counts → 265+ settings / 460+ env vars; Sources count | COMPLETE (all updated) — NEW |
+| 2 | HIGH | Wrong Permission Semantics | `Write(path)`/`NotebookEdit(path)`/`Glob(path)` are never matched in allow, ask, OR deny rules (report claimed deny/ask worked); only `Edit`/`Read` path rules are consulted | COMPLETE (table rows and v2.1.210 note rewritten) — NEW |
+| 3 | HIGH | Wrong Default | `sandbox.autoAllowBashIfSandboxed` default `true` → `false` (changed v2.1.324) | COMPLETE (corrected) — NEW |
+| 4 | HIGH | Wrong Example | `sandbox.excludedCommands` bare names match only no-argument commands; use `"git *"` etc. (description + both example blocks) | COMPLETE (corrected) — NEW |
+| 5 | HIGH | Model Aliases | `opus` = Opus 5.6, `sonnet` = Sonnet 5.6 as of v2.1.354 (report said 5.5 / 4.x) | COMPLETE (updated) — NEW |
+| 6 | HIGH | Deprecated Setting | `advisorModel` deprecated (off January 2027); removed from Quick Reference | COMPLETE (annotated, example fixed) — NEW |
+| 7 | HIGH | Removed Setting | `feedbackDrafts` removed Dec 7, 2026 (with `CLAUDE_CODE_SEND_FEEDBACK`) | COMPLETE (annotated as removed) — NEW |
+| 8 | HIGH | Deprecated Setting | `disableArtifact` deprecated in favor of `enableArtifact: false` | COMPLETE (annotated) — NEW |
+| 9 | HIGH | Missing Settings | Add 21 missing general/managed/desktop keys (`enableWorkflows`, `precomputeCompactionEnabled`, `terminalTitleFromRename`, `isolatePeerMachines`, `attributionProject`, `attributionProjectPolicy`, `disableDirectMcpSkills`, `desktopMcpServersListScope`, `managedSourcesBehavior`, `disableWindowsBashCommandSplit`, `customHeadersHelper`, `allowedAdminConsoleOrgUUIDs`, `enforceAnthropicSignIn`, `gatewayInternalNetworks`, `inferenceIdpOidc`, `allowNestedModelAccessUnderForceLogin`, `disableDesktopLocalSessions`, `disableRemotePreviewScripts`, `sshHostAllowlist`, `sshHostCommands`, `allowMobileSimulatorToolsOutsideSandbox`) — descriptions/scopes taken from official settings-reference index | COMPLETE (added; type/default `-` where official index gives none) — NEW |
+| 10 | HIGH | Missing Settings | Add 7 global-config (`~/.claude.json`) keys: `claudeInChromeDefaultEnabled`, `copyFullResponse`, `copyOnSelect`, `defaultToAgentsView`, `leftArrowOpensAgents`, `prStatusFooterEnabled`, `showNotificationPreviews` | COMPLETE (added) — NEW |
+| 11 | HIGH | Missing Sandbox Keys | Add `sandbox.filesystem.ask`, `sandbox.credentials.preset`, `sandbox.allowNewRepositories`, `sandbox.ripgrep`; fix `credentials.awsPairs` (array), `credentials.sigv4` (object fields), `maskDuplicates` scope, `onExtractNoMatch: error`; `sandbox.ignoreViolations` now official | COMPLETE (added/corrected) — NEW |
+| 12 | HIGH | Missing Env Vars | Add 119 env vars documented on official env-vars page but missing (incl. `VERTEX_REGION_CLAUDE_5_6_*`, `CLAUDE_CODE_WEB_SEARCH_MODEL`, `CLAUDE_CODE_ENABLE_DEPRECATED_ADVISOR`, `CLAUDE_CODE_DIM_BEHIND_DIALOGS`, ...) | COMPLETE (rows copied from official page) — NEW |
+| 13 | HIGH | Wrong Env Var Descriptions | ~47 env var rows (e.g. `CLAUDE_CODE_AUTO_MODE_MODEL`, `CLAUDE_CODE_SUBAGENT_MODEL_FORCE`, `MCP_CONNECTION_NONBLOCKING`, `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS`, `OTEL_METRICS_INCLUDE_*`, `DISABLE_TELEMETRY`) had inverted/invented descriptions or stale defaults; regressions from the v2.1.322 run | COMPLETE (replaced with official row text) — RECURRING (first seen: 2026-11-11) |
+| 14 | MED | Removed Env Vars | `CLAUDE_CODE_MAX_SUBAGENTS_PER_SESSION` (removed v2.1.224) and `TASK_MAX_OUTPUT_LENGTH` (removed v2.1.277) still shown as active | COMPLETE (annotated as removed) — NEW |
+| 15 | MED | Unverified Env Vars | 9 env vars with no trace in env-vars page, schema or changelog (`INIT_PROMPT`, `CLAUDE_CODE_DISABLE_ADMIN_ENV_UNION`, `CLAUDE_CODE_PLAN_MODE_REQUIRED`, ...) | COMPLETE (annotated unverified; removal left to human review per rule 10B) — NEW |
+| 16 | MED | Suspect Keys | `thinkingBudgetTokens`, `dynamicWorkflowSize` not found in settings reference, schema or changelog | ON HOLD (annotated as removal candidates; awaiting human decision to delete) — RECURRING (first seen: 2026-03-05) |
+| 17 | MED | Changed Behavior | `autoContinueAtUsageLimit` default `true`; `desktopSessionCleanupPeriodDays` `0` semantics; `bashOutputMaxChars` clamp 4000–128000; `switchModelsOnFlag` pauses/asks instead of blocking; `workflowSizeGuideline` `"small"` on Pro; `axScreenReader` user/managed only | COMPLETE (descriptions updated) — NEW |
+| 18 | MED | Settings Hierarchy | Managed "cannot be overridden" has an official exceptions table; `managedSourcesBehavior: "merge"` changes cross-tier merging | COMPLETE (notes added) — NEW |
+| 19 | MED | Permission Syntax | `Skill(...)` now documented (removed unverified flag; fixed prefix semantics) | COMPLETE (updated) — NEW |
+| 20 | MED | Quick Reference | Remove `advisorModel`; align `CLAUDE_CODE_EFFORT_LEVEL` env with `effortLevel` (env wins); JSON re-validated | COMPLETE (fixed, JSON parses) — NEW |
+| 21 | MED | Effort Docs | `/effort` per-model saves cite v2.1.251 (was v2.1.243) | COMPLETE (corrected) — NEW |
+| 22 | LOW | Cross-File | Hook events are now 35 per official docs (adds `PostToolUseFailure`, `PreSkillShellCommand`, `Interrupt`, `PreModelSwitch`, `PostModelSwitch`); report redirect text updated; repo CLAUDE.md still says 33 | ON HOLD (CLAUDE.md edit and hook details owned by claude-code-hooks repo; left for human review) |
+| 23 | LOW | Changelog-only Keys | `pluginRedirects` (2.1.352), `permissions.webFetchAllowRulesSkipAsk`, `sandbox.allowManagedExcludedCommandsOnly`, `lockedEffortLevel` appear only in changelog, not on official settings pages | ON HOLD (rule 8A — not confirmed by official settings docs; not added) |
+| 24 | LOW | Deeper Doc Drift | Not applied this run: MCP descriptions (`allowClaudeInChromeWithManagedMcp`, `managedMcpServers`), status line field corrections (`prompt_cache.*`, `pr.kind`, `context_window.*`), permission-mode prose (`plan`, `acceptEdits`, `dontAsk`), Useful Commands wording, plugin setting notes, effort-default lists, `modelPricing` fields | ON HOLD (single-agent findings, not independently verified against official pages in this unattended run; needs manual review) |
