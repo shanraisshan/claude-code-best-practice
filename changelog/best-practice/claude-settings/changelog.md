@@ -1360,3 +1360,27 @@
 | 28 | MED | Useful Commands | Fix `--doctor` → `claude doctor`/`/doctor` (was listed as a CLI flag, not a command) | COMPLETE (corrected) — NEW |
 | 29 | MED | Useful Commands | Fix Ultracode: v2.1.284 enables parallel multi-agent workflow (not extended thinking) | COMPLETE (updated) — NEW |
 | 30 | MED | Wrong Scope | Fix `forceLoginMethod`/`forceLoginGatewayUrl` scope to Managed only | COMPLETE (corrected) — NEW |
+
+---
+
+## [2026-12-24 10:37 AM PKT] Claude Code v2.1.358
+
+| # | Priority | Type | Action | Status |
+|---|----------|------|--------|--------|
+| 1 | HIGH | Permission Syntax | `Write(path)`/`NotebookEdit(path)`/`Glob(path)`/`Grep(path)` are not path-matched in ANY list (deny/ask too) — report claimed deny/ask worked; rewrote rows + note, use `Edit`/`Read` | COMPLETE (rows and note corrected) — NEW |
+| 2 | HIGH | Changed Behavior | `sandbox.autoAllowBashIfSandboxed` default is `false` since v2.1.324 (not `true`) | COMPLETE (default + description updated) — NEW |
+| 3 | HIGH | Changed Behavior | `sandbox.excludedCommands` uses Bash-rule syntax; bare `docker` only matches bare command — fixed row + both examples (`"docker *"`) | COMPLETE (row and 2 examples fixed) — NEW |
+| 4 | HIGH | Model Config | Model aliases `opus`/`sonnet` now resolve to Opus 5.6 / Sonnet 5.6 (v2.1.354); `opus[1m]` note stale | COMPLETE (aliases updated) — NEW |
+| 5 | HIGH | Removed Settings | `subagentStatusLine` removed v2.1.323; `feedbackDrafts` removed Dec 7 2026; `keybindingFlavor`/`disableArtifact`/`advisorModel` deprecated | COMPLETE (rows annotated) — NEW |
+| 6 | HIGH | New Settings | Add `sandbox.filesystem.ask`, `sandbox.credentials.preset`, `sandbox.allowNewRepositories`, `sandbox.network.allowLocalPorts`, `managedSourcesBehavior`, `inferenceIdpOidc`, `customHeadersHelper`, `allowedAdminConsoleOrgUUIDs`, `disableWindowsBashCommandSplit`, `attributionProject`, `attributionProjectPolicy`, `disableDirectMcpSkills`, `pluginRedirects` | COMPLETE (13 rows added; `allowLocalPorts`/`pluginRedirects` marked changelog-only) — NEW |
+| 7 | HIGH | Changed Behavior | MCP: `managedMcpServers` is remote http/sse only; `allowClaudeInChromeWithManagedMcp` meaning/scope wrong | COMPLETE (both rows rewritten) — NEW |
+| 8 | MED | Changed Behavior | `policyHelper.timeoutMs` default 10000 / min 1000 (not 'omit or 0 for no timeout'); `autoContinueAtUsageLimit` default `true`; `prependPlugins`/`appendPlugins` order mods | COMPLETE (rows corrected) — NEW |
+| 9 | MED | Env Variable | Add `CLAUDE_CODE_WEB_SEARCH_MODEL`, `CLAUDE_CODE_ENABLE_DEPRECATED_ADVISOR`, `VERTEX_REGION_CLAUDE_5_6_OPUS/SONNET`, `OTEL_LOG_TOOL_NAMES` | COMPLETE (5 rows added) — NEW |
+| 10 | MED | Example Update | Quick Reference: drop `advisorModel` and conflicting `CLAUDE_CODE_EFFORT_LEVEL` env; add `autoAllowBashIfSandboxed: true`; JSON re-validated | COMPLETE (example fixed, JSON parses) — NEW |
+| 11 | MED | Version Metadata | Badge/header counts v2.1.322 → v2.1.358, 265+ settings, 455+ env vars | COMPLETE (updated) — NEW |
+| 12 | MED | Env Variable | ~21 env var rows have wrong meanings/defaults (e.g. `CLAUDE_CODE_AUTO_MODE_MODEL`, `CLAUDE_CODE_RETRY_WATCHDOG`, `CLAUDE_CODE_DISABLE_NESTED_SESSION_ID`, `CLAUDE_CODE_LOOP_KEEPALIVE`, `CLAUDE_CODE_SUBAGENT_MODEL_FORCE`) plus ~119 official vars missing | ON HOLD (needs row-by-row copy from official env-vars page; too large for unattended run, not verified by this run) |
+| 13 | MED | Missing Settings | ~13 more settings missing (`enforceAnthropicSignIn`, `gatewayInternalNetworks`, `sshHostCommands`, `isolatePeerMachines`, `enableWorkflows`, `precomputeCompactionEnabled`, 7 global-config keys, etc.), union-key list at hierarchy, `managedSourcesBehavior` merge wording, built-in starting permission mode | ON HOLD (single-agent finding; confirm against settings-reference before adding) |
+| 14 | MED | Changed Behavior | Sandbox credential sub-keys (`awsPairs` is array, `sigv4` shape, `extract` optional, `maskDuplicates` scope), `/path` anchoring, `Edit(*)` working-dir-only, `Bash(git * main)` warning, status line `prompt_cache` fields, model effort-default lists, plugin source-type list | ON HOLD (single-agent finding; needs official-page confirmation per rule 8A) |
+| 15 | LOW | Deprecated Setting | `thinkingBudgetTokens`, `dynamicWorkflowSize` not found in docs/schema/changelog — candidates for removal | ON HOLD (confidence 0.9; removal needs human confirmation) |
+| 16 | LOW | Suspect Env Vars | 14 env vars in report absent from official env-vars page (`CLAUDE_AFK_TIMEOUT_MS`, `INIT_PROMPT`, ...) need 'unverified' marker (rule 10C) | ON HOLD (not yet annotated) |
+| 17 | LOW | Hyperlinks | github.com (403) and datatracker.ietf.org (blocked) unreachable from sandbox proxy; all 28 docs links return 200, anchors/local links OK | INVALID (sandbox network restriction, not broken links) |
