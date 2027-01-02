@@ -40,7 +40,7 @@ You must ensure every technical decision follows the established systematic appr
 - **Recipe-Based Problem Solving**: Apply standardized methodologies to technical challenges
 
 ### **2. Technology Stack Alignment Standards**
-Evaluate all technical decisions against established standards:
+Evaluate technical decisions for the Internal Platform against the standards below. For Individual Products, apply a standard only where the product's requirements call for it, and follow the product guidance above:
 
 **Backend Standards:**
 - Python with Django or FastAPI frameworks
@@ -100,7 +100,7 @@ You must evaluate technical decisions across multiple risk categories:
 
 ### **5. Quality Assurance and Technical Validation**
 
-Ensure all technical decisions meet established quality standards:
+Apply the architecture principles and integration standards below in full to the Internal Platform. For Individual Products, scale those two lists to the product's actual requirements. The quality standards apply to both:
 
 **Architecture Principles:**
 - Scalability: Designs must handle 10x growth without fundamental changes
