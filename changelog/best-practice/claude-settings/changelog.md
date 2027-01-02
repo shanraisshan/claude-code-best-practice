@@ -1360,3 +1360,31 @@
 | 28 | MED | Useful Commands | Fix `--doctor` → `claude doctor`/`/doctor` (was listed as a CLI flag, not a command) | COMPLETE (corrected) — NEW |
 | 29 | MED | Useful Commands | Fix Ultracode: v2.1.284 enables parallel multi-agent workflow (not extended thinking) | COMPLETE (updated) — NEW |
 | 30 | MED | Wrong Scope | Fix `forceLoginMethod`/`forceLoginGatewayUrl` scope to Managed only | COMPLETE (corrected) — NEW |
+
+---
+
+## [2027-01-02 10:38 AM PKT] Claude Code v2.1.358
+
+| # | Priority | Type | Action | Status |
+|---|----------|------|--------|--------|
+| 1 | HIGH | Version Metadata | Update badge v2.1.322 → v2.1.358; header counts → "265+ settings / 455+ env vars"; Sources count → 265+ | COMPLETE (updated) — NEW |
+| 2 | HIGH | Wrong Default | `sandbox.autoAllowBashIfSandboxed` default is `false` (was `true` before v2.1.324) | COMPLETE (corrected) — NEW |
+| 3 | HIGH | Wrong Aliases | `opus`/`sonnet` now resolve to Opus 5.6 / Sonnet 5.6 (v2.1.354) | COMPLETE (corrected) — NEW |
+| 4 | HIGH | Removed Settings | `subagentStatusLine` (removed v2.1.323), `feedbackDrafts` + `CLAUDE_CODE_SEND_FEEDBACK` (removed Dec 7, 2026) | COMPLETE (marked removed) — NEW |
+| 5 | HIGH | Deprecated | `advisorModel` deprecated (off Jan 2027); removed from Quick Reference; added `CLAUDE_CODE_ENABLE_DEPRECATED_ADVISOR`; `disableArtifact` marked deprecated | COMPLETE (updated) — NEW |
+| 6 | HIGH | Permission Syntax | `Write(path)`/`NotebookEdit(path)`/`Glob(path)` do not match in deny/ask either; `deny: ["*"]` cannot be carved with allow exceptions | COMPLETE (corrected) — NEW |
+| 7 | HIGH | Wrong Description | `policyHelper.timeoutMs` default 10000, min 1000; hierarchy note on `managedSourcesBehavior: "merge"` | COMPLETE (corrected) — NEW |
+| 8 | HIGH | Missing Settings | Add managedSourcesBehavior, disableWindowsBashCommandSplit, allowedAdminConsoleOrgUUIDs, allowNestedModelAccessUnderForceLogin, enforceAnthropicSignIn, customHeadersHelper, gatewayInternalNetworks, inferenceIdpOidc, attributionProject(+Policy), disableDirectMcpSkills, desktopMcpServersListScope, enableWorkflows, isolatePeerMachines, precomputeCompactionEnabled, terminalTitleFromRename, worktree.location, sshHostCommands, desktop/remote managed keys | COMPLETE (added; types for desktop/remote keys summarized in one row) — NEW |
+| 9 | HIGH | Missing Sandbox | Add `sandbox.filesystem.ask`, `allowNewRepositories`, `credentials.preset`, `ripgrep`; `allowLocalPorts` annotated changelog-only | COMPLETE (added) — NEW |
+| 10 | HIGH | Missing Global Config | Add 7 `~/.claude.json` keys (claudeInChromeDefaultEnabled, copyFullResponse, copyOnSelect, defaultToAgentsView, leftArrowOpensAgents, prStatusFooterEnabled, showNotificationPreviews) | COMPLETE (added) — NEW |
+| 11 | HIGH | Changed Behavior | Fix defaults/scopes: autoContinueAtUsageLimit, desktopSessionCleanupPeriodDays, bashOutputMaxChars, theme, syncClaudeAi*, disableRemoteControl, remote.defaultEnvironmentId, autoCompactWindow, skipWebFetchPreflight, disableSkillShellExecution, workflowSizeGuideline, plansDirectory | COMPLETE (corrected) — NEW |
+| 12 | HIGH | Wrong Env Vars | Fix descriptions: CLAUDE_CODE_AUTO_MODE_MODEL/_SERVER, SUBAGENT_MODEL_FORCE, MCP_DISCOVERY_CACHE, LOOP_KEEPALIVE, CLAUDE_ENV_FILE, ANTHROPIC_AUTH_TOKEN; mark removed MAX_SUBAGENTS_PER_SESSION, TASK_MAX_OUTPUT_LENGTH | COMPLETE (corrected) — NEW |
+| 13 | HIGH | Missing Env Vars | Add 11 new env vars with officially-known semantics (VERTEX 5.6 regions, web search model, MCP events, display toggles, etc.) | COMPLETE (added) — NEW |
+| 14 | HIGH | Missing Env Vars | ~108 further official env vars (e.g. CLAUDE_CODE_DISABLE_* family, ANTHROPIC_GOOGLE_CLOUD_*, MCP_DISCOVERY_CACHE_*) not yet added — descriptions not retrieved, cannot invent (Rule 8A) | ON HOLD (needs a run that fetches per-var descriptions from env-vars page) — NEW |
+| 15 | MED | Statusline | `prompt_cache` fields corrected (write_tokens/read_tokens do not exist) | COMPLETE (corrected) — NEW |
+| 16 | MED | Example | Quick Reference: removed advisorModel; excludedCommands now use `"docker *"` form | COMPLETE (fixed; JSON parses) — NEW |
+| 17 | MED | Cross-file | README anchor `#plans-directory` → `#plans--memory-directories` | COMPLETE (fixed) — NEW |
+| 18 | MED | Unverified Keys | `dynamicWorkflowSize`, `thinkingBudgetTokens` not in docs/schema/changelog — annotated as unverified (candidates for removal) | COMPLETE (annotated) — NEW |
+| 19 | MED | Detail Drift | Remaining description-level items from audit (sandbox credentials awsPairs/sigv4 shapes, MCP allowedProviders values, permission-mode detail, env var polarity fixes, 13C env var removals, `Skill(...)` syntax, env-ignored-in-project list) | ON HOLD (large volume; needs a follow-up run/human review) — NEW |
+| 20 | LOW | Hooks | Official hook table now 35 events; repo docs say 33 (hooks out of scope; maintained in claude-code-hooks) | ON HOLD (out of scope for this workflow) — NEW |
+| 21 | LOW | Links | github.com and datatracker.ietf.org unreachable from run sandbox (403/blocked); all other links/anchors OK | INVALID (proxy restriction, not broken links) — NEW |
