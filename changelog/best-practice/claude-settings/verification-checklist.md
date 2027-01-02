@@ -78,6 +78,7 @@ Rules that verify environment variable completeness and ownership.
 | 5B | Ownership Boundary | Verify no env vars from `best-practice/claude-cli-startup-flags.md` are duplicated in the settings report, and vice versa | cross-file | claude-cli-startup-flags.md vs settings report | 2026-03-05 | Initial checklist — env var refactoring split vars across two files, must prevent re-duplication |
 | 5C | Env Var Descriptions | For each env var in the table, verify the description (format, values, behavior) matches official /en/env-vars page | content-match | env-vars documentation page | 2026-03-15 | v2.1.74 caught `ANTHROPIC_CUSTOM_HEADERS` described as "JSON string" instead of "Name: Value format, newline-separated". Rule 5A only checked presence, not description accuracy |
 | 5D | Inverse Env Var Check | For each env var in the report table, verify it exists on the official /en/env-vars page OR is explicitly marked "not in official docs — unverified" | field-level | env-vars documentation page | 2026-03-15 | v2.1.76 found 7 env vars in report with no official backing. Without inverse checking, undocumented vars accumulate silently |
+| 5E | Env Var Semantics Sweep | For each env var row, verify the description meaning (purpose, value type, polarity) against the official env-vars page — not just presence | content-match | env-vars documentation page | 2027-01-02 | v2.1.358 run found ~25 env rows whose described meaning was wrong (e.g. `CLAUDE_CODE_AUTO_MODE_MODEL`, `MCP_DISCOVERY_CACHE`) though names matched; 5A/5C did not catch semantic drift |
 
 ---
 
