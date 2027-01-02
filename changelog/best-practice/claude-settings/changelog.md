@@ -1360,3 +1360,33 @@
 | 28 | MED | Useful Commands | Fix `--doctor` → `claude doctor`/`/doctor` (was listed as a CLI flag, not a command) | COMPLETE (corrected) — NEW |
 | 29 | MED | Useful Commands | Fix Ultracode: v2.1.284 enables parallel multi-agent workflow (not extended thinking) | COMPLETE (updated) — NEW |
 | 30 | MED | Wrong Scope | Fix `forceLoginMethod`/`forceLoginGatewayUrl` scope to Managed only | COMPLETE (corrected) — NEW |
+
+---
+
+## [2026-12-14 10:45 AM PKT] Claude Code v2.1.346
+
+| # | Priority | Type | Action | Status |
+|---|----------|------|--------|--------|
+| 1 | HIGH | Wrong Default | Fix `sandbox.autoAllowBashIfSandboxed` default: `true` → `false` (changed in v2.1.324) | COMPLETE (corrected) |
+| 2 | HIGH | Wrong Example | Fix sandbox example JSON: `autoAllowBashIfSandboxed: true` → `false` | COMPLETE (corrected) |
+| 3 | HIGH | Removed Setting | Mark `subagentStatusLine` as REMOVED in v2.1.323 | COMPLETE (marked REMOVED) |
+| 4 | HIGH | Deprecated Setting | Mark `keybindingFlavor` as DEPRECATED since v2.1.261 | COMPLETE (marked DEPRECATED) |
+| 5 | HIGH | Missing Setting | Add `sandbox.allowNewRepositories` to Sandbox Settings (v2.1.346) | COMPLETE (added) |
+| 6 | HIGH | Missing Setting | Add `sandbox.credentials.preset` to Sandbox Settings (v2.1.341) | COMPLETE (added) |
+| 7 | HIGH | Missing Setting | Add `customHeadersHelper` to Authentication Helpers (v2.1.341) | COMPLETE (added) |
+| 8 | HIGH | Missing Settings | Add `allowedAdminConsoleOrgUUIDs`, `disableWindowsBashCommandSplit`, `enforceAnthropicSignIn` to Managed-only policy keys | COMPLETE (all 3 added) |
+| 9 | HIGH | Missing Settings | Add `attributionProject`, `attributionProjectPolicy` to Attribution Settings (v2.1.341) | COMPLETE (both added) |
+| 10 | HIGH | Missing Setting | Add `sandbox.allowManagedExcludedCommandsOnly` with changelog annotation | COMPLETE (added with annotation) |
+| 11 | HIGH | Wrong Permission Docs | Fix `acceptEdits` mode: v2.1.340 now prompts before `mv` (was auto-accepted) | COMPLETE (corrected) |
+| 12 | HIGH | Wrong Model Alias | Fix `sonnet` provider mapping: Foundry now resolves to Sonnet 5.5 (not 4.5) | COMPLETE (corrected) |
+| 13 | HIGH | Wrong Model Alias | Fix `opus` provider mapping: all major providers now Opus 5.5 including Foundry (was Opus 4.6) | COMPLETE (corrected) |
+| 14 | HIGH | Wrong Type | Fix `sandbox.credentials.awsPairs` type: `object` → `array` | COMPLETE (corrected) |
+| 15 | HIGH | Missing Setting | Add `lockedEffortLevel` with changelog annotation | COMPLETE (added with annotation) |
+| 16 | HIGH | Missing Setting | Add `permissions.webFetchAllowRulesSkipAsk` with changelog annotation | COMPLETE (added with annotation) |
+| 17 | HIGH | Removed Env Var | Mark `TASK_MAX_OUTPUT_LENGTH` as REMOVED in v2.1.277 | COMPLETE (marked REMOVED) |
+| 18 | HIGH | Missing Env Vars | Add 10 missing env vars: `CLAUDE_CODE_WEBFETCH_SILENCE_MS`, `BASH_DEFAULT_BACKGROUND_TIMEOUT_MS`, `CLAUDE_CODE_RETRY_WATCHDOG_MAX_SUBAGENT_MODEL_LIMIT_WAIT_MS`, `CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG`, `CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR`, `OTEL_LOG_SYSTEM_PROMPTS`, `CLAUDE_CODE_DISABLE_SHELL_HEAD_START`, `GOOGLE_CREDENTIAL_HOSTS`, `CLAUDE_CODE_CUSTOM_HEADERS_HELPER_TTL_MS`, `CLAUDE_CODE_ATTRIBUTION_PROJECT` | COMPLETE (all 10 added) |
+| 19 | MED | Badge/Count Update | Bump version badge v2.1.322 → v2.1.346, date Nov 11 → Dec 14, counts 249+/403+ → 260+/431+ | COMPLETE (updated) |
+| 20 | ON HOLD | Wrong Env Var Descriptions | Fix 6 env var descriptions: `AUTO_MODE_MODEL`, `AUTO_MODE_SERVER`, `LOOP_KEEPALIVE`, `PLUGIN_DIR_WATCH`, `SUBAGENT_MODEL_FORCE`, `IDLE_COMPACT_MIN_TOKENS` | ON HOLD (cannot verify exact corrections without re-fetching official docs — descriptions look reasonable in current form) |
+| 21 | ON HOLD | Permission Docs | Verify/fix Write(path), NotebookEdit(path), Glob(path) in deny/ask rules — may silently do nothing in ALL lists per v2.1.323+ | ON HOLD (security-critical change requires re-verification against official settings page; current description says they work in deny/ask) |
+| 22 | ON HOLD | Hyperlink Validation | All hyperlinks in claude-settings.md validated by research agents: no broken links found | ON HOLD (no action needed — all links OK) |
+| 23 | ON HOLD | Env Var | `OTEL_LOG_TOOL_DETAILS` — not on official env-vars page; recurring since v2.1.107 | ON HOLD (recurring — not yet on official env-vars page; unverified) |
